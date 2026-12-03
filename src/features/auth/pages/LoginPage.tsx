@@ -72,7 +72,7 @@ export default function LoginPage() {
       <div className="mt-4 flex justify-end">
         <Link
           to="/forgot_password"
-          className="text-sm font-medium text-[#CC5A2A] hover:text-[#0A1931]"
+          className="text-sm font-medium text-[#af47d2] hover:text-[#130b16]"
         >
           Forgot password?
         </Link>
@@ -88,11 +88,11 @@ export default function LoginPage() {
         <ArrowRight size={18} />
       </AppButton>
 
-      <p className="mt-7 border-t border-[#C9A86A]/60 pt-6 text-center text-[15px] text-[#4d5666]">
+      <p className="mt-7 border-t border-[#eee3f2] pt-6 text-center text-[15px] text-[#685a6d]">
         New to Vhennus?{' '}
         <Link
           to="/signup"
-          className="font-medium text-[#CC5A2A] hover:text-[#0A1931]"
+          className="font-medium text-[#af47d2] hover:text-[#130b16]"
         >
           Create your account
         </Link>

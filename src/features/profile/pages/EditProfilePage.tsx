@@ -151,9 +151,9 @@ const EditProfilePage: React.FC = () => {
         <div className="min-h-screen">
             <style>{`
                 @keyframes pulse-glow {
-                    0% { box-shadow: 0 0 0 0 rgba(204, 90, 42, 0.4); }
-                    70% { box-shadow: 0 0 0 10px rgba(204, 90, 42, 0); }
-                    100% { box-shadow: 0 0 0 0 rgba(204, 90, 42, 0); }
+                    0% { box-shadow: 0 0 0 0 rgba(175,71,210, 0.4); }
+                    70% { box-shadow: 0 0 0 10px rgba(175,71,210, 0); }
+                    100% { box-shadow: 0 0 0 0 rgba(175,71,210, 0); }
                 }
                 .animate-pulse-glow { animation: pulse-glow 2s infinite; }
             `}</style>
@@ -164,7 +164,7 @@ const EditProfilePage: React.FC = () => {
                 <PageLoad loading={getProfileLoading} />
 
                 {/* Profile Image Upload Section */}
-                <div className="relative bg-[#0A1931] py-8">
+                <div className="relative mt-2 overflow-hidden rounded-[28px] bg-[radial-gradient(120%_120%_at_100%_0%,#c578de_0%,transparent_55%),radial-gradient(120%_120%_at_0%_100%,#af47d2_0%,transparent_55%),linear-gradient(135deg,#912fb1,#3e164b)] py-10">
                     <div className="flex flex-col items-center justify-center px-4">
                         <div className="relative group">
                             <div className="w-40 h-40 rounded-full border-4 border-white shadow-2xl overflow-hidden">
@@ -188,7 +188,7 @@ const EditProfilePage: React.FC = () => {
                             {/* Upload Status Indicator */}
                             <div className="absolute -bottom-2 -right-2">
                                 {uploadStatus === 'uploading' ? (
-                                    <div className="bg-[#CC5A2A] text-white p-2 rounded-full animate-pulse-glow">
+                                    <div className="bg-[#af47d2] text-white p-2 rounded-full animate-pulse-glow">
                                         <Upload className="w-5 h-5" />
                                     </div>
                                 ) : uploadStatus === 'success' ? (
@@ -239,11 +239,11 @@ const EditProfilePage: React.FC = () => {
 
                 {/* Edit Form Section */}
                 <div className="px-4 -mt-4">
-                    <div className="border border-[#C9A86A]/60 bg-white p-6">
+                    <div className="border border-[#eee3f2] bg-white p-6 rounded-2xl">
                         {/* Form Header */}
                         <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
-                            <div className="bg-[#C9A86A]/20 p-2">
-                                <Edit2 className="w-5 h-5 text-[#0A1931]" />
+                            <div className="bg-[#af47d2]/20 p-2">
+                                <Edit2 className="w-5 h-5 text-[#130b16]" />
                             </div>
                             <div>
                                 <h2 className="text-xl font-bold text-gray-900">Profile Information</h2>
@@ -277,7 +277,7 @@ const EditProfilePage: React.FC = () => {
                                         onChange={handleBioChange}
                                         name="bio"
                                         rows={4}
-                                        className="w-full p-3 border-2 border-gray-200 focus:border-[#CC5A2A] focus:ring-2 focus:ring-[#C9A86A]/30 resize-none transition-all"
+                                        className="w-full p-3 border-2 border-gray-200 focus:border-[#af47d2] focus:ring-2 focus:ring-[#af47d2]/30 resize-none transition-all"
                                     />
                                     <div className="text-xs text-gray-500 mt-2 text-right">
                                         {(bio ?? "").length}/150
@@ -361,24 +361,24 @@ const EditProfilePage: React.FC = () => {
                     </div>
 
                     {/* Tips Section */}
-                    <div className="mt-6 border border-[#C9A86A]/60 bg-[#C9A86A]/10 p-5">
-                        <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold text-[#0A1931]">
+                    <div className="mt-6 border border-[#eee3f2] bg-[#af47d2]/10 p-5">
+                        <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold text-[#130b16]">
                             <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                                 <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
                             </svg>
                             Tips for a great profile
                         </h3>
-                        <ul className="space-y-1 text-sm text-[#4d5666]">
+                        <ul className="space-y-1 text-sm text-[#685a6d]">
                             <li className="flex items-start gap-2">
-                                <span className="text-[#CC5A2A]">•</span>
+                                <span className="text-[#af47d2]">•</span>
                                 <span>Use a clear, friendly profile picture</span>
                             </li>
                             <li className="flex items-start gap-2">
-                                <span className="text-[#CC5A2A]">•</span>
+                                <span className="text-[#af47d2]">•</span>
                                 <span>Write a bio that reflects your personality</span>
                             </li>
                             <li className="flex items-start gap-2">
-                                <span className="text-[#CC5A2A]">•</span>
+                                <span className="text-[#af47d2]">•</span>
                                 <span>Keep your name recognizable to friends</span>
                             </li>
                         </ul>

@@ -36,14 +36,14 @@ function HomeBottomNav() {
       ]
     : NAV_ITEMS
   const barClassName = [
-    'fixed inset-x-0 bottom-0 z-40 border-t border-[#C9A86A]/60',
-    'bg-white/95 backdrop-blur-md lg:hidden',
+    'fixed inset-x-0 bottom-0 z-40 border-t border-[#eee3f2]',
+    'bg-white/90 backdrop-blur-xl lg:hidden',
   ].join(' ')
 
   return (
     <>
       <nav className={barClassName}>
-        <ul className="mx-auto flex h-20 max-w-md items-center justify-between px-6">
+        <ul className="mx-auto flex h-[76px] max-w-md items-center justify-between px-6">
           {items.map(({ route, label, icon: Icon, external }) => {
             const isActive =
               location.pathname === route ||
@@ -62,23 +62,21 @@ function HomeBottomNav() {
                       : navigate(route)
                   }
                   className={[
-                    'flex flex-col items-center gap-1 p-2 text-xs transition-colors',
+                    'flex flex-col items-center gap-1 p-1.5 text-[12px] transition-colors',
                     isActive
-                      ? 'font-semibold text-[#CC5A2A]'
-                      : 'text-[#4d5666] hover:text-[#0A1931]',
+                      ? 'font-medium text-[#912fb1]'
+                      : 'text-[#85758a] hover:text-[#130b16]',
                   ].join(' ')}
                 >
                   <span
                     className={[
-                      'relative grid h-10 w-10 place-items-center rounded-full transition-colors',
-                      isActive
-                        ? 'bg-[#0A1931] text-white'
-                        : 'bg-[#0A1931]/5',
+                      'relative grid h-9 w-14 place-items-center rounded-full transition-colors',
+                      isActive ? 'bg-[#fbf5fc] text-[#912fb1]' : '',
                     ].join(' ')}
                   >
-                    <Icon className="h-5 w-5" />
+                    <Icon className="h-5 w-5" strokeWidth={isActive ? 2 : 1.6} />
                     {showBadge && (
-                      <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-[#CC5A2A] px-1 text-[11px] font-bold text-white">
+                      <span className="absolute -right-0.5 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-[#af47d2] px-1 text-[11px] font-semibold text-white">
                         {badgeCount > 99 ? '99+' : badgeCount}
                       </span>
                     )}

@@ -217,7 +217,7 @@ const MembershipQuestionsPage: React.FC = () => {
   if (loading) {
     return (
       <div className="min-h-screen">
-        <div className="flex items-center justify-center gap-2 py-16 text-[#4d5666]">
+        <div className="flex items-center justify-center gap-2 py-16 text-[#685a6d]">
           <Loader2 className="h-5 w-5 animate-spin" />
           Loading questions…
         </div>
@@ -230,10 +230,10 @@ const MembershipQuestionsPage: React.FC = () => {
       <div className="min-h-screen">
         <main className="px-5 py-6 sm:px-8">
           <AppCard className="p-6 text-center">
-            <h2 className="font-serif text-2xl text-[#0A1931]">
+            <h2 className="font-serif text-2xl text-[#130b16]">
               Applications paused
             </h2>
-            <p className="mt-2 text-[15px] text-[#4d5666]">
+            <p className="mt-2 text-[15px] text-[#685a6d]">
               Membership applications are currently paused. Please check back
               later.
             </p>
@@ -247,7 +247,7 @@ const MembershipQuestionsPage: React.FC = () => {
     return (
       <div className="min-h-screen">
         <main className="px-5 py-6 sm:px-8">
-          <AppCard className="p-6 text-center text-[#4d5666]">
+          <AppCard className="p-6 text-center text-[#685a6d]">
             No membership questions are available right now.
           </AppCard>
         </main>
@@ -266,18 +266,18 @@ const MembershipQuestionsPage: React.FC = () => {
   return (
     <div className="min-h-screen">
       <main className="px-5 py-6 sm:px-8">
-        <p className="font-mono text-[11px] uppercase tracking-[.15em] text-[#CC5A2A]">
+        <p className="font-medium text-[13px] text-[#af47d2]">
           Question {index + 1} of {questions.length}
         </p>
-        <div className="mt-2 h-2 w-full bg-[#0A1931]/10">
+        <div className="mt-2 h-2 w-full bg-[#912fb1]/10">
           <div
-            className="h-full bg-[#C9A86A] transition-all"
+            className="h-full bg-[#af47d2] transition-all"
             style={{ width: `${((index + 1) / questions.length) * 100}%` }}
           />
         </div>
 
         <AppCard className="mt-4 p-6">
-          <h2 className="whitespace-pre-wrap break-words text-left text-[17px] font-medium leading-[1.7] text-[#0A1931]">
+          <h2 className="whitespace-pre-wrap break-words text-left text-[17px] font-medium leading-[1.7] text-[#130b16]">
             {current.question}
           </h2>
           <div className="mt-4 space-y-2">
@@ -289,23 +289,23 @@ const MembershipQuestionsPage: React.FC = () => {
                   type="button"
                   onClick={() => selectOption(current.id, option.id)}
                   className={[
-                    'flex w-full items-start gap-3 border p-3 text-left transition-colors',
+                    'flex w-full items-start gap-3 rounded-2xl border p-4 text-left transition-colors',
                     active
-                      ? 'border-[#CC5A2A] bg-[#CC5A2A]/5'
-                      : 'border-[#C9A86A]/60 bg-white hover:border-[#CC5A2A]',
+                      ? 'border-[#af47d2] bg-[#af47d2]/5'
+                      : 'border-[#eee3f2] bg-white hover:border-[#af47d2]',
                   ].join(' ')}
                 >
                   <span
                     className={[
                       'mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border',
                       active
-                        ? 'border-[#CC5A2A] text-[#CC5A2A]'
-                        : 'border-[#4d5666] text-transparent',
+                        ? 'border-[#af47d2] text-[#af47d2]'
+                        : 'border-[#685a6d] text-transparent',
                     ].join(' ')}
                   >
                     <CheckCircle2 className="h-4 w-4" />
                   </span>
-                  <span className="whitespace-pre-wrap break-words text-left text-[15px] text-[#0A1931]">
+                  <span className="whitespace-pre-wrap break-words text-left text-[15px] text-[#130b16]">
                     {option.option_text}
                   </span>
                 </button>
@@ -344,7 +344,7 @@ const MembershipQuestionsPage: React.FC = () => {
           )}
         </div>
         {requiredUnanswered > 0 && (
-          <p className="mt-3 text-center text-sm text-[#CC5A2A]">
+          <p className="mt-3 text-center text-sm text-[#af47d2]">
             {requiredUnanswered} required question
             {requiredUnanswered === 1 ? '' : 's'} still unanswered.
           </p>

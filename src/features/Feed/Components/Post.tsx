@@ -84,7 +84,7 @@ const Post: React.FC<PostProps> = ({
     };
 
     return (
-        <div className="mb-6 overflow-hidden border border-[#C9A86A]/60 bg-white transition-shadow duration-300 hover:shadow-xl">
+        <div className="mb-5 overflow-hidden rounded-[24px] border border-[#eee3f2] bg-white transition-shadow duration-300 hover:shadow-[0_30px_60px_-30px_rgba(115,37,141,.35)]">
             {/* Header */}
             <div className="p-6 pb-4">
                 <div className="flex items-center justify-between">
@@ -104,7 +104,7 @@ const Post: React.FC<PostProps> = ({
                                 <h3 className="font-bold text-gray-900 group-hover:text-primary transition-colors">
                                     {post?.name}
                                 </h3>
-                                <span className="rounded-full bg-[#C9A86A]/20 px-2 py-0.5 text-xs font-medium text-[#0A1931]">
+                                <span className="rounded-full bg-[#af47d2]/20 px-2 py-0.5 text-xs font-medium text-[#130b16]">
                                     @{post?.user_name}
                                 </span>
                             </div>
@@ -181,7 +181,7 @@ const Post: React.FC<PostProps> = ({
                             <AppButton 
                                 variant="ghost" 
                                 size="sm"
-                                className="hover:bg-[#F5F5F0]"
+                                className="hover:bg-[#fbf5fc]"
                                 onClick={() => !isSingle && handlePostClick()}
                             >
                                 <MessageSquare className="w-5 h-5" />

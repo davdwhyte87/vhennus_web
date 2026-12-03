@@ -17,9 +17,9 @@ export default function GroupListItem({
     <button
       type="button"
       onClick={() => navigate(`/home/groups/${group.id}`)}
-      className="flex w-full items-center gap-3 bg-white px-4 py-3 text-left transition-colors hover:bg-[#F5F5F0]"
+      className="flex w-full items-center gap-3 rounded-2xl bg-white px-4 py-3 text-left transition-colors hover:bg-[#fbf5fc]"
     >
-      <div className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-full bg-[#0A1931]/10 font-serif text-lg text-[#0A1931]">
+      <div className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-full bg-[#912fb1]/10 font-serif text-lg text-[#130b16]">
         {group.image ? (
           <img src={group.image} alt={group.name} className="h-full w-full object-cover" />
         ) : (
@@ -28,7 +28,7 @@ export default function GroupListItem({
       </div>
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
-          <p className="truncate font-medium text-[#0A1931]">{group.name}</p>
+          <p className="truncate font-medium text-[#130b16]">{group.name}</p>
           {live && (
             <span className="flex shrink-0 items-center gap-1 rounded-full bg-green-600 px-2 py-0.5 text-[11px] font-bold text-white">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
@@ -36,21 +36,21 @@ export default function GroupListItem({
             </span>
           )}
           {group.is_private && (
-            <span className="shrink-0 rounded-full bg-[#0A1931]/10 px-2 py-0.5 text-[11px] text-[#4d5666]">
+            <span className="shrink-0 rounded-full bg-[#912fb1]/10 px-2 py-0.5 text-[11px] text-[#685a6d]">
               Private
             </span>
           )}
         </div>
-        <p className="truncate text-sm text-[#4d5666]">
+        <p className="truncate text-sm text-[#685a6d]">
           {group.open_topic ? `📌 ${group.open_topic.title}` : (group.last_message?.text ?? group.about ?? 'No messages yet')}
         </p>
-        <p className="mt-0.5 text-xs text-[#6b7180]">
+        <p className="mt-0.5 text-xs text-[#85758a]">
           {group.member_count} member{group.member_count === 1 ? '' : 's'}
           {group.categories.slice(0, 2).map((c) => ` · ${c}`).join('')}
         </p>
       </div>
       {unreadCount > 0 && (
-        <span className="grid h-6 min-w-6 shrink-0 place-items-center rounded-full bg-[#CC5A2A] px-1.5 text-[12px] font-bold text-white">
+        <span className="grid h-6 min-w-6 shrink-0 place-items-center rounded-full bg-[#af47d2] px-1.5 text-[12px] font-bold text-white">
           {unreadCount > 99 ? '99+' : unreadCount}
         </span>
       )}

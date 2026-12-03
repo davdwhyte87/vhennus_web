@@ -35,31 +35,31 @@ const AdminUsersPage: React.FC = () => {
         description="Everyone with an account."
       />
       {loading ? (
-        <div className="flex items-center justify-center gap-2 py-16 text-[#4d5666]">
+        <div className="flex items-center justify-center gap-2 py-16 text-[#685a6d]">
           <Loader2 className="h-5 w-5 animate-spin" />
           Loading users…
         </div>
       ) : error !== null ? (
-        <AppCard className="mt-6 p-6 text-center text-[#CC5A2A]">
+        <AppCard className="mt-6 p-6 text-center text-[#af47d2]">
           {error}
         </AppCard>
       ) : users.length === 0 ? (
-        <AppCard className="mt-6 p-6 text-center text-[#4d5666]">
+        <AppCard className="mt-6 p-6 text-center text-[#685a6d]">
           No users found.
         </AppCard>
       ) : (
         <AppCard className="mt-6 p-0">
-          <div className="divide-y divide-[#C9A86A]/40">
+          <div className="divide-y divide-[#eee3f2]/40">
             {users.map((user) => (
               <div
                 key={user.user_name}
                 className="flex items-center justify-between gap-3 p-4"
               >
                 <span className="min-w-0">
-                  <span className="block truncate font-medium text-[#0A1931]">
+                  <span className="block truncate font-medium text-[#130b16]">
                     {user.name || user.user_name}
                   </span>
-                  <span className="block truncate text-sm text-[#4d5666]">
+                  <span className="block truncate text-sm text-[#685a6d]">
                     @{user.user_name}
                     {user.email ? ` · ${user.email}` : ''}
                     {user.phone_number ? ` · ${user.phone_number}` : ''}
@@ -69,8 +69,8 @@ const AdminUsersPage: React.FC = () => {
                   className={[
                     'shrink-0 px-2 py-0.5 text-xs font-medium',
                     user.membership
-                      ? 'bg-[#0A1931] text-[#C9A86A]'
-                      : 'bg-[#0A1931]/5 text-[#4d5666]',
+                      ? 'bg-[#912fb1] text-[#e9d0f1]'
+                      : 'bg-[#912fb1]/5 text-[#685a6d]',
                   ].join(' ')}
                 >
                   {user.membership ? 'Member' : 'Not a member'}

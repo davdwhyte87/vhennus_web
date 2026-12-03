@@ -52,12 +52,12 @@ export default function GroupCallPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center gap-2 py-20 text-[#4d5666]">
+      <div className="flex items-center justify-center gap-2 py-20 text-[#685a6d]">
         <Loader2 className="h-5 w-5 animate-spin" /> Loading call…
       </div>
     )
   }
-  if (!id || !group) return <p className="py-20 text-center text-[#4d5666]">Group not found.</p>
+  if (!id || !group) return <p className="py-20 text-center text-[#685a6d]">Group not found.</p>
 
   const myRole = group.my_role ?? null
   const isOwner = group.owner === myName
@@ -99,25 +99,25 @@ export default function GroupCallPage() {
           type="button"
           onClick={() => navigate(`/home/groups/${id}`)}
           aria-label="Back to group"
-          className="absolute left-4 top-20 grid h-9 w-9 place-items-center rounded-full hover:bg-[#0A1931]/5 lg:top-6"
+          className="absolute left-4 top-20 grid h-9 w-9 place-items-center rounded-full hover:bg-[#912fb1]/5 lg:top-6"
         >
           <ArrowLeft className="h-5 w-5" />
         </button>
-        <div className="grid h-20 w-20 place-items-center overflow-hidden rounded-full bg-[#0A1931]/10 font-serif text-3xl">
+        <div className="grid h-20 w-20 place-items-center overflow-hidden rounded-full bg-[#912fb1]/10 font-serif text-3xl">
           {group.image ? <img src={group.image} alt={group.name} className="h-full w-full object-cover" /> : group.name.slice(0, 1).toUpperCase()}
         </div>
-        <h1 className="mt-4 font-serif text-2xl text-[#0A1931]">{group.name}</h1>
-        <p className="mt-1 text-sm text-[#6b7180]">No live call right now.</p>
+        <h1 className="mt-4 font-serif text-2xl text-[#130b16]">{group.name}</h1>
+        <p className="mt-1 text-sm text-[#85758a]">No live call right now.</p>
         {isGroupAdmin ? (
           <button
             type="button"
             onClick={doStart}
-            className="mt-6 flex items-center gap-2 bg-[#0A1931] px-6 py-3 font-medium text-white hover:bg-[#CC5A2A]"
+            className="mt-6 flex items-center gap-2 bg-[#912fb1] px-6 py-3 font-medium text-white hover:bg-[#af47d2] rounded-full"
           >
             <Phone className="h-5 w-5" /> Start call
           </button>
         ) : (
-          <p className="mt-6 text-sm text-[#4d5666]">You'll be notified here when an admin starts one.</p>
+          <p className="mt-6 text-sm text-[#685a6d]">You'll be notified here when an admin starts one.</p>
         )}
       </div>
     )
@@ -135,21 +135,21 @@ export default function GroupCallPage() {
           type="button"
           onClick={() => navigate(`/home/groups/${id}`)}
           aria-label="Back to group"
-          className="absolute left-4 top-20 grid h-9 w-9 place-items-center rounded-full hover:bg-[#0A1931]/5 lg:top-6"
+          className="absolute left-4 top-20 grid h-9 w-9 place-items-center rounded-full hover:bg-[#912fb1]/5 lg:top-6"
         >
           <ArrowLeft className="h-5 w-5" />
         </button>
         <span className="flex items-center gap-1.5 rounded-full bg-green-600/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-green-700">
           <span className="h-2 w-2 animate-pulse rounded-full bg-green-600" /> Live now
         </span>
-        <h1 className="mt-3 font-serif text-2xl text-[#0A1931]">{group.name}</h1>
-        <p className="mt-1 text-sm text-[#6b7180]">
+        <h1 className="mt-3 font-serif text-2xl text-[#130b16]">{group.name}</h1>
+        <p className="mt-1 text-sm text-[#85758a]">
           {sorted.length} on call · Speaker: {call.speaker ?? '—'}
         </p>
         <button
           type="button"
           onClick={() => store.joinCall(id)}
-          className="mt-6 flex items-center gap-2 bg-[#C9A86A] px-8 py-3 font-bold text-[#0A1931] hover:bg-[#0A1931] hover:text-white"
+          className="mt-6 flex items-center gap-2 bg-[#af47d2] px-8 py-3 font-bold text-[#130b16] hover:bg-[#912fb1] hover:text-white"
         >
           <Phone className="h-5 w-5" /> Join call
         </button>
@@ -159,7 +159,7 @@ export default function GroupCallPage() {
 
   // ---- in call: full call screen ----
   return (
-    <div className="flex min-h-[80vh] flex-col bg-[#0A1931] px-4 py-5 text-white sm:px-6 [&>*]:mx-auto [&>*]:w-full [&>*]:max-w-4xl">
+    <div className="flex min-h-[80vh] flex-col bg-[#912fb1] px-4 py-5 text-white sm:px-6 [&>*]:mx-auto [&>*]:w-full [&>*]:max-w-4xl">
       <div className="flex items-center gap-2">
         <button
           type="button"
@@ -176,7 +176,7 @@ export default function GroupCallPage() {
             Live · {sorted.length} on call
           </p>
         </div>
-        <span className="shrink-0 rounded bg-[#C9A86A] px-2 py-1 text-[11px] font-bold uppercase text-[#0A1931]">
+        <span className="shrink-0 rounded bg-[#af47d2] px-2 py-1 text-[11px] font-bold uppercase text-[#130b16]">
           {amSpeaker ? 'You have the mic' : `🎙 ${call.speaker ?? '—'}`}
         </span>
       </div>
@@ -193,16 +193,16 @@ export default function GroupCallPage() {
           return (
             <div
               key={p.user_name}
-              className={`flex flex-col items-center gap-1.5 px-3 py-5 text-center ${isSpeaker ? 'bg-[#C9A86A]/15 ring-1 ring-[#C9A86A]' : 'bg-white/5'}`}
+              className={`flex flex-col items-center gap-1.5 px-3 py-5 text-center ${isSpeaker ? 'bg-[#af47d2]/15 ring-1 ring-[#af47d2]' : 'bg-white/5'}`}
             >
               <div className="relative grid h-14 w-14 place-items-center rounded-full bg-white/10 font-serif text-xl">
                 {p.user_name.slice(0, 1).toUpperCase()}
-                {isSpeaker && <span className="absolute -bottom-1 -right-1 grid h-6 w-6 place-items-center rounded-full bg-[#C9A86A] text-[#0A1931]"><Mic className="h-3.5 w-3.5" /></span>}
+                {isSpeaker && <span className="absolute -bottom-1 -right-1 grid h-6 w-6 place-items-center rounded-full bg-[#af47d2] text-[#130b16]"><Mic className="h-3.5 w-3.5" /></span>}
                 {!isSpeaker && <span className="absolute -bottom-1 -right-1 grid h-6 w-6 place-items-center rounded-full bg-white/15 text-white/70"><MicOff className="h-3.5 w-3.5" /></span>}
               </div>
               <p className="w-full truncate text-sm font-medium">
                 {isMe ? 'You' : p.user_name}
-                {p.user_name === call.call_admin && <Crown className="ml-1 inline h-3.5 w-3.5 text-[#C9A86A]" />}
+                {p.user_name === call.call_admin && <Crown className="ml-1 inline h-3.5 w-3.5 text-[#e9d0f1]" />}
               </p>
               <p className="h-4 text-xs text-white/60">
                 {isSpeaker ? 'Speaking' : raised ? '✋ Hand raised' : 'Listening'}
@@ -211,7 +211,7 @@ export default function GroupCallPage() {
                 <button
                   type="button"
                   onClick={() => store.grantMic(id, p.user_name)}
-                  className="mt-1 flex items-center gap-1 bg-[#C9A86A] px-2.5 py-1 text-[11px] font-bold text-[#0A1931]"
+                  className="mt-1 flex items-center gap-1 bg-[#af47d2] px-2.5 py-1 text-[11px] font-bold text-[#130b16]"
                 >
                   <Mic className="h-3 w-3" /> Give mic
                 </button>
@@ -222,7 +222,7 @@ export default function GroupCallPage() {
       </div>
 
       {canModerateCall && call.speaker !== call.call_admin && (
-        <button type="button" onClick={() => store.revokeMic(id)} className="mx-auto mt-3 text-xs text-[#C9A86A] hover:underline">
+        <button type="button" onClick={() => store.revokeMic(id)} className="mx-auto mt-3 text-xs text-[#e9d0f1] hover:underline">
           Take mic back
         </button>
       )}
@@ -235,7 +235,7 @@ export default function GroupCallPage() {
             onClick={() => (iRaised ? store.lowerHand(id) : store.raiseHand(id))}
             aria-label={iRaised ? 'Lower hand' : 'Raise hand'}
             title={iRaised ? 'Lower hand' : 'Raise hand'}
-            className={`grid h-12 w-12 place-items-center rounded-full ${iRaised ? 'bg-[#C9A86A] text-[#0A1931]' : 'bg-white/10 hover:bg-white/20'}`}
+            className={`grid h-12 w-12 place-items-center rounded-full ${iRaised ? 'bg-[#af47d2] text-[#130b16]' : 'bg-white/10 hover:bg-white/20'}`}
           >
             <Hand className="h-5 w-5" />
           </button>

@@ -14,20 +14,19 @@ interface ButtonProps {
 }
 
 const SIZE_STYLES = {
-  sm: 'px-3 py-2 text-sm',
-  md: 'px-4 py-2.5 text-[15px]',
-  lg: 'px-5 py-3.5 text-[15px]',
+  sm: 'px-4 py-2 text-sm',
+  md: 'px-5 py-2.5 text-[15px]',
+  lg: 'px-7 py-3.5 text-[15px]',
 }
 
 const VARIANT_STYLES = {
-  primary: 'bg-[#0A1931] text-white hover:bg-[#CC5A2A] focus:ring-[#CC5A2A]',
-  secondary: [
-    'border border-[#0A1931] bg-transparent text-[#0A1931]',
-    'hover:border-[#CC5A2A] hover:text-[#CC5A2A] focus:ring-[#CC5A2A]',
-  ].join(' '),
+  primary:
+    'bg-[#912fb1] text-white shadow-[0_14px_30px_-14px_rgba(115,37,141,.8)] hover:bg-[#73258d] focus:ring-[#af47d2]',
+  secondary:
+    'border border-[#912fb1] bg-transparent text-[#912fb1] hover:bg-[#912fb1] hover:text-white focus:ring-[#af47d2]',
   outline:
-    'border border-[#C9A86A] bg-white text-[#0A1931] hover:border-[#CC5A2A] hover:text-[#CC5A2A] focus:ring-[#C9A86A]',
-  ghost: 'bg-transparent text-[#0A1931] hover:bg-[#0A1931]/5 focus:ring-[#C9A86A]',
+    'border border-[#eee3f2] bg-white text-[#130b16] hover:border-[#912fb1] focus:ring-[#af47d2]',
+  ghost: 'bg-transparent text-[#130b16] hover:bg-[#fbf5fc] focus:ring-[#af47d2]',
 }
 
 const AppButton: React.FC<ButtonProps> = ({
@@ -44,7 +43,8 @@ const AppButton: React.FC<ButtonProps> = ({
   const isDisabled = disabled || loading
   const buttonClassName = [
     'inline-flex items-center justify-center gap-2',
-    'rounded-none font-medium transition-colors',
+    'rounded-full font-normal transition-[background,border,color,transform] duration-300',
+    'enabled:hover:-translate-y-0.5',
     'focus:outline-none focus:ring-2 focus:ring-offset-2',
     'disabled:cursor-not-allowed disabled:opacity-60',
     SIZE_STYLES[size],

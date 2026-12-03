@@ -9,9 +9,9 @@ const MembershipThankYouPage: React.FC = () => {
     <div className="min-h-screen">
       <main className="px-5 py-6 sm:px-8">
         <AppCard className="p-6 text-center">
-          <BadgeCheck className="mx-auto h-10 w-10 text-[#C9A86A]" />
-          <h2 className="mt-3 font-serif text-2xl text-[#0A1931]">Thank you!</h2>
-          <p className="mt-2 text-[15px] text-[#4d5666]">
+          <BadgeCheck className="mx-auto h-10 w-10 text-[#e9d0f1]" />
+          <h2 className="mt-3 font-serif text-2xl text-[#130b16]">Thank you!</h2>
+          <p className="mt-2 text-[15px] text-[#685a6d]">
             Thank you, we will evaluate and be in touch with you.
           </p>
           <AppButton

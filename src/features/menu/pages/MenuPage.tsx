@@ -36,13 +36,13 @@ const MenuPage: React.FC = () => {
   const navigate = useNavigate()
   const logoutClassName = [
     'mt-6 flex w-full items-center justify-center gap-3',
-    'border border-red-300 bg-white p-4 font-medium text-red-600',
+    'border border-red-300 bg-white p-4 font-medium text-red-600 rounded-2xl',
     'transition-colors hover:bg-red-50',
   ].join(' ')
 
   return (
     <div className="min-h-screen">
-      <div className="bg-[#0A1931] px-5 pb-8 pt-8 text-[#F5F5F0] sm:px-8">
+      <div className="mx-5 mt-2 rounded-[28px] bg-[radial-gradient(120%_120%_at_100%_0%,#c578de_0%,transparent_55%),radial-gradient(120%_120%_at_0%_100%,#af47d2_0%,transparent_55%),linear-gradient(135deg,#912fb1,#3e164b)] px-6 pb-10 pt-10 text-left text-[#ffffff] sm:mx-8 sm:px-10">
         <h1 className="mt-2 font-serif text-[clamp(30px,5vw,44px)] tracking-tight">
           Menu
         </h1>
@@ -90,7 +90,7 @@ const MenuPage: React.FC = () => {
         <div className="mt-6">
           <PageHeader title="Preferences" />
           <AppCard className="mt-3 p-0">
-            <div className="divide-y divide-[#C9A86A]/40">
+            <div className="divide-y divide-[#eee3f2]/40">
               <InstallAppMenuLink />
               <MenuLink
                 text="Notifications"
@@ -122,7 +122,7 @@ const MenuPage: React.FC = () => {
         <div className="mt-6">
           <PageHeader title="Support" />
           <AppCard className="mt-3 p-0">
-            <div className="divide-y divide-[#C9A86A]/40">
+            <div className="divide-y divide-[#eee3f2]/40">
               <MenuLink
                 text="Help Center"
                 icon={HelpCircle}
@@ -148,7 +148,7 @@ const MenuPage: React.FC = () => {
           Logout
         </button>
 
-        <p className="py-6 text-center text-sm text-[#4d5666]">
+        <p className="py-6 text-center text-sm text-[#685a6d]">
           Version 2.4.1 • © 2025
         </p>
       </main>
@@ -185,34 +185,34 @@ const MenuItem: React.FC<MenuItemProps> = ({
       }}
       disabled={disabled}
       className={[
-        'flex flex-col items-center gap-3 border border-[#C9A86A]/60 bg-white p-5 text-center transition-all',
+        'flex flex-col items-center gap-3 border border-[#eee3f2] bg-white p-5 text-center transition-all rounded-2xl',
         disabled
           ? 'cursor-not-allowed opacity-60'
-          : 'hover:border-[#CC5A2A] active:scale-[0.98]',
+          : 'hover:border-[#af47d2] active:scale-[0.98]',
       ].join(' ')}
     >
       <span
         className={[
-          'grid h-14 w-14 place-items-center',
-          disabled ? 'bg-[#0A1931]/20 text-white' : 'bg-[#0A1931] text-[#C9A86A]',
+          'grid h-14 w-14 place-items-center rounded-2xl',
+          disabled ? 'bg-[#912fb1]/20 text-white' : 'bg-[#912fb1] text-[#e9d0f1]',
         ].join(' ')}
       >
         <Icon className="h-7 w-7" />
       </span>
       <span>
-        <span className="block font-medium text-[#0A1931]">{text}</span>
+        <span className="block font-medium text-[#130b16]">{text}</span>
         {description && (
-          <span className="mt-1 block text-sm text-[#4d5666]">
+          <span className="mt-1 block text-sm text-[#685a6d]">
             {description}
           </span>
         )}
         {disabled && disabledReason && (
-          <span className="mt-2 inline-block bg-[#C9A86A]/20 px-2 py-1 text-xs font-medium text-[#CC5A2A]">
+          <span className="mt-2 inline-block rounded-full bg-[#af47d2]/15 px-2.5 py-1 text-xs font-medium text-[#af47d2]">
             {disabledReason}
           </span>
         )}
       </span>
-      {disabled && <Lock className="h-4 w-4 text-[#4d5666]" />}
+      {disabled && <Lock className="h-4 w-4 text-[#685a6d]" />}
     </button>
   )
 }
@@ -290,22 +290,22 @@ const InstallAppMenuLink: React.FC = () => {
       type="button"
       onClick={handleClick}
       disabled={busy}
-      className="flex w-full items-center justify-between p-4 transition-colors hover:bg-[#F5F5F0] disabled:opacity-60"
+      className="flex w-full items-center justify-between p-4 transition-colors hover:bg-[#fbf5fc] disabled:opacity-60"
     >
       <span className="flex items-center gap-3">
-        <span className="grid h-9 w-9 place-items-center bg-[#0A1931] text-[#C9A86A]">
+        <span className="grid h-9 w-9 place-items-center bg-[#912fb1] text-[#e9d0f1] rounded-2xl">
           <Smartphone className="h-5 w-5" />
         </span>
         <span className="text-left">
-          <span className="block font-medium text-[#0A1931]">Install App</span>
-          <span className="block text-xs font-medium text-[#CC5A2A]">{subtitle}</span>
+          <span className="block font-medium text-[#130b16]">Install App</span>
+          <span className="block text-xs font-medium text-[#af47d2]">{subtitle}</span>
         </span>
       </span>
       <span className="flex items-center gap-2">
         {fullyDone ? (
           <Check className="h-4 w-4 text-green-600" />
         ) : (
-          <ChevronRight className="h-4 w-4 text-[#4d5666]" />
+          <ChevronRight className="h-4 w-4 text-[#685a6d]" />
         )}
       </span>
     </button>
@@ -341,7 +341,7 @@ const MenuLink: React.FC<MenuLinkProps> = ({
       disabled={disabled}
       className={[
         'flex w-full items-center justify-between p-4 transition-colors',
-        disabled ? 'cursor-not-allowed' : 'hover:bg-[#F5F5F0]',
+        disabled ? 'cursor-not-allowed' : 'hover:bg-[#fbf5fc]',
       ].join(' ')}
     >
       <span className="flex items-center gap-3">
@@ -349,8 +349,8 @@ const MenuLink: React.FC<MenuLinkProps> = ({
           className={[
             'grid h-9 w-9 place-items-center',
             disabled
-              ? 'bg-[#0A1931]/5 text-[#4d5666]'
-              : 'bg-[#0A1931] text-[#C9A86A]',
+              ? 'bg-[#912fb1]/5 text-[#685a6d]'
+              : 'bg-[#912fb1] text-[#e9d0f1]',
           ].join(' ')}
         >
           <Icon className="h-5 w-5" />
@@ -359,13 +359,13 @@ const MenuLink: React.FC<MenuLinkProps> = ({
           <span
             className={[
               'block font-medium',
-              disabled ? 'text-[#4d5666]' : 'text-[#0A1931]',
+              disabled ? 'text-[#685a6d]' : 'text-[#130b16]',
             ].join(' ')}
           >
             {text}
           </span>
           {disabled && disabledReason && (
-            <span className="block text-xs font-medium text-[#CC5A2A]">
+            <span className="block text-xs font-medium text-[#af47d2]">
               {disabledReason}
             </span>
           )}
@@ -374,14 +374,14 @@ const MenuLink: React.FC<MenuLinkProps> = ({
 
       <span className="flex items-center gap-2">
         {badge && !disabled && (
-          <span className="bg-[#CC5A2A] px-2 py-0.5 text-xs font-medium text-white">
+          <span className="bg-[#af47d2] px-2 py-0.5 text-xs font-medium text-white">
             {badge}
           </span>
         )}
         {disabled ? (
-          <Lock className="h-4 w-4 text-[#4d5666]" />
+          <Lock className="h-4 w-4 text-[#685a6d]" />
         ) : (
-          <ChevronRight className="h-4 w-4 text-[#4d5666]" />
+          <ChevronRight className="h-4 w-4 text-[#685a6d]" />
         )}
       </span>
     </button>

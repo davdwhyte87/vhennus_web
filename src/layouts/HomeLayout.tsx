@@ -79,7 +79,7 @@ const HomeLayout: React.FC = () => {
   }, [])
 
   return (
-    <div className="min-h-screen bg-[#F5F5F0] text-[#0A1931]">
+    <div className="min-h-screen bg-[#fbf5fc] text-[#130b16]">
       <div className="flex min-h-screen w-full">
         <AppSideNav />
 

@@ -115,15 +115,15 @@ const UserProfilePage: React.FC = () => {
                 .animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
                 .animate-slide-in { animation: slideIn 0.3s ease-out forwards; }
                 .profile-gradient {
-                    background: linear-gradient(135deg, #0A1931 0%, #CC5A2A 100%);
+                    background: linear-gradient(135deg, #912fb1 0%, #af47d2 100%);
                 }
                 .glass-card {
                     background: rgba(255, 255, 255, 0.95);
                     backdrop-filter: blur(10px);
                 }
                 .stat-card {
-                    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-                    border: 1px solid #e2e8f0;
+                    background: linear-gradient(135deg, #fbf5fc 0%, #f6ebf9 100%);
+                    border: 1px solid #eee3f2;
                 }
             `}</style>
 
@@ -136,7 +136,7 @@ const UserProfilePage: React.FC = () => {
                     {/* Enhanced Profile Header */}
                     <div className="relative animate-fade-in">
                         {/* Cover Image Section */}
-                        <div className="relative h-40 w-full overflow-hidden bg-[#0A1931]">
+                        <div className="relative h-40 w-full overflow-hidden bg-[#912fb1]">
                             {userProfile?.image ? (
                                 <img
                                     className="w-full h-full object-cover opacity-80"
@@ -144,7 +144,7 @@ const UserProfilePage: React.FC = () => {
                                     alt="Cover"
                                 />
                             ) : (
-                                <div className="absolute inset-0 bg-[#0A1931]/90"></div>
+                                <div className="absolute inset-0 bg-[#912fb1]/90"></div>
                             )}
                             {/* Gradient Overlay */}
                             <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>

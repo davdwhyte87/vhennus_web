@@ -54,7 +54,7 @@ const MyFriendRequestsPage = () => {
                     backdrop-filter: blur(10px);
                 }
                 .request-card {
-                    border-left: 3px solid #C9A86A;
+                    border-left: 3px solid #af47d2;
                     transition: all 0.3s ease;
                 }
                 .request-card:hover {
@@ -74,8 +74,8 @@ const MyFriendRequestsPage = () => {
                     {/* Header Section */}
                     <div className="px-4 py-6 animate-fade-in">
                         <div className="flex items-center space-x-3 mb-2">
-                            <div className="bg-[#0A1931] p-2">
-                                <Mail className="w-5 h-5 text-[#C9A86A]" />
+                            <div className="rounded-xl bg-[#912fb1] p-2">
+                                <Mail className="w-5 h-5 text-[#e9d0f1]" />
                             </div>
                             <div>
                                 <h1 className="text-xl font-bold text-gray-900">Friend Requests</h1>
@@ -85,8 +85,8 @@ const MyFriendRequestsPage = () => {
 
                         {/* Stats Badge */}
                         <div className="flex items-center space-x-4 mt-4">
-                            <div className="flex items-center space-x-2 px-3 py-2 bg-[#C9A86A]/15">
-                                <Users className="w-4 h-4 text-[#0A1931]" />
+                            <div className="flex items-center space-x-2 px-3 py-2 bg-[#af47d2]/15">
+                                <Users className="w-4 h-4 text-[#130b16]" />
                                 <span className="text-sm font-medium text-gray-700">
                                     {friendRequests.length} request{friendRequests.length !== 1 ? 's' : ''}
                                 </span>
@@ -108,8 +108,8 @@ const MyFriendRequestsPage = () => {
                             </div>
                         ) : (
                             <div className="text-center py-12 animate-fade-in">
-                                <div className="mx-auto mb-4 grid h-20 w-20 place-items-center rounded-full bg-[#0A1931]/5">
-                                    <Mail className="w-10 h-10 text-[#C9A86A]" />
+                                <div className="mx-auto mb-4 grid h-20 w-20 place-items-center rounded-full bg-[#912fb1]/5">
+                                    <Mail className="w-10 h-10 text-[#e9d0f1]" />
                                 </div>
                                 <h3 className="text-lg font-semibold text-gray-700 mb-2">No friend requests</h3>
                                 <p className="text-gray-500 mb-6">
@@ -195,7 +195,7 @@ const FriendRequestComponent: React.FC<FriendRequestComponentProps> = ({ friendR
     }
 
     return (
-        <div className="border border-[#C9A86A]/60 bg-white p-4 transition-colors hover:border-[#CC5A2A]">
+        <div className="border border-[#eee3f2] bg-white p-4 transition-colors hover:border-[#af47d2] rounded-2xl">
             <div
                 className="flex cursor-pointer items-center gap-4 text-left"
                 onClick={() => { navigate(`/user_profile/${friendRequest.requester}`) }}
@@ -209,9 +209,9 @@ const FriendRequestComponent: React.FC<FriendRequestComponentProps> = ({ friendR
                     <div className="absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full border-2 border-white bg-green-500" />
                 </div>
                 <div className="min-w-0 flex-1">
-                    <h3 className="truncate text-base font-semibold text-[#0A1931]">{friendRequest.name}</h3>
-                    <p className="truncate text-sm text-[#4d5666]">@{friendRequest.requester}</p>
-                    <p className="mt-0.5 flex items-center text-xs text-[#4d5666]">
+                    <h3 className="truncate text-base font-semibold text-[#130b16]">{friendRequest.name}</h3>
+                    <p className="truncate text-sm text-[#685a6d]">@{friendRequest.requester}</p>
+                    <p className="mt-0.5 flex items-center text-xs text-[#685a6d]">
                         <Calendar className="mr-1 h-3 w-3" />
                         {formatRequestDate(friendRequest.created_at)}
                     </p>

@@ -72,7 +72,7 @@ const MyProfilePage: React.FC = () => {
                 .animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
                 .animate-slide-in { animation: slideIn 0.3s ease-out forwards; }
                 .profile-gradient {
-                    background: linear-gradient(135deg, #0A1931 0%, #CC5A2A 100%);
+                    background: linear-gradient(135deg, #912fb1 0%, #af47d2 100%);
                 }
                 .glass-card {
                     background: rgba(255, 255, 255, 0.95);
@@ -146,9 +146,9 @@ const MyProfilePage: React.FC = () => {
                             </div>
 
                             {/* Skills & Interests */}
-                            <div className="border border-[#C9A86A]/40 bg-white p-4 mb-6">
+                            <div className="border border-[#eee3f2] bg-white p-4 mb-6 rounded-2xl">
                                 <div className="flex items-center justify-between mb-2">
-                                    <p className="text-sm font-semibold text-[#0A1931]">Skills & Interests</p>
+                                    <p className="text-sm font-semibold text-[#130b16]">Skills & Interests</p>
                                     <button
                                         type="button"
                                         onClick={() => navigate("/editprofile")}
@@ -168,8 +168,8 @@ const MyProfilePage: React.FC = () => {
                                                 key={t.id}
                                                 className={
                                                     t.kind === "skill"
-                                                        ? "bg-[#0A1931]/5 px-2 py-0.5 text-xs font-medium text-[#0A1931]"
-                                                        : "rounded-full bg-[#C9A86A]/20 px-2 py-0.5 text-xs font-medium text-[#0A1931]"
+                                                        ? "bg-[#912fb1]/5 px-2 py-0.5 text-xs font-medium text-[#130b16]"
+                                                        : "rounded-full bg-[#af47d2]/20 px-2 py-0.5 text-xs font-medium text-[#130b16]"
                                                 }
                                             >
                                                 {t.name}
@@ -204,11 +204,11 @@ const MyProfilePage: React.FC = () => {
                                 <div className="grid grid-cols-1 gap-3 mb-8">
                                 <div
                                     onClick={() => navigate("/find_friends")}
-                                    className="border border-[#C9A86A]/60 bg-white p-4 cursor-pointer hover:border-[#CC5A2A] transition-colors group"
+                                    className="border border-[#eee3f2] bg-white p-4 cursor-pointer hover:border-[#af47d2] transition-colors group rounded-2xl"
                                 >
                                     <div className="flex items-center space-x-3">
-                                        <div className="grid h-12 w-12 place-items-center bg-[#0A1931]">
-                                            <UserPlus className="w-6 h-6 text-[#C9A86A]" />
+                                        <div className="grid h-12 w-12 place-items-center bg-[#912fb1] rounded-2xl">
+                                            <UserPlus className="w-6 h-6 text-[#e9d0f1]" />
                                         </div>
                                         <div>
                                             <div className="font-semibold text-gray-900">Find Friends</div>
@@ -219,13 +219,13 @@ const MyProfilePage: React.FC = () => {
 
                                 <div
                                     onClick={() => navigate("/my_friend_requests")}
-                                    className="border border-[#C9A86A]/60 bg-white p-4 cursor-pointer hover:border-[#CC5A2A] transition-colors group"
+                                    className="border border-[#eee3f2] bg-white p-4 cursor-pointer hover:border-[#af47d2] transition-colors group rounded-2xl"
                                 >
                                     <div className="flex items-center space-x-3">
-                                        <div className="relative grid h-12 w-12 place-items-center bg-[#0A1931]">
-                                            <ListCheck className="w-6 h-6 text-[#C9A86A]" />
+                                        <div className="relative grid h-12 w-12 place-items-center bg-[#912fb1] rounded-2xl">
+                                            <ListCheck className="w-6 h-6 text-[#e9d0f1]" />
                                             {pendingRequests > 0 && (
-                                                <span className="absolute -right-2 -top-2 grid h-6 w-6 place-items-center rounded-full bg-[#CC5A2A] text-xs font-bold text-white">
+                                                <span className="absolute -right-2 -top-2 grid h-6 w-6 place-items-center rounded-full bg-[#af47d2] text-xs font-bold text-white">
                                                     {pendingRequests}
                                                 </span>
                                             )}
@@ -264,9 +264,9 @@ const MyProfilePage: React.FC = () => {
                                 ))}
                             </div>
                         ) : (
-                            <div className="border-2 border-dashed border-[#C9A86A] bg-white px-6 py-12 text-center">
-                                <div className="mx-auto mb-4 grid h-20 w-20 place-items-center rounded-full bg-[#0A1931]/5">
-                                    <Heart className="w-10 h-10 text-[#C9A86A]" />
+                            <div className="rounded-[24px] border-2 border-dashed border-[#eee3f2] bg-white px-6 py-12 text-center">
+                                <div className="mx-auto mb-4 grid h-20 w-20 place-items-center rounded-full bg-[#912fb1]/5">
+                                    <Heart className="w-10 h-10 text-[#e9d0f1]" />
                                 </div>
                                 <h3 className="text-xl font-semibold text-gray-700 mb-2">No posts yet</h3>
                                 <p className="text-gray-500 mb-6">Share your first post with the community!</p>
@@ -284,7 +284,7 @@ const MyProfilePage: React.FC = () => {
                         type="button"
                         onClick={() => navigate("/home/feeds/create-post")}
                         aria-label="Create post"
-                        className="fixed bottom-28 right-5 z-30 grid h-14 w-14 place-items-center rounded-full bg-[#0A1931] text-white shadow-2xl transition-colors hover:bg-[#CC5A2A] sm:right-8 lg:bottom-8"
+                        className="fixed bottom-28 right-5 z-30 grid h-14 w-14 place-items-center rounded-full bg-[#912fb1] text-white shadow-2xl transition-colors hover:bg-[#af47d2] sm:right-8 lg:bottom-8"
                     >
                         <svg className="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
