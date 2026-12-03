@@ -66,11 +66,11 @@ export default function TagPicker({
       pill ? 'rounded-full' : '',
       active
         ? pill
-          ? 'bg-[#CC5A2A] text-white'
-          : 'bg-[#0A1931] text-[#C9A86A]'
+          ? 'bg-[#af47d2] text-white'
+          : 'bg-[#912fb1] text-[#e9d0f1]'
         : pill
-          ? 'bg-[#C9A86A]/20 text-[#0A1931]'
-          : 'bg-[#0A1931]/5 text-[#0A1931]',
+          ? 'bg-[#af47d2]/20 text-[#130b16]'
+          : 'bg-[#912fb1]/5 text-[#130b16]',
     ].join(' ')
 
   return (
@@ -94,7 +94,7 @@ export default function TagPicker({
       )}
 
       <div className="relative">
-        <div className="flex items-center border border-[#0A1931]/25 bg-white px-3">
+        <div className="flex items-center rounded-2xl border border-[#eee3f2] bg-white px-3">
           <Search className="h-4 w-4 shrink-0 text-gray-400" />
           <input
             ref={inputRef}
@@ -127,7 +127,7 @@ export default function TagPicker({
                   : `${placeholder} (${tags.length})`
             }
             disabled={tags.length === 0}
-            className="h-10 w-full bg-transparent px-2 text-sm text-[#0A1931] outline-none placeholder:text-[#6b7180] disabled:opacity-60"
+            className="h-10 w-full bg-transparent px-2 text-sm text-[#130b16] outline-none placeholder:text-[#85758a] disabled:opacity-60"
           />
           {query ? (
             <button
@@ -145,7 +145,7 @@ export default function TagPicker({
         </div>
 
         {open && tags.length > 0 && (
-          <div className="absolute inset-x-0 top-full z-30 max-h-52 overflow-y-auto border border-[#0A1931]/25 bg-white shadow-lg">
+          <div className="absolute inset-x-0 top-full z-30 mt-1 max-h-52 overflow-y-auto rounded-2xl border border-[#eee3f2] bg-white shadow-lg">
             {matches.length === 0 ? (
               <p className="px-3 py-3 text-sm text-gray-500">
                 No matches for “{query.trim()}”
@@ -165,7 +165,7 @@ export default function TagPicker({
                       setQuery('')
                       inputRef.current?.focus()
                     }}
-                    className="flex w-full items-center justify-between px-3 py-2 text-left text-sm text-[#0A1931] hover:bg-[#C9A86A]/15 disabled:opacity-40"
+                    className="flex w-full items-center justify-between px-3 py-2 text-left text-sm text-[#130b16] hover:bg-[#af47d2]/15 disabled:opacity-40"
                   >
                     <span className="truncate">{t.name}</span>
                     {active && <Check className="h-4 w-4 shrink-0 text-green-700" />}

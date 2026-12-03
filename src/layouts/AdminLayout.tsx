@@ -73,11 +73,11 @@ const AdminLayout: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F5F0] text-[#0A1931]">
+    <div className="min-h-screen bg-[#fbf5fc] text-[#130b16]">
       <div className="flex min-h-screen w-full">
-        <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-[#C9A86A]/60 bg-[#0A1931] text-[#F5F5F0] lg:flex">
+        <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-[#eee3f2] bg-[radial-gradient(120%_70%_at_50%_120%,#561c69_0%,#3e164b_55%,#160a1a_100%)] text-[#ffffff] lg:flex">
           <div className="px-6 pb-6 pt-8">
-            <p className="font-mono text-[10px] uppercase tracking-[.18em] text-[#C9A86A]">
+            <p className="font-medium text-[13px] text-[#e9d0f1]">
               Vhennus Admin
             </p>
             <p className="mt-1 font-serif text-2xl tracking-tight">
@@ -94,7 +94,7 @@ const AdminLayout: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/logout')}
-            className="mx-3 mb-6 flex items-center gap-3 px-4 py-3 text-left text-[15px] text-[#d7dce4] transition-colors hover:bg-white/10 hover:text-white"
+            className="mx-3 mb-6 flex items-center gap-3 rounded-full px-4 py-3 text-left text-[15px] text-[#ecdcf2] transition-colors hover:bg-white/10 hover:text-white"
           >
             <LogOut className="h-5 w-5" />
             Logout
@@ -102,17 +102,17 @@ const AdminLayout: React.FC = () => {
         </aside>
 
         <div className="min-w-0 flex-1">
-          <nav className="sticky top-0 z-40 border-b border-[#C9A86A]/60 bg-[#0A1931] text-[#F5F5F0] lg:hidden">
+          <nav className="sticky top-0 z-40 border-b border-[#eee3f2] bg-[#912fb1] text-[#ffffff] lg:hidden">
             <div className="flex items-center gap-2 px-2 py-3">
               <button
                 type="button"
                 aria-label="Open menu"
                 onClick={() => setMenuOpen(true)}
-                className="grid place-items-center p-2 text-[#F5F5F0] hover:text-[#C9A86A]"
+                className="grid place-items-center p-2 text-[#ffffff] hover:text-[#e9d0f1]"
               >
                 <Menu className="h-6 w-6" />
               </button>
-              <p className="font-mono text-[10px] uppercase tracking-[.18em] text-[#C9A86A]">
+              <p className="font-medium text-[13px] text-[#e9d0f1]">
                 Vhennus Admin
               </p>
             </div>
@@ -123,16 +123,16 @@ const AdminLayout: React.FC = () => {
                 className="absolute inset-0 bg-black/50"
                 onClick={() => setMenuOpen(false)}
               />
-              <aside className="absolute inset-y-0 left-0 flex w-64 flex-col bg-[#0A1931] text-[#F5F5F0]">
+              <aside className="absolute inset-y-0 left-0 flex w-64 flex-col bg-[#912fb1] text-[#ffffff]">
                 <div className="flex items-center justify-between px-4 pb-4 pt-5">
-                  <p className="font-mono text-[10px] uppercase tracking-[.18em] text-[#C9A86A]">
+                  <p className="font-medium text-[13px] text-[#e9d0f1]">
                     Vhennus Admin
                   </p>
                   <button
                     type="button"
                     aria-label="Close menu"
                     onClick={() => setMenuOpen(false)}
-                    className="grid place-items-center p-2 text-[#F5F5F0] hover:text-[#C9A86A]"
+                    className="grid place-items-center p-2 text-[#ffffff] hover:text-[#e9d0f1]"
                   >
                     <X className="h-6 w-6" />
                   </button>
@@ -145,7 +145,7 @@ const AdminLayout: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => go('/logout')}
-                  className="mx-3 mb-6 flex items-center gap-3 px-4 py-3 text-left text-[15px] text-[#d7dce4] transition-colors hover:bg-white/10 hover:text-white"
+                  className="mx-3 mb-6 flex items-center gap-3 rounded-full px-4 py-3 text-left text-[15px] text-[#ecdcf2] transition-colors hover:bg-white/10 hover:text-white"
                 >
                   <LogOut className="h-5 w-5" />
                   Logout
@@ -171,10 +171,10 @@ function AdminNavItem({ entry, onNavigate }: { entry: NavEntry; onNavigate: (rou
   const expanded = manualOpen ?? active
 
   const baseClass = [
-    'flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] transition-colors',
+    'flex w-full items-center gap-3 rounded-full px-4 py-3 text-left text-[15px] transition-colors',
     active
-      ? 'bg-[#F5F5F0] font-medium text-[#0A1931]'
-      : 'text-[#d7dce4] hover:bg-white/10 hover:text-white',
+      ? 'bg-white font-medium text-[#912fb1]'
+      : 'text-[#ecdcf2] hover:bg-white/10 hover:text-white',
   ].join(' ')
 
   if (!children || children.length === 0) {
@@ -204,7 +204,7 @@ function AdminNavItem({ entry, onNavigate }: { entry: NavEntry; onNavigate: (rou
         <ChevronDown className={['h-4 w-4 transition-transform', expanded ? 'rotate-180' : ''].join(' ')} />
       </button>
       {expanded && (
-        <div className="ml-9 space-y-0.5 border-l border-[#C9A86A]/40 py-1 pl-3">
+        <div className="ml-9 space-y-0.5 border-l border-white/15 py-1 pl-3">
           {children.map((child) => {
             const childActive = location.pathname === child.route
             return (
@@ -214,7 +214,7 @@ function AdminNavItem({ entry, onNavigate }: { entry: NavEntry; onNavigate: (rou
                 onClick={() => onNavigate(child.route)}
                 className={[
                   'block w-full px-2 py-2 text-left text-sm transition-colors',
-                  childActive ? 'font-semibold text-[#C9A86A]' : 'text-[#d7dce4] hover:text-white',
+                  childActive ? 'font-semibold text-[#e9d0f1]' : 'text-[#ecdcf2] hover:text-white',
                 ].join(' ')}
               >
                 {child.label}

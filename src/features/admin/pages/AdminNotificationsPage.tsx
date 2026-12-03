@@ -132,22 +132,22 @@ const AdminNotificationsPage: React.FC = () => {
         {/* Composer */}
         <AppCard className="p-5 lg:col-span-3">
           <div className="flex items-center gap-2">
-            <span className="grid h-9 w-9 place-items-center bg-[#0A1931] text-[#C9A86A]">
+            <span className="grid h-9 w-9 place-items-center bg-[#912fb1] text-[#e9d0f1] rounded-2xl">
               <Megaphone className="h-5 w-5" />
             </span>
             <div>
-              <h2 className="font-semibold text-[#0A1931]">Broadcast</h2>
-              <p className="flex items-center gap-1 text-xs text-[#4d5666]">
+              <h2 className="font-semibold text-[#130b16]">Broadcast</h2>
+              <p className="flex items-center gap-1 text-xs text-[#685a6d]">
                 <Users className="h-3 w-3" />
                 {totalUsers === null
                   ? 'Reaches every user'
                   : `Reaches all ${totalUsers} user${totalUsers === 1 ? '' : 's'}`}
               </p>
-              <p className="mt-1 text-xs font-medium text-[#4d5666]">
+              <p className="mt-1 text-xs font-medium text-[#685a6d]">
                 {pushStatus === null ? (
                   'Checking push reach…'
                 ) : pushStatus.users_with_tokens === 0 ? (
-                  <span className="text-[#CC5A2A]">
+                  <span className="text-[#af47d2]">
                     Push reach: 0 devices — no one has enabled push yet. Users
                     enable it in the installed app → Notifications.
                   </span>
@@ -162,9 +162,9 @@ const AdminNotificationsPage: React.FC = () => {
           </div>
 
           <label className="mt-5 block">
-            <span className="mb-1 flex items-center justify-between text-sm font-medium text-[#0A1931]">
+            <span className="mb-1 flex items-center justify-between text-sm font-medium text-[#130b16]">
               Title
-              <span className="text-xs font-normal text-[#4d5666]">
+              <span className="text-xs font-normal text-[#685a6d]">
                 {title.length}/{TITLE_MAX}
               </span>
             </span>
@@ -174,14 +174,14 @@ const AdminNotificationsPage: React.FC = () => {
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. New feature is live"
               maxLength={TITLE_MAX}
-              className="w-full border border-[#C9A86A]/60 bg-white px-3 py-2.5 text-sm text-[#0A1931] placeholder:text-gray-400 focus:border-[#CC5A2A] focus:outline-none"
+              className="w-full rounded-xl border border-[#eee3f2] bg-white px-3 py-2.5 text-sm text-[#130b16] placeholder:text-gray-400 focus:border-[#af47d2] focus:outline-none"
             />
           </label>
 
           <label className="mt-4 block">
-            <span className="mb-1 flex items-center justify-between text-sm font-medium text-[#0A1931]">
+            <span className="mb-1 flex items-center justify-between text-sm font-medium text-[#130b16]">
               Message
-              <span className="text-xs font-normal text-[#4d5666]">
+              <span className="text-xs font-normal text-[#685a6d]">
                 {body.length}/{BODY_MAX}
               </span>
             </span>
@@ -191,22 +191,22 @@ const AdminNotificationsPage: React.FC = () => {
               placeholder="Type the notification text every user will receive…"
               rows={5}
               maxLength={BODY_MAX}
-              className="w-full resize-none border border-[#C9A86A]/60 bg-white px-3 py-2.5 text-sm leading-relaxed text-[#0A1931] placeholder:text-gray-400 focus:border-[#CC5A2A] focus:outline-none"
+              className="w-full resize-none rounded-xl border border-[#eee3f2] bg-white px-3 py-2.5 text-sm leading-relaxed text-[#130b16] placeholder:text-gray-400 focus:border-[#af47d2] focus:outline-none"
             />
           </label>
 
           <label className="mt-4 block">
-            <span className="mb-1 block text-sm font-medium text-[#0A1931]">
-              Link <span className="font-normal text-[#4d5666]">(optional)</span>
+            <span className="mb-1 block text-sm font-medium text-[#130b16]">
+              Link <span className="font-normal text-[#685a6d]">(optional)</span>
             </span>
             <input
               type="text"
               value={link}
               onChange={(e) => setLink(e.target.value)}
               placeholder="e.g. /home/feeds"
-              className="w-full border border-[#C9A86A]/60 bg-white px-3 py-2.5 text-sm text-[#0A1931] placeholder:text-gray-400 focus:border-[#CC5A2A] focus:outline-none"
+              className="w-full rounded-xl border border-[#eee3f2] bg-white px-3 py-2.5 text-sm text-[#130b16] placeholder:text-gray-400 focus:border-[#af47d2] focus:outline-none"
             />
-            <span className="mt-1 block text-xs text-[#4d5666]">
+            <span className="mt-1 block text-xs text-[#685a6d]">
               Where tapping the notification takes the user.
             </span>
           </label>
@@ -226,19 +226,19 @@ const AdminNotificationsPage: React.FC = () => {
         {/* Preview + last result */}
         <div className="space-y-4 lg:col-span-2">
           <AppCard className="p-5">
-            <h2 className="text-sm font-semibold text-[#0A1931]">
+            <h2 className="text-sm font-semibold text-[#130b16]">
               How users will see it
             </h2>
-            <div className="mt-3 overflow-hidden rounded-2xl border border-[#E8E0CF]">
-              <div className="flex items-center gap-2 bg-[#0A1931] px-4 py-2.5 text-white">
-                <BellRing className="h-4 w-4 text-[#C9A86A]" />
+            <div className="mt-3 overflow-hidden rounded-2xl border border-[#eee3f2]">
+              <div className="flex items-center gap-2 bg-[#912fb1] px-4 py-2.5 text-white rounded-full">
+                <BellRing className="h-4 w-4 text-[#e9d0f1]" />
                 <span className="text-xs font-semibold">Vhennus • now</span>
               </div>
               <div className="bg-white px-4 py-3">
-                <p className="truncate text-sm font-bold text-[#0A1931]">
+                <p className="truncate text-sm font-bold text-[#130b16]">
                   {title.trim() === '' ? 'Your title here' : title.trim()}
                 </p>
-                <p className="mt-1 line-clamp-3 text-sm leading-relaxed text-[#4d5666]">
+                <p className="mt-1 line-clamp-3 text-sm leading-relaxed text-[#685a6d]">
                   {body.trim() === ''
                     ? 'Your message text will appear here, in the inbox and as a push notification.'
                     : body.trim()}
@@ -262,10 +262,10 @@ const AdminNotificationsPage: React.FC = () => {
           )}
 
           <AppCard className="p-5">
-            <h2 className="text-sm font-semibold text-[#0A1931]">
+            <h2 className="text-sm font-semibold text-[#130b16]">
               Send a test to one user
             </h2>
-            <p className="mt-1 text-xs text-[#4d5666]">
+            <p className="mt-1 text-xs text-[#685a6d]">
               Debugging delivery? Fire a single test and watch that device.
             </p>
             <div className="mt-3 flex gap-2">
@@ -274,7 +274,7 @@ const AdminNotificationsPage: React.FC = () => {
                 value={testUser}
                 onChange={(e) => setTestUser(e.target.value)}
                 placeholder="user_name"
-                className="min-w-0 flex-1 border border-[#C9A86A]/60 bg-white px-3 py-2.5 text-sm text-[#0A1931] placeholder:text-gray-400 focus:border-[#CC5A2A] focus:outline-none"
+                className="min-w-0 flex-1 rounded-xl border border-[#eee3f2] bg-white px-3 py-2.5 text-sm text-[#130b16] placeholder:text-gray-400 focus:border-[#af47d2] focus:outline-none"
               />
               <AppButton
                 size="sm"
@@ -300,17 +300,17 @@ const AdminNotificationsPage: React.FC = () => {
                 : 'Start 10-min heartbeat (1 ping/min)'}
             </AppButton>
             {testResult && (
-              <div className="mt-3 space-y-1 rounded-xl bg-[#F5F5F0] p-3 text-xs">
+              <div className="mt-3 space-y-1 rounded-xl bg-[#fbf5fc] p-3 text-xs">
                 <TestLine ok={testResult.stored} label="Inbox row stored" />
                 <TestLine ok={testResult.has_token} label="Device token on file" />
                 <TestLine ok={testResult.push_sent} label="FCM accepted the push" />
                 {!testResult.has_token && (
-                  <p className="pt-1 text-[#CC5A2A]">
+                  <p className="pt-1 text-[#af47d2]">
                     No token — enable push inside that user's installed app first.
                   </p>
                 )}
                 {testResult.has_token && !testResult.push_sent && (
-                  <p className="pt-1 text-[#CC5A2A]">
+                  <p className="pt-1 text-[#af47d2]">
                     Token exists but FCM rejected it — check server logs.
                   </p>
                 )}
@@ -326,18 +326,18 @@ const AdminNotificationsPage: React.FC = () => {
         title="Send broadcast?"
         size="sm"
       >
-        <p className="text-sm leading-relaxed text-[#4d5666]">
+        <p className="text-sm leading-relaxed text-[#685a6d]">
           This will notify{' '}
-          <span className="font-bold text-[#0A1931]">
+          <span className="font-bold text-[#130b16]">
             {totalUsers === null ? 'every user' : `all ${totalUsers} users`}
           </span>{' '}
           immediately, in-app and by push. This can't be undone.
         </p>
-        <div className="mt-4 rounded-xl bg-[#F5F5F0] p-3">
-          <p className="truncate text-sm font-bold text-[#0A1931]">
+        <div className="mt-4 rounded-xl bg-[#fbf5fc] p-3">
+          <p className="truncate text-sm font-bold text-[#130b16]">
             {title.trim()}
           </p>
-          <p className="mt-1 line-clamp-3 text-sm text-[#4d5666]">
+          <p className="mt-1 line-clamp-3 text-sm text-[#685a6d]">
             {body.trim()}
           </p>
         </div>
@@ -363,7 +363,7 @@ const AdminNotificationsPage: React.FC = () => {
 export default AdminNotificationsPage
 
 const TestLine: React.FC<{ ok: boolean; label: string }> = ({ ok, label }) => (
-  <p className={ok ? 'text-green-700' : 'text-[#4d5666]'}>
+  <p className={ok ? 'text-green-700' : 'text-[#685a6d]'}>
     {ok ? '✓' : '○'} {label}
   </p>
 )

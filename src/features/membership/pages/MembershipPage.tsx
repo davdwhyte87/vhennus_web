@@ -82,38 +82,38 @@ const MembershipPage: React.FC = () => {
     <div className="min-h-screen">
       <main className="px-5 py-6 sm:px-8">
         {loading || isMember === null ? (
-          <div className="flex items-center justify-center gap-2 py-16 text-[#4d5666]">
+          <div className="flex items-center justify-center gap-2 py-16 text-[#685a6d]">
             <Loader2 className="h-5 w-5 animate-spin" />
             Loading membership…
           </div>
         ) : error !== null ? (
-          <AppCard className="p-6 text-center text-[#CC5A2A]">{error}</AppCard>
+          <AppCard className="p-6 text-center text-[#af47d2]">{error}</AppCard>
         ) : isMember ? (
           <MemberView />
         ) : pendingReview ? (
           <AppCard className="p-6 text-center">
-            <BadgeCheck className="mx-auto h-10 w-10 text-[#C9A86A]" />
-            <h2 className="mt-3 font-serif text-2xl text-[#0A1931]">
+            <BadgeCheck className="mx-auto h-10 w-10 text-[#e9d0f1]" />
+            <h2 className="mt-3 font-serif text-2xl text-[#130b16]">
               Application received
             </h2>
-            <p className="mt-2 text-[15px] text-[#4d5666]">
+            <p className="mt-2 text-[15px] text-[#685a6d]">
               Thank you, we will evaluate and be in touch with you.
             </p>
           </AppCard>
         ) : (
           <AppCard className="p-6 text-center">
-            <Award className="mx-auto h-10 w-10 text-[#C9A86A]" />
-            <h2 className="mt-3 font-serif text-2xl text-[#0A1931]">
+            <Award className="mx-auto h-10 w-10 text-[#e9d0f1]" />
+            <h2 className="mt-3 font-serif text-2xl text-[#130b16]">
               You are not a member yet
             </h2>
             {paused ? (
-              <p className="mt-2 text-[15px] text-[#4d5666]">
+              <p className="mt-2 text-[15px] text-[#685a6d]">
                 Membership applications are currently paused. Please check
                 back later.
               </p>
             ) : (
               <>
-                <p className="mt-2 text-[15px] text-[#4d5666]">
+                <p className="mt-2 text-[15px] text-[#685a6d]">
                   Join the Vhennus community and build together.
                 </p>
                 <AppButton
@@ -133,7 +133,7 @@ const MembershipPage: React.FC = () => {
         onClose={() => setWhitePaperOpen(false)}
         title="Become a member"
       >
-        <p className="text-[15px] text-[#0A1931]">
+        <p className="text-[15px] text-[#130b16]">
           Have you read the white paper?
         </p>
         <div className="mt-4 flex gap-3">
@@ -154,11 +154,11 @@ const MembershipPage: React.FC = () => {
             No
           </AppButton>
         </div>
-        <p className="mt-4 text-sm text-[#4d5666]">
+        <p className="mt-4 text-sm text-[#685a6d]">
           You can read the white paper on our{' '}
           <button
             type="button"
-            className="font-medium text-[#CC5A2A] underline"
+            className="font-medium text-[#af47d2] underline"
             onClick={() => {
               setWhitePaperOpen(false)
               navigate('/')
@@ -168,7 +168,7 @@ const MembershipPage: React.FC = () => {
           </button>{' '}
           or{' '}
           <a
-            className="font-medium text-[#CC5A2A] underline"
+            className="font-medium text-[#af47d2] underline"
             href={WHITE_PAPER_URL}
             target="_blank"
             rel="noopener noreferrer"
@@ -243,21 +243,21 @@ const MemberView: React.FC = () => {
   const earned = ALL_BADGES.filter((badge) => owned.has(badge))
   return (
     <div className="space-y-5">
-      <div className="overflow-hidden rounded-2xl bg-[#0A1931] text-[#F5F5F0]">
-        <div className="h-1 bg-gradient-to-r from-[#C9A86A] via-[#e8c97a] to-[#CC5A2A]" />
+      <div className="overflow-hidden rounded-2xl bg-[#912fb1] text-[#ffffff]">
+        <div className="h-1 bg-gradient-to-r from-[#af47d2] via-[#e9d0f1] to-[#af47d2]" />
         <div className="flex items-center gap-4 p-6 text-left">
-          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#C9A86A] font-serif text-2xl text-[#0A1931]">
+          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#af47d2] font-serif text-2xl text-[#130b16]">
             {(authUserName || 'V').charAt(0).toUpperCase()}
           </span>
           <div className="min-w-0">
-            <p className="font-mono text-[10px] uppercase tracking-[.2em] text-[#C9A86A]">
+            <p className="font-medium text-[13px] text-[#e9d0f1]">
               Vhennus Member
             </p>
             <h2 className="mt-1 truncate font-serif text-2xl tracking-tight">
               {authUserName || 'Welcome'}
             </h2>
-            <p className="mt-1 flex items-center gap-1.5 text-sm text-[#d7dce4]">
-              <BadgeCheck className="h-4 w-4 text-[#C9A86A]" />
+            <p className="mt-1 flex items-center gap-1.5 text-sm text-[#ecdcf2]">
+              <BadgeCheck className="h-4 w-4 text-[#e9d0f1]" />
               Membership active
             </p>
           </div>
@@ -266,19 +266,19 @@ const MemberView: React.FC = () => {
 
       <section className="text-left">
         <div className="flex items-baseline justify-between">
-          <h3 className="font-serif text-xl text-[#0A1931]">Commitment</h3>
-          <p className="text-sm font-medium text-[#CC5A2A]">
+          <h3 className="font-serif text-xl text-[#130b16]">Commitment</h3>
+          <p className="text-sm font-medium text-[#af47d2]">
             Level {DUMMY_COMMITMENT_LEVEL} of 10
           </p>
         </div>
-        <div className="mt-3 rounded-2xl border border-[#C9A86A]/60 bg-white p-5">
-          <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#0A1931]/10">
+        <div className="mt-3 rounded-2xl border border-[#eee3f2] bg-white p-5">
+          <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#912fb1]/10">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#C9A86A] to-[#CC5A2A]"
+              className="h-full rounded-full bg-gradient-to-r from-[#af47d2] to-[#af47d2]"
               style={{ width: `${DUMMY_COMMITMENT_LEVEL * 10}%` }}
             />
           </div>
-          <p className="mt-3 text-sm text-[#4d5666]">
+          <p className="mt-3 text-sm text-[#685a6d]">
             Keep building with the community to raise your commitment.
           </p>
         </div>
@@ -286,13 +286,13 @@ const MemberView: React.FC = () => {
 
       <section className="text-left">
         <div className="flex items-baseline justify-between">
-          <h3 className="font-serif text-xl text-[#0A1931]">Badges</h3>
+          <h3 className="font-serif text-xl text-[#130b16]">Badges</h3>
           <div className="flex items-baseline gap-3">
-            <p className="text-sm text-[#4d5666]">{earned.length} earned</p>
+            <p className="text-sm text-[#685a6d]">{earned.length} earned</p>
             <button
               type="button"
               onClick={() => navigate('/home/membership/badges')}
-              className="text-sm font-medium text-[#CC5A2A] hover:text-[#0A1931]"
+              className="text-sm font-medium text-[#af47d2] hover:text-[#130b16]"
             >
               Read more about badges
             </button>
@@ -317,7 +317,7 @@ const MemberView: React.FC = () => {
                     )}
                   />
                 </span>
-                <p className="mt-2 text-xs font-semibold text-[#0A1931]">
+                <p className="mt-2 text-xs font-semibold text-[#130b16]">
                   {badge}
                 </p>
               </div>

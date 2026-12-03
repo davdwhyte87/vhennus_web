@@ -154,14 +154,14 @@ const FindFriendsPage = () => {
                     backdrop-filter: blur(10px);
                 }
                 .search-card {
-                    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-                    border: 1px solid #e2e8f0;
+                    background: linear-gradient(135deg, #fbf5fc 0%, #f6ebf9 100%);
+                    border: 1px solid #eee3f2;
                 }
                 .request-card {
-                    border-left: 4px solid #C9A86A;
+                    border-left: 4px solid #af47d2;
                 }
                 .search-highlight {
-                    background: rgba(201, 168, 106, 0.12);
+                    background: rgba(175,71,210, 0.12);
                 }
             `}</style>
 
@@ -173,8 +173,8 @@ const FindFriendsPage = () => {
                     <div className="p-4 flex-shrink-0 animate-fade-in">
                         <div className="relative mb-2">
                             <div className="flex items-center space-x-2 mb-3">
-                                <div className="bg-[#0A1931] p-2">
-                                    <Search className="w-5 h-5 text-[#C9A86A]" />
+                                <div className="rounded-xl bg-[#912fb1] p-2">
+                                    <Search className="w-5 h-5 text-[#e9d0f1]" />
                                 </div>
                                 <h2 className="text-lg font-semibold text-gray-900">Search Friends</h2>
                             </div>
@@ -192,7 +192,7 @@ const FindFriendsPage = () => {
                                             type="button"
                                             onClick={() => getFriend()}
                                             disabled={isLoadingsearch}
-                                            className="flex h-full items-center bg-primary p-3 text-white transition-colors hover:bg-primary/90 active:bg-primary/80 disabled:opacity-70"
+                                            className="mr-1 flex h-11 w-11 items-center justify-center rounded-full bg-primary text-white transition-colors hover:bg-primary/90 active:bg-primary/80 disabled:opacity-70"
                                             aria-label="Search"
                                         >
                                             {isLoadingsearch ? <Loader2 className="h-5 w-5 animate-spin" /> : <Search className="h-5 w-5" />}
@@ -223,9 +223,9 @@ const FindFriendsPage = () => {
 
                             {showFilters && (
                                 <div className="mt-3 space-y-3 animate-fade-in">
-                                    <div className="border border-[#C9A86A]/40 bg-white p-3">
-                                        <p className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-[#0A1931]">
-                                            <Sparkles className="h-4 w-4 text-[#CC5A2A]" />
+                                    <div className="border border-[#eee3f2] bg-white p-3 rounded-2xl">
+                                        <p className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-[#130b16]">
+                                            <Sparkles className="h-4 w-4 text-[#af47d2]" />
                                             Skills
                                         </p>
                                         <TagPicker
@@ -239,9 +239,9 @@ const FindFriendsPage = () => {
                                         />
                                     </div>
 
-                                    <div className="border border-[#C9A86A]/40 bg-white p-3">
-                                        <p className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-[#0A1931]">
-                                            <Heart className="h-4 w-4 text-[#CC5A2A]" />
+                                    <div className="border border-[#eee3f2] bg-white p-3 rounded-2xl">
+                                        <p className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-[#130b16]">
+                                            <Heart className="h-4 w-4 text-[#af47d2]" />
                                             Interests
                                         </p>
                                         <TagPicker
@@ -278,8 +278,8 @@ const FindFriendsPage = () => {
                         <div className="px-4 pb-4 animate-slide-in">
                             <div className="flex items-center justify-between mb-3">
                                 <div className="flex items-center space-x-2">
-                                    <div className="bg-[#C9A86A]/20 p-2">
-                                        <Mail className="w-5 h-5 text-[#0A1931]" />
+                                    <div className="bg-[#af47d2]/20 p-2">
+                                        <Mail className="w-5 h-5 text-[#130b16]" />
                                     </div>
                                     <h3 className="font-semibold text-gray-900">Friend Requests</h3>
                                 </div>
@@ -389,8 +389,8 @@ const FindFriendsPage = () => {
                             </>
                         ) : !searchData && friendSearchResults.length === 0 && !hasSearched ? (
                             <div className="text-center py-12 animate-fade-in">
-                                    <div className="mx-auto mb-6 grid h-24 w-24 place-items-center rounded-full bg-[#C9A86A]/20">
-                                        <UserPlus className="w-12 h-12 text-[#0A1931]" />
+                                    <div className="mx-auto mb-6 grid h-24 w-24 place-items-center rounded-full bg-[#af47d2]/20">
+                                        <UserPlus className="w-12 h-12 text-[#130b16]" />
                                     </div>
                                 <h3 className="text-xl font-bold text-gray-900 mb-3">Find Your Friends</h3>
                                 <p className="text-gray-600 max-w-md mx-auto mb-8 px-4">
@@ -399,16 +399,16 @@ const FindFriendsPage = () => {
 
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-2xl mx-auto mb-8 px-4">
                                     <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
-                                        <div className="mx-auto mb-3 grid h-10 w-10 place-items-center bg-[#0A1931]/5">
-                                            <Search className="w-5 h-5 text-[#0A1931]" />
+                                        <div className="mx-auto mb-3 grid h-10 w-10 place-items-center bg-[#912fb1]/5 rounded-2xl">
+                                            <Search className="w-5 h-5 text-[#130b16]" />
                                         </div>
                                         <h4 className="font-semibold text-gray-900 mb-1 text-center">1. Search</h4>
                                         <p className="text-sm text-gray-500 text-center">Name, username, or bio</p>
                                     </div>
 
                                     <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
-                                        <div className="mx-auto mb-3 grid h-10 w-10 place-items-center bg-[#0A1931]/5">
-                                            <UserCheck className="w-5 h-5 text-[#CC5A2A]" />
+                                        <div className="mx-auto mb-3 grid h-10 w-10 place-items-center bg-[#912fb1]/5 rounded-2xl">
+                                            <UserCheck className="w-5 h-5 text-[#af47d2]" />
                                         </div>
                                         <h4 className="font-semibold text-gray-900 mb-1 text-center">2. Filter</h4>
                                         <p className="text-sm text-gray-500 text-center">By skills &amp; interests</p>
@@ -459,7 +459,7 @@ const FriendSearchResult: React.FC<FriendSearchProps> = ({ friend, friendRequest
     }
 
     return (
-        <div className="border border-[#C9A86A]/60 bg-white p-4 transition-colors hover:border-[#CC5A2A]">
+        <div className="border border-[#eee3f2] bg-white p-4 transition-colors hover:border-[#af47d2] rounded-2xl">
             <div className="flex items-center justify-between gap-3">
                 {/* User Info */}
                 <div
@@ -475,27 +475,27 @@ const FriendSearchResult: React.FC<FriendSearchProps> = ({ friend, friendRequest
                         <div className="absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full border-2 border-white bg-green-500" />
                     </div>
                     <div className="min-w-0 flex-1">
-                        <h3 className="truncate text-base font-semibold text-[#0A1931]">{friend.name || friend.user_name}</h3>
-                        <p className="truncate text-sm text-[#4d5666]">@{friend.user_name}</p>
+                        <h3 className="truncate text-base font-semibold text-[#130b16]">{friend.name || friend.user_name}</h3>
+                        <p className="truncate text-sm text-[#685a6d]">@{friend.user_name}</p>
                         {friend.bio && (
-                            <p className="mt-0.5 truncate text-left text-sm text-[#4d5666]">{friend.bio}</p>
+                            <p className="mt-0.5 truncate text-left text-sm text-[#685a6d]">{friend.bio}</p>
                         )}
                         {(friend.skills.length > 0 || friend.interests.length > 0) && (
                             <div className="mt-1.5 flex flex-wrap gap-1">
                                 {friend.skills.slice(0, 3).map((s) => (
-                                    <span key={s.id} className="bg-[#0A1931]/5 px-2 py-0.5 text-[11px] font-medium text-[#0A1931]">
+                                    <span key={s.id} className="bg-[#912fb1]/5 px-2 py-0.5 text-[11px] font-medium text-[#130b16]">
                                         {s.name}
                                     </span>
                                 ))}
                                 {friend.interests.slice(0, 3).map((s) => (
-                                    <span key={s.id} className="rounded-full bg-[#C9A86A]/20 px-2 py-0.5 text-[11px] font-medium text-[#0A1931]">
+                                    <span key={s.id} className="rounded-full bg-[#af47d2]/20 px-2 py-0.5 text-[11px] font-medium text-[#130b16]">
                                         {s.name}
                                     </span>
                                 ))}
                             </div>
                         )}
                         {hasPendingRequest && (
-                            <p className="mt-1 text-xs font-medium text-[#CC5A2A]">
+                            <p className="mt-1 text-xs font-medium text-[#af47d2]">
                                 Request pending
                             </p>
                         )}
@@ -505,7 +505,7 @@ const FriendSearchResult: React.FC<FriendSearchProps> = ({ friend, friendRequest
                 {/* Action Button */}
                 <div className="ml-3 shrink-0">
                     {hasPendingRequest ? (
-                        <span className="bg-[#C9A86A]/20 px-3 py-2 text-sm font-medium text-[#0A1931]">
+                        <span className="bg-[#af47d2]/20 px-3 py-2 text-sm font-medium text-[#130b16]">
                             Requested
                         </span>
                     ) : (

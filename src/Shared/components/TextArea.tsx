@@ -45,7 +45,7 @@ const TextArea: React.FC<PostTextAreaProps> = ({
   return (
     <div className="mb-4 w-full">
       {label && (
-        <label htmlFor={generatedId} className="block text-left text-sm font-medium text-gray-700 mb-1">
+        <label htmlFor={generatedId} className="block text-left text-sm font-normal text-[#130b16] mb-1">
           {label}
         </label>
       )}
@@ -58,9 +58,9 @@ const TextArea: React.FC<PostTextAreaProps> = ({
         placeholder={placeholder}
         rows={rows}
         className={`
-          mt-1 block w-full px-3 py-2
-          bg-white border border-gray-300 shadow-sm
-          focus:outline-none focus:ring-[#CC5A2A] focus:border-[#CC5A2A]
+          mt-1 block w-full rounded-2xl px-4 py-3
+          bg-white border border-[#eee3f2] text-[#130b16] placeholder:text-[#85758a]
+          focus:outline-none focus:ring-4 focus:ring-[#af47d2]/15 focus:border-[#af47d2]
           sm:text-sm
           resize-none
           overflow-y min-h-[2.5rem] max-h-[5rem]

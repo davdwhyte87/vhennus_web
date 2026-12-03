@@ -169,7 +169,7 @@ const GenericLinkCard: React.FC<{ url: string }> = ({ url }) => {
       target="_blank"
       rel="noopener noreferrer nofollow"
       onClick={(e) => e.stopPropagation()}
-      className="flex items-center gap-3 rounded-xl border border-[#C9A86A]/50 bg-[#F5F5F0] px-3 py-2.5 shadow-sm transition-shadow hover:shadow-md"
+      className="flex items-center gap-3 rounded-xl border border-[#eee3f2] bg-[#fbf5fc] px-3 py-2.5 shadow-sm transition-shadow hover:shadow-md"
     >
       <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-gray-200 bg-white">
         {faviconOk ? (
@@ -181,11 +181,11 @@ const GenericLinkCard: React.FC<{ url: string }> = ({ url }) => {
             onError={() => setFaviconOk(false)}
           />
         ) : (
-          <ExternalLink className="h-5 w-5 text-[#0A1931]" />
+          <ExternalLink className="h-5 w-5 text-[#130b16]" />
         )}
       </div>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-semibold text-[#0A1931]">{domain}</p>
+        <p className="truncate text-sm font-semibold text-[#130b16]">{domain}</p>
         <p className="truncate text-xs text-gray-500">{shortDisplayUrl(url)}</p>
       </div>
       <ExternalLink className="h-4 w-4 shrink-0 text-gray-400" />

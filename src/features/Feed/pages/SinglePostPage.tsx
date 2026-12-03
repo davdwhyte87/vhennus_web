@@ -143,14 +143,14 @@ const SinglePostPage: React.FC = () => {
                                     <div className="relative">
                                         <div className="absolute inset-0 bg-primary/20 rounded-full animate-ping"></div>
                                         <div className="relative bg-white p-2 rounded-full shadow-lg">
-                                            <Heart className="w-6 h-6 text-primary" fill="#CC5A2A" />
+                                            <Heart className="w-6 h-6 text-primary" fill="#af47d2" />
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         ) : (
-                            <div className="border border-[#C9A86A]/60 bg-white p-8 text-center">
-                                <div className="mx-auto mb-4 grid h-20 w-20 place-items-center rounded-full bg-[#0A1931]/5">
+                            <div className="border border-[#eee3f2] bg-white p-8 text-center rounded-2xl">
+                                <div className="mx-auto mb-4 grid h-20 w-20 place-items-center rounded-full bg-[#912fb1]/5">
                                     <MessageCircle className="w-10 h-10 text-gray-400" />
                                 </div>
                                 <h3 className="text-xl font-semibold text-gray-700 mb-2">Loading post...</h3>
@@ -160,7 +160,7 @@ const SinglePostPage: React.FC = () => {
                     </div>
 
                     {/* Comment Input */}
-                    <div className="mb-8 border border-[#C9A86A]/60 bg-white p-6">
+                    <div className="mb-8 border border-[#eee3f2] bg-white p-6 rounded-2xl">
                         <div className="flex items-center justify-between mb-4">
                             <h2 className="text-xl font-bold text-gray-900 flex items-center space-x-2">
                                 <MessageCircle className="w-6 h-6 text-primary" />
@@ -205,7 +205,7 @@ const SinglePostPage: React.FC = () => {
                     </div>
 
                     {/* Comments Section */}
-                    <div className="overflow-hidden border border-[#C9A86A]/60 bg-white">
+                    <div className="overflow-hidden rounded-[24px] border border-[#eee3f2] bg-white">
                         <div className="p-6 border-b border-gray-100">
                             <div className="flex items-center justify-between">
                                 <h2 className="text-xl font-bold text-gray-900 flex items-center space-x-3">
@@ -282,11 +282,11 @@ const Comment: React.FC<CommentProps> = ({ comment, isLatest = false }) => {
     // const [likeCount, setLikeCount] = useState<number>(0);
 
     return (
-        <div className={`bg-[#F5F5F0] p-5 transition-colors hover:bg-[#C9A86A]/15 ${isLatest ? 'border-l-4 border-primary' : ''}`}>
+        <div className={`bg-[#fbf5fc] p-5 transition-colors hover:bg-[#af47d2]/15 ${isLatest ? 'border-l-4 border-primary' : ''}`}>
             <div className="flex items-start justify-between mb-3">
                 <div className="flex items-center space-x-3">
                     <div className="relative">
-                        <div className="w-10 h-10 bg-[#0A1931] flex items-center justify-center text-[#C9A86A] font-bold">
+                        <div className="w-10 h-10 rounded-full bg-[#912fb1] flex items-center justify-center text-[#e9d0f1] font-bold">
                             {comment.user_name.charAt(0).toUpperCase()}
                         </div>
                         {isLatest && (

@@ -266,18 +266,18 @@ const SingleChatPage: React.FC = () => {
                                         <div className={`max-w-[85%] ${isSender ? 'ml-4' : 'mr-4'}`}>
                                             <div
                                                 className={`px-4 py-3 transition-shadow ${isSender
-                                                        ? 'bg-[#0A1931] text-white'
-                                                        : 'bg-white text-gray-900 border border-[#C9A86A]/60'
-                                                    } ${flashId === chat.id ? 'ring-2 ring-[#C9A86A]' : ''}`}
+                                                        ? 'bg-[#912fb1] text-white'
+                                                        : 'bg-white text-gray-900 border border-[#eee3f2]'
+                                                    } ${flashId === chat.id ? 'ring-2 ring-[#af47d2]' : ''}`}
                                             >
                                                 {chat.reply_to && (
                                                     <button
                                                         type="button"
                                                         onClick={() => scrollToChat(chat.reply_to!.id)}
                                                         title="Jump to original message"
-                                                        className={`block w-full text-left border-l-2 px-2 py-1 mb-1 hover:opacity-80 ${isSender ? 'border-[#C9A86A]/70 bg-white/10' : 'border-[#CC5A2A]/60 bg-black/5'}`}
+                                                        className={`block w-full text-left border-l-2 px-2 py-1 mb-1 hover:opacity-80 ${isSender ? 'border-[#eee3f2] bg-white/10' : 'border-[#af47d2]/60 bg-black/5'}`}
                                                     >
-                                                        <p className={`truncate text-[11px] font-medium ${isSender ? 'text-[#C9A86A]' : 'text-gray-600'}`}>
+                                                        <p className={`truncate text-[11px] font-medium ${isSender ? 'text-[#e9d0f1]' : 'text-gray-600'}`}>
                                                             {chat.reply_to.sender === authStore.authUserName ? 'You' : chat.reply_to.sender}
                                                         </p>
                                                         <p className={`truncate text-xs ${isSender ? 'text-white/80' : 'text-gray-500'}`}>
@@ -288,7 +288,7 @@ const SingleChatPage: React.FC = () => {
                                                 <p className="text-sm leading-relaxed whitespace-pre-wrap break-words">
                                                     <LinkifiedText
                                                         text={chat.message}
-                                                        linkClassName={isSender ? "text-[#C9A86A] underline decoration-[#C9A86A]/50 underline-offset-2 break-all hover:text-white" : undefined}
+                                                        linkClassName={isSender ? "text-[#e9d0f1] underline decoration-[#af47d2]/50 underline-offset-2 break-all hover:text-white" : undefined}
                                                     />
                                                 </p>
                                                 <LinkPreview text={chat.message} variant="chat" />
@@ -300,7 +300,7 @@ const SingleChatPage: React.FC = () => {
                                                 }`}>
                                                     <span>{formatISOTime(chat.updated_at)}</span>
                                                     {isSender && (
-                                                        <CheckCheck className="w-3 h-3 ml-1 text-[#C9A86A]" />
+                                                        <CheckCheck className="w-3 h-3 ml-1 text-[#e9d0f1]" />
                                                     )}
                                                     <button
                                                         type="button"
@@ -322,12 +322,12 @@ const SingleChatPage: React.FC = () => {
             </main>
 
             {/* Clean Message Input */}
-            <footer className="sticky bottom-0 bg-white border-t border-gray-200 p-4 safe-area-inset-bottom">
+            <footer className="sticky bottom-0 bg-white border-t border-gray-200 p-4 safe-area-inset-bottom rounded-2xl">
                 <div className="mx-auto w-full max-w-4xl">
                 {replyTarget && (
-                    <div className="mb-2 flex items-center gap-2 border-l-2 border-[#CC5A2A] bg-gray-50 px-2 py-1.5">
+                    <div className="mb-2 flex items-center gap-2 border-l-2 border-[#af47d2] bg-gray-50 px-2 py-1.5">
                         <div className="min-w-0 flex-1">
-                            <p className="truncate text-[11px] font-medium text-[#CC5A2A]">
+                            <p className="truncate text-[11px] font-medium text-[#af47d2]">
                                 Replying to {replyTarget.sender === authStore.authUserName ? 'yourself' : replyTarget.sender}
                             </p>
                             <p className="truncate text-xs text-gray-500">{replyTarget.message}</p>
@@ -354,7 +354,7 @@ const SingleChatPage: React.FC = () => {
                     </button>
 
                     {/* Message Input */}
-                    <div className="flex-1 bg-[#F5F5F0] border border-[#C9A86A]/60 focus-within:border-[#CC5A2A] transition-colors">
+                    <div className="flex-1 rounded-3xl bg-[#fbf5fc] border border-[#eee3f2] px-1 focus-within:border-[#af47d2] transition-colors">
                         <TextArea
                             name="message"
                             value={message}

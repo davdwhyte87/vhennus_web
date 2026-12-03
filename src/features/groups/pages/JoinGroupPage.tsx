@@ -50,7 +50,7 @@ export default function JoinGroupPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center gap-2 py-20 text-[#4d5666]">
+      <div className="flex items-center justify-center gap-2 py-20 text-[#685a6d]">
         <Loader2 className="h-5 w-5 animate-spin" /> Loading invite…
       </div>
     )
@@ -59,22 +59,22 @@ export default function JoinGroupPage() {
 
   return (
     <div className="mx-auto max-w-md py-2">
-      <button type="button" onClick={() => navigate('/home/groups')} className="mb-4 flex items-center gap-1 text-sm text-[#4d5666] hover:text-[#0A1931]">
+      <button type="button" onClick={() => navigate('/home/groups')} className="mb-4 flex items-center gap-1 text-sm text-[#685a6d] hover:text-[#130b16]">
         <ArrowLeft className="h-4 w-4" /> All groups
       </button>
       <div className="bg-white p-6 text-center">
-        <div className="mx-auto grid h-20 w-20 place-items-center overflow-hidden rounded-full bg-[#0A1931]/10 font-serif text-3xl">
+        <div className="mx-auto grid h-20 w-20 place-items-center overflow-hidden rounded-full bg-[#912fb1]/10 font-serif text-3xl">
           {group.image ? <img src={group.image} alt={group.name} className="h-full w-full object-cover" /> : group.name.slice(0, 1).toUpperCase()}
         </div>
-        <h1 className="mt-4 font-serif text-2xl text-[#0A1931]">{group.name}</h1>
-        {group.about && <p className="mt-2 text-[#4d5666]">{group.about}</p>}
-        <p className="mt-2 text-xs text-[#6b7180]">
+        <h1 className="mt-4 font-serif text-2xl text-[#130b16]">{group.name}</h1>
+        {group.about && <p className="mt-2 text-[#685a6d]">{group.about}</p>}
+        <p className="mt-2 text-xs text-[#85758a]">
           {group.member_count} member{group.member_count === 1 ? '' : 's'}
           {group.is_private ? ' · Private' : ' · Public'}
           {group.categories.length > 0 ? ` · ${group.categories.join(', ')}` : ''}
         </p>
         {group.open_topic && (
-          <p className="mt-3 bg-[#0A1931]/5 px-3 py-2 text-sm text-[#0A1931]">📌 {group.open_topic.title}</p>
+          <p className="mt-3 bg-[#912fb1]/5 px-3 py-2 text-sm text-[#130b16]">📌 {group.open_topic.title}</p>
         )}
         <AppButton onClick={join} className="mt-6 w-full">
           {joining ? <Loader2 className="mx-auto h-5 w-5 animate-spin" /> : group.is_member ? 'Open group' : group.is_private ? 'Request to join' : 'Join group'}

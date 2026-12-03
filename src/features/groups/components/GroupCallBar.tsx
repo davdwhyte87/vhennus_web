@@ -56,7 +56,7 @@ export function GroupCallHeaderButton({ groupId, myName, myRole, isOwner }: { gr
         onClick={doStart}
         aria-label="Start call"
         title="Start call"
-        className="grid h-9 w-9 place-items-center rounded-full hover:bg-[#0A1931]/5"
+        className="grid h-9 w-9 place-items-center rounded-full hover:bg-[#912fb1]/5"
       >
         <Phone className="h-5 w-5" />
       </button>
@@ -71,10 +71,10 @@ export function GroupCallHeaderButton({ groupId, myName, myRole, isOwner }: { gr
         onClick={doJoin}
         aria-label="Join call"
         title="Join live call"
-        className="relative grid h-9 w-9 place-items-center rounded-full hover:bg-[#0A1931]/5"
+        className="relative grid h-9 w-9 place-items-center rounded-full hover:bg-[#912fb1]/5"
       >
         <Phone className="h-5 w-5" />
-        <span className="absolute right-1 top-1 h-2.5 w-2.5 animate-pulse rounded-full bg-green-500 ring-2 ring-[#F5F5F0]" />
+        <span className="absolute right-1 top-1 h-2.5 w-2.5 animate-pulse rounded-full bg-green-500 ring-2 ring-[#ffffff]" />
       </button>
     )
   }
@@ -88,7 +88,7 @@ export function GroupCallHeaderButton({ groupId, myName, myRole, isOwner }: { gr
       className="relative grid h-9 w-9 place-items-center rounded-full bg-green-600/10 text-green-700 hover:bg-green-600 hover:text-white"
     >
       <Phone className="h-5 w-5" />
-      <span className="absolute right-1 top-1 h-2.5 w-2.5 animate-pulse rounded-full bg-green-500 ring-2 ring-[#F5F5F0]" />
+      <span className="absolute right-1 top-1 h-2.5 w-2.5 animate-pulse rounded-full bg-green-500 ring-2 ring-[#ffffff]" />
     </button>
   )
 }
@@ -122,7 +122,7 @@ export default function GroupCallBar({ groupId, myName }: { groupId: string; myN
   const count = call.participants?.length ?? 0
 
   return (
-    <div className="border-b border-[#C9A86A]/60 bg-[#0A1931] text-white">
+    <div className="border-b border-[#eee3f2] bg-[#912fb1] text-white">
       <button
         type="button"
         onClick={() => navigate(`/home/groups/${groupId}/call`)}
@@ -133,7 +133,7 @@ export default function GroupCallBar({ groupId, myName }: { groupId: string; myN
           <span className="font-medium">Live call · {count} on call</span>
           <span className="text-white/60"> · 🎙 {call.speaker ?? '—'}</span>
         </span>
-        <span className="shrink-0 bg-[#C9A86A] px-3 py-1.5 text-xs font-bold text-[#0A1931]">
+        <span className="shrink-0 bg-[#af47d2] px-3 py-1.5 text-xs font-bold text-[#130b16]">
           {amInCall ? 'Open call' : 'Join'}
         </span>
       </button>

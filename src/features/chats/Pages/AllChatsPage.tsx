@@ -42,7 +42,7 @@ const AllChatsPage: React.FC = () => {
 
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-30 border-b border-[#C9A86A]/60 bg-[#F5F5F0]/95 py-4 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-[#eee3f2] bg-[#fbf5fc]/95 py-4 backdrop-blur-md">
         <div className="mb-4 flex items-center justify-between">
           <PageHeader
             eyebrow={`${chatPairs.length} ${
@@ -53,20 +53,20 @@ const AllChatsPage: React.FC = () => {
           <button
             type="button"
             aria-label="Filter"
-            className="grid h-10 w-10 place-items-center rounded-full transition-colors hover:bg-[#0A1931]/5"
+            className="grid h-10 w-10 place-items-center rounded-full transition-colors hover:bg-[#912fb1]/5"
           >
-            <Filter className="h-5 w-5 text-[#0A1931]" />
+            <Filter className="h-5 w-5 text-[#130b16]" />
           </button>
         </div>
 
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[#4d5666]" />
+          <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[#685a6d]" />
           <input
             type="text"
             placeholder="Search conversations..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full border border-[#0A1931]/25 bg-white py-3 pl-11 pr-4 outline-none transition-colors placeholder:text-[#6b7180] focus:border-[#CC5A2A] focus:ring-1 focus:ring-[#CC5A2A]"
+            className="w-full rounded-full border border-[#eee3f2] bg-white py-3 pl-11 pr-4 outline-none transition-colors placeholder:text-[#85758a] focus:border-[#af47d2] focus:ring-1 focus:ring-[#af47d2]"
           />
         </div>
       </header>
@@ -74,8 +74,8 @@ const AllChatsPage: React.FC = () => {
       <main className="pb-20">
         {isLoading ? (
           <div className="flex flex-col items-center justify-center py-20">
-            <div className="mb-4 h-14 w-14 animate-spin rounded-full border-[3px] border-[#C9A86A]/40 border-t-[#CC5A2A]" />
-            <p className="font-medium text-[#4d5666]">
+            <div className="mb-4 h-14 w-14 animate-spin rounded-full border-[3px] border-[#eee3f2] border-t-[#af47d2]" />
+            <p className="font-medium text-[#685a6d]">
               Loading conversations...
             </p>
           </div>
@@ -83,13 +83,13 @@ const AllChatsPage: React.FC = () => {
           <>
             {chatPairs.length === 0 ? (
               <div className="flex flex-col items-center justify-center px-4 py-24">
-                <div className="mb-6 grid h-24 w-24 place-items-center rounded-full bg-[#0A1931]/5">
-                  <MessageSquarePlus className="h-12 w-12 text-[#C9A86A]" />
+                <div className="mb-6 grid h-24 w-24 place-items-center rounded-full bg-[#912fb1]/5">
+                  <MessageSquarePlus className="h-12 w-12 text-[#e9d0f1]" />
                 </div>
-                <h3 className="mb-3 font-serif text-xl text-[#0A1931]">
+                <h3 className="mb-3 font-serif text-xl text-[#130b16]">
                   No conversations yet
                 </h3>
-                <p className="mb-8 max-w-sm text-center text-[#4d5666]">
+                <p className="mb-8 max-w-sm text-center text-[#685a6d]">
                   Start messaging your friends to begin your conversations
                 </p>
                 <AppButton>Start New Chat</AppButton>
@@ -98,10 +98,10 @@ const AllChatsPage: React.FC = () => {
               <div>
                   <div className="mb-3">
                     <div className="mb-3 flex items-center justify-between px-2">
-                      <h2 className="text-sm font-semibold text-[#0A1931]">
+                      <h2 className="text-sm font-semibold text-[#130b16]">
                         Recent
                       </h2>
-                      <span className="text-xs text-[#4d5666]">
+                      <span className="text-xs text-[#685a6d]">
                         {unreadTotal} unread chat{unreadTotal === 1 ? '' : 's'}
                       </span>
                     </div>
@@ -120,7 +120,7 @@ const AllChatsPage: React.FC = () => {
                   </div>
 
                   <div className="mt-6">
-                    <h2 className="mb-3 px-2 text-sm font-semibold text-[#0A1931]">
+                    <h2 className="mb-3 px-2 text-sm font-semibold text-[#130b16]">
                       All Conversations
                     </h2>
                     <div className="space-y-2">
@@ -144,12 +144,12 @@ const AllChatsPage: React.FC = () => {
                       pair.user2.toLowerCase().includes(searchTerm.toLowerCase())
                   ) && (
                     <div className="py-12 text-center">
-                      <Search className="mx-auto mb-4 h-12 w-12 text-[#C9A86A]" />
-                      <p className="text-[#4d5666]">No conversations found</p>
+                      <Search className="mx-auto mb-4 h-12 w-12 text-[#e9d0f1]" />
+                      <p className="text-[#685a6d]">No conversations found</p>
                       <button
                         type="button"
                         onClick={() => setSearchTerm('')}
-                        className="mt-2 text-sm font-medium text-[#CC5A2A] hover:text-[#0A1931]"
+                        className="mt-2 text-sm font-medium text-[#af47d2] hover:text-[#130b16]"
                       >
                         Clear search
                       </button>

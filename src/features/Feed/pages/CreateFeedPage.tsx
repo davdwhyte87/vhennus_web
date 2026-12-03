@@ -162,19 +162,19 @@ const CreateFeedPage = () => {
   return (
     <div className="min-h-screen">
       {/* Top bar */}
-      <nav className="sticky top-0 z-40 border-b border-[#E8E0CF] bg-[#F5F5F0]/95 backdrop-blur-md">
+      <nav className="sticky top-0 z-40 border-b border-[#eee3f2] bg-[#fbf5fc]/95 backdrop-blur-md">
         <div className="mx-auto flex h-14 w-full max-w-xl items-center justify-between gap-2 px-4 sm:h-16 sm:px-2">
           <button
             type="button"
             onClick={() => navigate(-1)}
             aria-label="Go back"
-            className="grid h-10 w-10 place-items-center rounded-full text-[#0A1931] transition-colors hover:bg-[#0A1931]/5"
+            className="grid h-10 w-10 place-items-center rounded-full text-[#130b16] transition-colors hover:bg-[#912fb1]/5"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
 
           <div className="min-w-0 flex-1 text-center">
-            <h1 className="truncate font-serif text-base text-[#0A1931] sm:text-lg">
+            <h1 className="truncate font-serif text-base text-[#130b16] sm:text-lg">
               Create post
             </h1>
           </div>
@@ -194,14 +194,14 @@ const CreateFeedPage = () => {
       <main className="mx-auto w-full max-w-xl px-4 pb-10 pt-4 sm:px-2 sm:pt-6">
         {/* Author */}
         <div className="flex items-center justify-start gap-3 text-left">
-          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#0A1931] text-sm font-bold text-[#C9A86A]">
+          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#912fb1] text-sm font-bold text-[#e9d0f1]">
             {avatarInitial}
           </div>
           <div className="min-w-0 text-left">
-            <p className="truncate text-left text-sm font-semibold text-[#0A1931]">
+            <p className="truncate text-left text-sm font-semibold text-[#130b16]">
               {displayName}
             </p>
-            <span className="mt-0.5 inline-flex items-center gap-1 rounded-full border border-[#E8E0CF] bg-white px-2 py-0.5 text-[11px] font-semibold text-[#4d5666]">
+            <span className="mt-0.5 inline-flex items-center gap-1 rounded-full border border-[#eee3f2] bg-white px-2 py-0.5 text-[11px] font-semibold text-[#685a6d]">
               <Globe className="h-3 w-3" />
               Everyone can see this
             </span>
@@ -209,7 +209,7 @@ const CreateFeedPage = () => {
         </div>
 
         {/* Composer card */}
-        <section className="mt-3 rounded-2xl border border-[#E8E0CF] bg-white shadow-[0_1px_2px_rgba(10,25,49,0.06)]">
+        <section className="mt-3 rounded-2xl border border-[#eee3f2] bg-white shadow-[0_1px_2px_rgba(19,11,22,0.06)]">
           <div className="p-4 sm:p-5">
             <label htmlFor="post-text" className="sr-only">
               Post text
@@ -221,7 +221,7 @@ const CreateFeedPage = () => {
               placeholder="What's on your mind?"
               rows={5}
               maxLength={MAX_POST_LENGTH}
-              className="min-h-[140px] w-full resize-none bg-transparent text-[15px] leading-relaxed text-[#0A1931] placeholder:text-gray-400 focus:outline-none sm:text-base"
+              className="min-h-[140px] w-full resize-none bg-transparent text-[15px] leading-relaxed text-[#130b16] placeholder:text-gray-400 focus:outline-none sm:text-base"
             />
             <div className="mt-1 flex items-center justify-between border-t border-gray-100 pt-3">
               <p className="text-xs text-gray-400">
@@ -242,8 +242,8 @@ const CreateFeedPage = () => {
               className={[
                 'flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-semibold transition-colors',
                 previewUrl
-                  ? 'border-[#0A1931] bg-[#0A1931] text-white'
-                  : 'border-[#E8E0CF] bg-white text-[#0A1931] hover:border-[#CC5A2A] hover:text-[#CC5A2A]',
+                  ? 'border-[#912fb1] bg-[#912fb1] text-white'
+                  : 'border-[#eee3f2] bg-white text-[#130b16] hover:border-[#af47d2] hover:text-[#af47d2]',
               ].join(' ')}
             >
               {previewUrl ? (
@@ -260,8 +260,8 @@ const CreateFeedPage = () => {
               className={[
                 'flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-semibold transition-colors',
                 showPoll
-                  ? 'border-[#0A1931] bg-[#0A1931] text-white'
-                  : 'border-[#E8E0CF] bg-white text-[#0A1931] hover:border-[#CC5A2A] hover:text-[#CC5A2A]',
+                  ? 'border-[#912fb1] bg-[#912fb1] text-white'
+                  : 'border-[#eee3f2] bg-white text-[#130b16] hover:border-[#af47d2] hover:text-[#af47d2]',
               ].join(' ')}
             >
               <BarChart3 className="h-4 w-4" />
@@ -272,9 +272,9 @@ const CreateFeedPage = () => {
           {/* Poll editor */}
           {showPoll && (
             <div className="border-t border-gray-100 p-3 sm:p-4">
-              <div className="rounded-xl border border-[#E8E0CF] bg-[#F5F5F0]/70 p-3">
+              <div className="rounded-xl border border-[#eee3f2] bg-[#fbf5fc]/70 p-3">
                 <div className="mb-2.5 flex items-center justify-between">
-                  <p className="text-xs font-bold uppercase tracking-wide text-[#4d5666]">
+                  <p className="text-xs font-bold uppercase tracking-wide text-[#685a6d]">
                     Poll options
                   </p>
                   <span className="text-[11px] font-medium text-gray-400">
@@ -284,7 +284,7 @@ const CreateFeedPage = () => {
                 <div className="space-y-2">
                   {pollOptions.map((opt, idx) => (
                     <div key={idx} className="flex items-center gap-2">
-                      <span className="grid h-10 w-8 shrink-0 place-items-center rounded-lg border border-[#E8E0CF] bg-white text-xs font-bold text-[#0A1931]">
+                      <span className="grid h-10 w-8 shrink-0 place-items-center rounded-lg border border-[#eee3f2] bg-white text-xs font-bold text-[#130b16]">
                         {OPTION_LETTERS[idx] ?? idx + 1}
                       </span>
                       <input
@@ -296,14 +296,14 @@ const CreateFeedPage = () => {
                         placeholder={`Option ${idx + 1}`}
                         maxLength={280}
                         aria-label={`Poll option ${idx + 1}`}
-                        className="h-10 min-w-0 flex-1 rounded-xl border border-[#E8E0CF] bg-white px-3 text-sm text-[#0A1931] placeholder:text-gray-400 focus:border-[#CC5A2A] focus:outline-none"
+                        className="h-10 min-w-0 flex-1 rounded-xl border border-[#eee3f2] bg-white px-3 text-sm text-[#130b16] placeholder:text-gray-400 focus:border-[#af47d2] focus:outline-none"
                       />
                       <button
                         type="button"
                         onClick={() => handleRemovePollOption(idx)}
                         disabled={pollOptions.length <= MIN_POLL_OPTIONS}
                         aria-label={`Remove option ${idx + 1}`}
-                        className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#E8E0CF] bg-white text-gray-400 transition-colors hover:border-red-300 hover:text-red-500 disabled:opacity-30"
+                        className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#eee3f2] bg-white text-gray-400 transition-colors hover:border-red-300 hover:text-red-500 disabled:opacity-30"
                       >
                         <X className="h-4 w-4" />
                       </button>
@@ -314,7 +314,7 @@ const CreateFeedPage = () => {
                   <button
                     type="button"
                     onClick={handleAddPollOption}
-                    className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-[#C9A86A] bg-white px-3 py-2.5 text-sm font-semibold text-[#0A1931] transition-colors hover:border-[#CC5A2A] hover:text-[#CC5A2A]"
+                    className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-[#eee3f2] bg-white px-3 py-2.5 text-sm font-semibold text-[#130b16] transition-colors hover:border-[#af47d2] hover:text-[#af47d2]"
                   >
                     <Plus className="h-4 w-4" />
                     Add option
@@ -330,7 +330,7 @@ const CreateFeedPage = () => {
         </section>
 
         {/* Photo section */}
-        <section className="mt-3 rounded-2xl border border-[#E8E0CF] bg-white p-3 shadow-[0_1px_2px_rgba(10,25,49,0.06)] sm:p-4">
+        <section className="mt-3 rounded-2xl border border-[#eee3f2] bg-white p-3 shadow-[0_1px_2px_rgba(19,11,22,0.06)] sm:p-4">
           <input
             type="file"
             accept="image/*"
@@ -343,12 +343,12 @@ const CreateFeedPage = () => {
             <button
               type="button"
               onClick={handleImageClick}
-              className="flex w-full flex-col items-center gap-2 rounded-xl border-2 border-dashed border-[#E3D9C2] px-4 py-7 text-center transition-colors hover:border-[#CC5A2A] sm:py-8"
+              className="flex w-full flex-col items-center gap-2 rounded-xl border-2 border-dashed border-[#eee3f2] px-4 py-7 text-center transition-colors hover:border-[#af47d2] sm:py-8"
             >
-              <span className="grid h-12 w-12 place-items-center rounded-full bg-[#0A1931]/5">
-                <ImagePlus className="h-6 w-6 text-[#CC5A2A]" />
+              <span className="grid h-12 w-12 place-items-center rounded-full bg-[#912fb1]/5">
+                <ImagePlus className="h-6 w-6 text-[#af47d2]" />
               </span>
-              <span className="text-sm font-semibold text-[#0A1931]">
+              <span className="text-sm font-semibold text-[#130b16]">
                 Add a photo
               </span>
               <span className="text-xs text-gray-400">
@@ -356,7 +356,7 @@ const CreateFeedPage = () => {
               </span>
             </button>
           ) : (
-            <div className="relative overflow-hidden rounded-xl border border-[#E8E0CF]">
+            <div className="relative overflow-hidden rounded-xl border border-[#eee3f2]">
               <img
                 src={previewUrl}
                 alt="Upload preview"
@@ -370,15 +370,15 @@ const CreateFeedPage = () => {
                   </div>
                   <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/25">
                     <div
-                      className="h-full rounded-full bg-[#C9A86A] transition-all duration-300"
+                      className="h-full rounded-full bg-[#af47d2] transition-all duration-300"
                       style={{ width: `${uploadProgress || 0}%` }}
                     />
                   </div>
                 </div>
               )}
               {uploadStatus === 'success' && (
-                <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-[#0A1931] px-2.5 py-1 text-[11px] font-semibold text-white">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#C9A86A]" />
+                <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-[#912fb1] px-2.5 py-1 text-[11px] font-semibold text-white">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#af47d2]" />
                   Uploaded
                 </span>
               )}

@@ -104,26 +104,26 @@ export default function AdminSearchSettingsPage() {
       />
 
       {loading ? (
-        <div className="flex items-center justify-center gap-2 py-16 text-[#4d5666]">
+        <div className="flex items-center justify-center gap-2 py-16 text-[#685a6d]">
           <Loader2 className="h-5 w-5 animate-spin" /> Loading…
         </div>
       ) : (
         <>
           <AppCard className="mt-6 p-4">
-            <p className="mb-2 text-sm font-medium text-[#0A1931]">Add new</p>
+            <p className="mb-2 text-sm font-medium text-[#130b16]">Add new</p>
             <div className="flex flex-col gap-2 sm:flex-row">
               <input
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && addTag()}
                 placeholder="e.g. photography, football…"
-                className="flex-1 border border-[#0A1931]/25 px-3 py-2 text-sm outline-none"
+                className="flex-1 border border-[#912fb1]/25 px-3 py-2 text-sm outline-none rounded-full"
               />
               <div className="flex gap-2">
                 <select
                   value={newKind}
                   onChange={(e) => setNewKind(e.target.value as Kind)}
-                  className="border border-[#0A1931]/25 bg-white px-3 py-2 text-sm outline-none"
+                  className="border border-[#912fb1]/25 bg-white px-3 py-2 text-sm outline-none rounded-full"
                 >
                   <option value="skill">Skill</option>
                   <option value="interest">Interest</option>
@@ -132,7 +132,7 @@ export default function AdminSearchSettingsPage() {
                   type="button"
                   onClick={addTag}
                   disabled={saving || !newName.trim()}
-                  className="flex items-center gap-1 bg-[#0A1931] px-4 py-2 text-sm text-white disabled:opacity-60"
+                  className="flex items-center gap-1 bg-[#912fb1] px-4 py-2 text-sm text-white disabled:opacity-60 rounded-full"
                 >
                   {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
                   Add
@@ -147,12 +147,12 @@ export default function AdminSearchSettingsPage() {
                 value={filter}
                 onChange={(e) => setFilter(e.target.value)}
                 placeholder={`Filter ${tags.length} tags…`}
-                className="w-full border border-[#0A1931]/25 bg-white px-3 py-2 text-sm outline-none"
+                className="w-full border border-[#912fb1]/25 bg-white px-3 py-2 text-sm outline-none rounded-full"
               />
             </div>
             <TagSection
               title="Skills"
-              icon={<Sparkles className="h-4 w-4 text-[#CC5A2A]" />}
+              icon={<Sparkles className="h-4 w-4 text-[#af47d2]" />}
               tags={visibleSkills}
               total={skills.length}
               editingId={editingId}
@@ -168,7 +168,7 @@ export default function AdminSearchSettingsPage() {
             />
             <TagSection
               title="Interests"
-              icon={<Heart className="h-4 w-4 text-[#CC5A2A]" />}
+              icon={<Heart className="h-4 w-4 text-[#af47d2]" />}
               tags={visibleInterests}
               total={interests.length}
               editingId={editingId}
@@ -219,7 +219,7 @@ function TagSection({
 }) {
   return (
     <AppCard className="p-4">
-      <p className="mb-2 flex items-center gap-1.5 text-sm font-medium text-[#0A1931]">
+      <p className="mb-2 flex items-center gap-1.5 text-sm font-medium text-[#130b16]">
         {icon}
         {title} ({total !== undefined && total !== tags.length ? `${tags.length} of ${total}` : tags.length})
       </p>
@@ -228,7 +228,7 @@ function TagSection({
           editingId === t.id ? (
             <span
               key={t.id}
-              className="flex items-center gap-1 border border-[#0A1931]/30 bg-white px-2 py-1 text-xs"
+              className="flex items-center gap-1 border border-[#912fb1]/30 bg-white px-2 py-1 text-xs rounded-full"
             >
               <input
                 autoFocus
@@ -260,8 +260,8 @@ function TagSection({
             <span
               key={t.id}
               className={[
-                'flex items-center gap-1 px-3 py-1 text-xs text-[#0A1931]',
-                pill ? 'rounded-full bg-[#C9A86A]/20' : 'bg-[#0A1931]/10',
+                'flex items-center gap-1 px-3 py-1 text-xs text-[#130b16]',
+                pill ? 'rounded-full bg-[#af47d2]/20' : 'bg-[#912fb1]/10',
               ].join(' ')}
             >
               {t.name}
@@ -269,7 +269,7 @@ function TagSection({
                 type="button"
                 onClick={() => onStartEdit(t)}
                 aria-label={`Rename ${t.name}`}
-                className="text-[#4d5666] hover:text-[#0A1931]"
+                className="text-[#685a6d] hover:text-[#130b16]"
               >
                 <Pencil className="h-3 w-3" />
               </button>
@@ -277,14 +277,14 @@ function TagSection({
                 type="button"
                 onClick={() => onDelete(t)}
                 aria-label={`Delete ${t.name}`}
-                className="text-[#CC5A2A] hover:text-[#0A1931]"
+                className="text-[#af47d2] hover:text-[#130b16]"
               >
                 <Trash2 className="h-3 w-3" />
               </button>
             </span>
           )
         )}
-        {tags.length === 0 && <span className="text-xs text-[#6b7180]">None yet.</span>}
+        {tags.length === 0 && <span className="text-xs text-[#85758a]">None yet.</span>}
       </div>
     </AppCard>
   )

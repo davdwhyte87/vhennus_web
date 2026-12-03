@@ -69,8 +69,8 @@ export default function ForgotPasswordPage() {
       backTo="/login"
       backLabel="Back to sign in"
     >
-      <div className="rounded-none border border-[#C9A86A] bg-[#F5F5F0] p-5 text-[15px] leading-[1.7] text-[#4d5666]">
-        <p className="font-medium text-[#0A1931]">How it works</p>
+      <div className="rounded-none border border-[#eee3f2] bg-[#fbf5fc] p-5 text-[15px] leading-[1.7] text-[#685a6d]">
+        <p className="font-medium text-[#130b16]">How it works</p>
         <ol className="mt-2 list-decimal space-y-1 pl-5">
           <li>Enter your username and request a code.</li>
           <li>Check your email for the code.</li>
@@ -137,11 +137,11 @@ export default function ForgotPasswordPage() {
         <Check size={18} />
       </AppButton>
 
-      <p className="mt-7 text-center text-[15px] text-[#4d5666]">
+      <p className="mt-7 text-center text-[15px] text-[#685a6d]">
         Remembered it?{' '}
         <Link
           to="/login"
-          className="font-medium text-[#CC5A2A] hover:text-[#0A1931]"
+          className="font-medium text-[#af47d2] hover:text-[#130b16]"
         >
           Sign in
         </Link>

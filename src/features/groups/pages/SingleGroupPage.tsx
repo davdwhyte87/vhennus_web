@@ -140,12 +140,12 @@ export default function SingleGroupPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center gap-2 py-20 text-[#4d5666]">
+      <div className="flex items-center justify-center gap-2 py-20 text-[#685a6d]">
         <Loader2 className="h-5 w-5 animate-spin" /> Loading group…
       </div>
     )
   }
-  if (!group) return <p className="py-20 text-center text-[#4d5666]">Group not found.</p>
+  if (!group) return <p className="py-20 text-center text-[#685a6d]">Group not found.</p>
 
   const isOwner = group.owner === myName
   const myRole = group.my_role ?? null
@@ -154,22 +154,22 @@ export default function SingleGroupPage() {
   return (
     <div className="flex min-h-screen flex-col">
       {/* header */}
-      <header className="sticky top-0 z-30 border-b border-[#C9A86A]/60 bg-[#F5F5F0]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-[#eee3f2] bg-[#fbf5fc]/95 backdrop-blur-md">
         <div className="mx-auto flex w-full max-w-4xl items-center gap-2 px-3 py-3 sm:px-5">
-          <button type="button" onClick={() => navigate('/home/groups')} aria-label="Back" className="grid h-9 w-9 place-items-center rounded-full hover:bg-[#0A1931]/5">
+          <button type="button" onClick={() => navigate('/home/groups')} aria-label="Back" className="grid h-9 w-9 place-items-center rounded-full hover:bg-[#912fb1]/5">
             <ArrowLeft className="h-5 w-5" />
           </button>
-          <div className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full bg-[#0A1931]/10 font-serif">
+          <div className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full bg-[#912fb1]/10 font-serif">
             {group.image ? <img src={group.image} alt={group.name} className="h-full w-full object-cover" /> : group.name.slice(0, 1).toUpperCase()}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate font-medium text-[#0A1931]">{group.name}</p>
-            <p className="truncate text-xs text-[#6b7180]">
+            <p className="truncate font-medium text-[#130b16]">{group.name}</p>
+            <p className="truncate text-xs text-[#85758a]">
               {group.member_count} member{group.member_count === 1 ? '' : 's'}
               {group.is_private ? ' · Private' : ' · Public'}
             </p>
           </div>
-          <button type="button" onClick={() => setShowMembers(true)} className="grid h-9 w-9 place-items-center rounded-full hover:bg-[#0A1931]/5" aria-label="Group info">
+          <button type="button" onClick={() => setShowMembers(true)} className="grid h-9 w-9 place-items-center rounded-full hover:bg-[#912fb1]/5" aria-label="Group info">
             <Info className="h-5 w-5" />
           </button>
           {group.is_member && (
@@ -180,7 +180,7 @@ export default function SingleGroupPage() {
               type="button"
               onClick={() => navigate(`/home/groups/${group.id}/settings`)}
               aria-label="Group settings"
-              className="grid h-9 w-9 place-items-center rounded-full hover:bg-[#0A1931]/5"
+              className="grid h-9 w-9 place-items-center rounded-full hover:bg-[#912fb1]/5"
             >
               <Settings className="h-5 w-5" />
             </button>
@@ -189,8 +189,8 @@ export default function SingleGroupPage() {
         {group.is_member && <GroupCallBar groupId={group.id} myName={myName} myRole={myRole} isOwner={isOwner} />}
         {/* topic banner */}
         {group.open_topic ? (
-          <div className="flex items-center gap-2 bg-[#0A1931] px-4 py-2 text-sm text-white">
-            <span className="shrink-0 rounded bg-[#C9A86A] px-1.5 py-0.5 text-[11px] font-bold uppercase text-[#0A1931]">Topic</span>
+          <div className="flex items-center gap-2 bg-[#912fb1] px-4 py-2 text-sm text-white rounded-full">
+            <span className="shrink-0 rounded bg-[#af47d2] px-1.5 py-0.5 text-[11px] font-bold uppercase text-[#130b16]">Topic</span>
             <span className="min-w-0 flex-1 truncate">{group.open_topic.title}</span>
             {isGroupAdmin && (
               <button
@@ -204,7 +204,7 @@ export default function SingleGroupPage() {
                     toast.error('Failed to close topic')
                   }
                 }}
-                className="flex shrink-0 items-center gap-1 text-xs text-[#C9A86A] hover:text-white"
+                className="flex shrink-0 items-center gap-1 text-xs text-[#e9d0f1] hover:text-white"
               >
                 <X className="h-3.5 w-3.5" /> Close
               </button>
@@ -220,20 +220,20 @@ export default function SingleGroupPage() {
       {/* messages */}
       <main className="mx-auto w-full max-w-4xl flex-1 space-y-2 px-3 py-4 sm:px-5">
         {msgError && (
-          <div className="mx-auto flex max-w-md items-center justify-between gap-2 bg-[#CC5A2A]/10 px-3 py-2 text-sm text-[#0A1931]">
+          <div className="mx-auto flex max-w-md items-center justify-between gap-2 bg-[#af47d2]/10 px-3 py-2 text-sm text-[#130b16]">
             <span>Couldn't load messages.</span>
-            <button type="button" onClick={load} className="shrink-0 font-medium text-[#CC5A2A] hover:underline">
+            <button type="button" onClick={load} className="shrink-0 font-medium text-[#af47d2] hover:underline">
               Retry
             </button>
           </div>
         )}
         {hasMore && messages.length > 0 && (
-          <button type="button" onClick={loadOlder} disabled={loadingMore} className="mx-auto block text-xs text-[#CC5A2A] hover:underline">
+          <button type="button" onClick={loadOlder} disabled={loadingMore} className="mx-auto block text-xs text-[#af47d2] hover:underline">
             {loadingMore ? 'Loading…' : 'Load older messages'}
           </button>
         )}
         {messages.length === 0 ? (
-          <p className="py-16 text-center text-[#4d5666]">No messages yet. Start the conversation!</p>
+          <p className="py-16 text-center text-[#685a6d]">No messages yet. Start the conversation!</p>
         ) : (
           messages.map((m) => (
             <Bubble
@@ -250,22 +250,22 @@ export default function SingleGroupPage() {
       </main>
 
       {/* composer */}
-      <footer className="sticky bottom-20 z-30 border-t border-[#C9A86A]/60 bg-white/95 px-3 py-3 backdrop-blur-md sm:px-5 lg:bottom-0">
+      <footer className="sticky bottom-20 z-30 border-t border-[#eee3f2] bg-white/95 px-3 py-3 backdrop-blur-md sm:px-5 lg:bottom-0">
         <div className="mx-auto w-full max-w-4xl">
-        {!connected && <p className="mb-1 text-center text-xs text-[#CC5A2A]">Connecting to live chat…</p>}
+        {!connected && <p className="mb-1 text-center text-xs text-[#af47d2]">Connecting to live chat…</p>}
         {replyTarget && (
-          <div className="mb-2 flex items-center gap-2 border-l-2 border-[#CC5A2A] bg-[#0A1931]/5 px-2 py-1.5">
+          <div className="mb-2 flex items-center gap-2 border-l-2 border-[#af47d2] bg-[#912fb1]/5 px-2 py-1.5">
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[11px] font-medium text-[#CC5A2A]">
+              <p className="truncate text-[11px] font-medium text-[#af47d2]">
                 Replying to {replyTarget.sender_name || replyTarget.sender}
               </p>
-              <p className="truncate text-xs text-[#4d5666]">{replyTarget.text}</p>
+              <p className="truncate text-xs text-[#685a6d]">{replyTarget.text}</p>
             </div>
             <button
               type="button"
               onClick={() => setReplyTarget(null)}
               aria-label="Cancel reply"
-              className="grid h-7 w-7 shrink-0 place-items-center rounded-full hover:bg-[#0A1931]/5"
+              className="grid h-7 w-7 shrink-0 place-items-center rounded-full hover:bg-[#912fb1]/5"
             >
               <X className="h-4 w-4" />
             </button>
@@ -278,9 +278,9 @@ export default function SingleGroupPage() {
             onKeyDown={(e) => e.key === 'Enter' && send()}
             placeholder="Send a message…"
             maxLength={4000}
-            className="flex-1 border border-[#0A1931]/25 px-3 py-2.5 outline-none focus:border-[#CC5A2A]"
+            className="flex-1 border border-[#912fb1]/25 px-3 py-2.5 outline-none focus:border-[#af47d2]"
           />
-          <button type="button" onClick={send} aria-label="Send" className="grid h-11 w-11 place-items-center bg-[#0A1931] text-white hover:bg-[#CC5A2A]">
+          <button type="button" onClick={send} aria-label="Send" className="grid h-11 w-11 place-items-center bg-[#912fb1] text-white hover:bg-[#af47d2]">
             <Send className="h-5 w-5" />
           </button>
         </div>
@@ -294,19 +294,19 @@ function Bubble({ msg, mine, flash, onReply, onQuoteClick }: { msg: GroupMessage
   const failed = msg.id.startsWith('tmp-')
   return (
     <div id={`group-msg-${msg.id}`} className={`flex scroll-mt-32 ${mine ? 'justify-end' : 'justify-start'}`}>
-      <div className={`max-w-[80%] px-3 py-2 text-left transition-shadow ${mine ? 'bg-[#0A1931] text-white' : 'bg-white text-[#0A1931]'} ${failed ? 'opacity-60' : ''} ${flash ? 'ring-2 ring-[#C9A86A]' : ''}`}>
-        <p className={`text-left text-xs font-medium ${mine ? 'text-[#C9A86A]' : 'text-[#CC5A2A]'}`}>{msg.sender_name || msg.sender}</p>
+      <div className={`max-w-[80%] px-3 py-2 text-left transition-shadow ${mine ? 'bg-[#912fb1] text-white' : 'bg-white text-[#130b16]'} ${failed ? 'opacity-60' : ''} ${flash ? 'ring-2 ring-[#af47d2]' : ''}`}>
+        <p className={`text-left text-xs font-medium ${mine ? 'text-[#e9d0f1]' : 'text-[#af47d2]'}`}>{msg.sender_name || msg.sender}</p>
         {msg.reply_to && (
           <button
             type="button"
             onClick={() => onQuoteClick(msg.reply_to!.id)}
             title="Jump to original message"
-            className={`mb-1 mt-1 block w-full border-l-2 pl-2 text-left hover:opacity-80 ${mine ? 'border-[#C9A86A]/70' : 'border-[#CC5A2A]/60'}`}
+            className={`mb-1 mt-1 block w-full border-l-2 pl-2 text-left hover:opacity-80 ${mine ? 'border-[#eee3f2]/70' : 'border-[#af47d2]/60'}`}
           >
-            <p className={`truncate text-[11px] font-medium ${mine ? 'text-[#C9A86A]' : 'text-[#CC5A2A]'}`}>
+            <p className={`truncate text-[11px] font-medium ${mine ? 'text-[#e9d0f1]' : 'text-[#af47d2]'}`}>
               {msg.reply_to.sender_name || msg.reply_to.sender}
             </p>
-            <p className={`truncate text-xs ${mine ? 'text-white/80' : 'text-[#4d5666]'}`}>{msg.reply_to.text}</p>
+            <p className={`truncate text-xs ${mine ? 'text-white/80' : 'text-[#685a6d]'}`}>{msg.reply_to.text}</p>
           </button>
         )}
         <p className="whitespace-pre-wrap break-words text-[15px]">
@@ -314,19 +314,19 @@ function Bubble({ msg, mine, flash, onReply, onQuoteClick }: { msg: GroupMessage
             text={msg.text}
             linkClassName={
               mine
-                ? 'text-[#C9A86A] underline decoration-[#C9A86A]/40 underline-offset-2 break-all hover:text-white'
+                ? 'text-[#e9d0f1] underline decoration-[#af47d2]/40 underline-offset-2 break-all hover:text-white'
                 : undefined
             }
           />
         </p>
         {msg.image && <img src={msg.image} alt="" className="mt-1 max-h-48 rounded object-cover" />}
         <div className="mt-1 flex items-center justify-between gap-3">
-          <p className={`text-left text-[11px] ${mine ? 'text-white/70' : 'text-[#6b7180]'}`}>{formatISOTime(msg.created_at)}</p>
+          <p className={`text-left text-[11px] ${mine ? 'text-white/70' : 'text-[#85758a]'}`}>{formatISOTime(msg.created_at)}</p>
           <button
             type="button"
             onClick={() => onReply(msg)}
             aria-label="Reply to this message"
-            className={`grid h-6 w-6 place-items-center rounded-full ${mine ? 'text-white/70 hover:bg-white/10 hover:text-white' : 'text-[#6b7180] hover:bg-[#0A1931]/5 hover:text-[#0A1931]'}`}
+            className={`grid h-6 w-6 place-items-center rounded-full ${mine ? 'text-white/70 hover:bg-white/10 hover:text-white' : 'text-[#85758a] hover:bg-[#912fb1]/5 hover:text-[#130b16]'}`}
           >
             <Reply className="h-3.5 w-3.5" />
           </button>
@@ -349,7 +349,7 @@ function TopicCreator({
 }) {
   const [saving, setSaving] = useState(false)
   return (
-    <div className="flex items-center gap-2 bg-[#C9A86A]/20 px-4 py-2">
+    <div className="flex items-center gap-2 bg-[#af47d2]/20 px-4 py-2">
       <input
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
@@ -372,7 +372,7 @@ function TopicCreator({
             setSaving(false)
           }
         }}
-        className="bg-[#0A1931] px-3 py-1.5 text-sm text-white disabled:opacity-50"
+        className="bg-[#912fb1] px-3 py-1.5 text-sm text-white disabled:opacity-50"
       >
         {saving ? '…' : 'Add'}
       </button>
@@ -395,30 +395,30 @@ function MembersModal({ groupId, onClose }: { groupId: string; onClose: () => vo
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 px-4" onClick={onClose}>
       <div className="max-h-[80vh] w-full max-w-md overflow-hidden bg-white" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center justify-between border-b border-[#0A1931]/10 px-4 py-3">
-          <p className="font-serif text-lg text-[#0A1931]">
+        <div className="flex items-center justify-between border-b border-[#912fb1]/10 px-4 py-3 rounded-full">
+          <p className="font-serif text-lg text-[#130b16]">
             Members{!loading && ` (${members.length})`}
           </p>
-          <button type="button" onClick={onClose} aria-label="Close" className="grid h-9 w-9 place-items-center rounded-full hover:bg-[#0A1931]/5">
+          <button type="button" onClick={onClose} aria-label="Close" className="grid h-9 w-9 place-items-center rounded-full hover:bg-[#912fb1]/5">
             <X className="h-5 w-5" />
           </button>
         </div>
         <div className="max-h-[60vh] overflow-y-auto px-4 py-2">
           {loading ? (
-            <div className="flex items-center justify-center gap-2 py-10 text-[#4d5666]">
+            <div className="flex items-center justify-center gap-2 py-10 text-[#685a6d]">
               <Loader2 className="h-5 w-5 animate-spin" /> Loading members…
             </div>
           ) : members.length === 0 ? (
-            <p className="py-10 text-center text-sm text-[#6b7180]">No members yet.</p>
+            <p className="py-10 text-center text-sm text-[#85758a]">No members yet.</p>
           ) : (
             members.map((m) => (
               <div key={m.user_name} className="flex items-center gap-2 py-2">
-                <button type="button" onClick={() => navigate(`/user_profile/${m.user_name}`)} className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-full bg-[#0A1931]/10 text-sm">
+                <button type="button" onClick={() => navigate(`/user_profile/${m.user_name}`)} className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-full bg-[#912fb1]/10 text-sm">
                   {m.profile?.image ? <img src={m.profile.image} alt="" className="h-full w-full object-cover" /> : m.user_name.slice(0, 1).toUpperCase()}
                 </button>
                 <button type="button" onClick={() => navigate(`/user_profile/${m.user_name}`)} className="min-w-0 flex-1 text-left">
-                  <span className="block truncate text-sm text-[#0A1931]">{m.profile?.name || m.user_name}</span>
-                  <span className="block text-xs text-[#6b7180]">@{m.user_name} · {m.role}</span>
+                  <span className="block truncate text-sm text-[#130b16]">{m.profile?.name || m.user_name}</span>
+                  <span className="block text-xs text-[#85758a]">@{m.user_name} · {m.role}</span>
                 </button>
               </div>
             ))

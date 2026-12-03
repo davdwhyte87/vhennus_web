@@ -52,10 +52,10 @@ const ChatListItem: React.FC<ChatPairItemProps> = ({ pair, unreadCount = 0 }) =>
     return (
         <div
             onClick={handleOpenChat}
-            className={`flex cursor-pointer items-center gap-4 border p-4 shadow-sm transition-colors group ${
+            className={`flex cursor-pointer items-center gap-4 rounded-2xl border p-4 transition-colors group ${
                 hasUnread
-                    ? 'border-[#C9A86A] bg-[#C9A86A]/10 hover:border-[#CC5A2A]'
-                    : 'border-[#C9A86A]/40 bg-white hover:border-[#C9A86A] hover:shadow-md'
+                    ? 'border-[#eee3f2] bg-[#af47d2]/10 hover:border-[#af47d2]'
+                    : 'border-[#eee3f2] bg-white hover:border-[#eee3f2] hover:shadow-md'
             }`}
         >
             {/* Avatar with Status Indicator */}
@@ -82,7 +82,7 @@ const ChatListItem: React.FC<ChatPairItemProps> = ({ pair, unreadCount = 0 }) =>
                         {otherUserName}
                     </h3>
                     <span className={`ml-2 whitespace-nowrap text-xs font-medium ${
-                        hasUnread ? 'text-[#CC5A2A]' : 'text-gray-400'
+                        hasUnread ? 'text-[#af47d2]' : 'text-gray-400'
                     }`}>
                         {formatDisplayTime(pair.updated_at)}
                     </span>
@@ -97,7 +97,7 @@ const ChatListItem: React.FC<ChatPairItemProps> = ({ pair, unreadCount = 0 }) =>
                     
                     {/* Read Status Indicator */}
                     {!hasUnread && (
-                        <CheckCheck className="w-3.5 h-3.5 text-[#C9A86A] flex-shrink-0" />
+                        <CheckCheck className="w-3.5 h-3.5 text-[#e9d0f1] flex-shrink-0" />
                     )}
                 </div>
             </div>
@@ -105,7 +105,7 @@ const ChatListItem: React.FC<ChatPairItemProps> = ({ pair, unreadCount = 0 }) =>
             {/* Unread Indicator */}
             {hasUnread && (
                 <div className="flex-shrink-0">
-                    <div className="grid h-6 min-w-6 place-items-center rounded-full bg-[#CC5A2A] px-1.5 text-xs font-bold text-white">
+                    <div className="grid h-6 min-w-6 place-items-center rounded-full bg-[#af47d2] px-1.5 text-xs font-bold text-white">
                         {unreadCount > 99 ? '99+' : unreadCount}
                     </div>
                 </div>

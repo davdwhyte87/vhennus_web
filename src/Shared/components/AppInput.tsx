@@ -45,7 +45,7 @@ export default function AppInput({
   return (
     <div className={`block text-left ${className}`}>
       {label && (
-        <label htmlFor={inputId} className="mb-2 block text-left text-sm font-medium text-[#0A1931]">
+        <label htmlFor={inputId} className="mb-2 block text-left text-sm font-normal text-[#130b16]">
           {label}
         </label>
       )}
@@ -63,14 +63,14 @@ export default function AppInput({
           disabled={disabled}
           required={required}
           aria-invalid={!!error}
-          className={`h-14 w-full rounded-none border bg-white px-4 text-base text-[#0A1931] outline-none transition-colors placeholder:text-[#6b7180] focus:border-[#CC5A2A] focus:ring-1 focus:ring-[#CC5A2A] disabled:cursor-not-allowed disabled:opacity-60 ${hasRightSlot ? 'pr-12' : ''} ${error ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : 'border-[#0A1931]/25'}`}
+          className={`h-14 w-full rounded-2xl border bg-white px-5 text-base text-[#130b16] outline-none transition-[border,box-shadow] placeholder:text-[#85758a] focus:border-[#af47d2] focus:ring-4 focus:ring-[#af47d2]/15 disabled:cursor-not-allowed disabled:opacity-60 ${hasRightSlot ? 'pr-12' : ''} ${error ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : 'border-[#eee3f2]'}`}
         />
         {isPassword ? (
           <button
             type="button"
             onClick={() => setVisible(!visible)}
             disabled={disabled}
-            className="absolute inset-y-0 right-0 grid w-12 place-items-center text-[#4d5666] hover:text-[#CC5A2A] disabled:opacity-50"
+            className="absolute inset-y-0 right-1 grid w-12 place-items-center text-[#685a6d] hover:text-[#af47d2] disabled:opacity-50"
             aria-label={visible ? 'Hide password' : 'Show password'}
           >
             {visible ? <EyeOff size={19} /> : <Eye size={19} />}

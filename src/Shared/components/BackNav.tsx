@@ -13,20 +13,20 @@ const BackNav: React.FC<BackNavProp> = ({ title, className = '' }) => {
     <nav
       className={[
         'sticky top-0 z-40 flex h-14 w-full items-center',
-        'border-b border-[#C9A86A]/60 bg-[#F5F5F0]/95 backdrop-blur-md',
+        'border-b border-[#eee3f2] bg-[#fbf5fc]/95 backdrop-blur-md',
         className,
       ].join(' ')}
     >
       <button
         onClick={() => navigate(-1)}
-        className="grid h-10 w-10 place-items-center rounded-full transition-colors hover:bg-[#0A1931]/5"
+        className="grid h-10 w-10 place-items-center rounded-full transition-colors hover:bg-[#912fb1]/5"
         aria-label="Go back"
       >
-        <ArrowLeft className="h-5 w-5 text-[#0A1931]" />
+        <ArrowLeft className="h-5 w-5 text-[#130b16]" />
       </button>
 
       {title && (
-        <h1 className="ml-3 truncate font-serif text-lg text-[#0A1931]">
+        <h1 className="ml-3 truncate font-serif text-lg text-[#130b16]">
           {title}
         </h1>
       )}

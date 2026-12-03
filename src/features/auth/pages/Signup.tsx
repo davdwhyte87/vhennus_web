@@ -125,11 +125,11 @@ export default function SignupPage() {
         <ArrowRight size={18} />
       </AppButton>
 
-      <p className="mt-7 border-t border-[#C9A86A]/60 pt-6 text-center text-[15px] text-[#4d5666]">
+      <p className="mt-7 border-t border-[#eee3f2] pt-6 text-center text-[15px] text-[#685a6d]">
         Already a member?{' '}
         <Link
           to="/login"
-          className="font-medium text-[#CC5A2A] hover:text-[#0A1931]"
+          className="font-medium text-[#af47d2] hover:text-[#130b16]"
         >
           Sign in
         </Link>

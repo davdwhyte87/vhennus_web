@@ -49,7 +49,7 @@ const Modal: React.FC<ModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
       <div 
-        className={`fixed inset-0 bg-black transition-opacity ${
+        className={`fixed inset-0 bg-[#130b16] backdrop-blur-sm transition-opacity ${
           isOpen ? 'opacity-50' : 'opacity-0'
         }`}
         onClick={closeOnOutsideClick ? onClose : undefined}
@@ -57,27 +57,27 @@ const Modal: React.FC<ModalProps> = ({
       
       {/* Modal */}
       <div 
-        className={`relative w-full rounded-lg bg-white shadow-xl transition-all ${
+        className={`relative w-full rounded-[28px] bg-white shadow-[0_40px_80px_-30px_rgba(19,11,22,.45)] transition-all ${
           sizeClasses[size]
         } ${isOpen ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b p-4">
+        <div className="flex items-center justify-between border-b border-[#eee3f2] px-6 py-5">
           {title && (
-            <h2 className="text-xl font-semibold text-gray-900">{title}</h2>
+            <h2 className="text-[22px] font-light tracking-[-0.02em] text-[#130b16]">{title}</h2>
           )}
           <button
             onClick={onClose}
-            className="rounded-md p-1 hover:bg-gray-100"
+            className="grid size-9 place-items-center rounded-full hover:bg-[#fbf5fc]"
             aria-label="Close"
           >
-            <X className="h-5 w-5 text-gray-500" />
+            <X className="h-5 w-5 text-[#685a6d]" />
           </button>
         </div>
         
         {/* Content */}
-        <div className="p-4">{children}</div>
+        <div className="p-6">{children}</div>
       </div>
     </div>
   );

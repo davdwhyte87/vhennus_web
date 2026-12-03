@@ -123,15 +123,15 @@ const BadgesInfoPage: React.FC = () => {
   return (
     <div className="min-h-screen">
       <main className="px-5 py-6 text-left sm:px-8">
-        <p className="font-mono text-[11px] uppercase tracking-[.15em] text-[#CC5A2A]">
+        <p className="font-medium text-[13px] text-[#af47d2]">
           Roles, not ranks
         </p>
-        <h1 className="mt-2 font-serif text-[clamp(28px,5vw,40px)] tracking-tight text-[#0A1931]">
+        <h1 className="mt-2 font-serif text-[clamp(28px,5vw,40px)] tracking-tight text-[#130b16]">
           What badges mean
         </h1>
 
-        <div className="mt-4 rounded-none border border-[#C9A86A] bg-[#0A1931] p-5 text-left">
-          <p className="text-[15px] font-medium leading-[1.7] text-[#F5F5F0]">
+        <div className="mt-4 rounded-none border border-[#eee3f2] bg-[#912fb1] p-5 text-left">
+          <p className="text-[15px] font-medium leading-[1.7] text-[#ffffff]">
             Please note: Vhennus is not a hierarchical community — badges are
             not ladders to be climbed. They represent role, function and
             contribution.
@@ -156,23 +156,23 @@ const BadgesInfoPage: React.FC = () => {
                       )}
                     />
                   </span>
-                  <h2 className="font-serif text-xl text-[#0A1931]">
+                  <h2 className="font-serif text-xl text-[#130b16]">
                     {badge.name}
                   </h2>
                 </div>
-                <p className="mt-3 text-[15px] font-medium leading-[1.7] text-[#0A1931]">
+                <p className="mt-3 text-[15px] font-medium leading-[1.7] text-[#130b16]">
                   {badge.tagline}
                 </p>
                 {badge.body.map((paragraph, i) => (
                   <p
                     key={i}
-                    className="mt-2 text-[15px] leading-[1.7] text-[#4d5666]"
+                    className="mt-2 text-[15px] leading-[1.7] text-[#685a6d]"
                   >
                     {paragraph}
                   </p>
                 ))}
-                <p className="mt-3 border-t border-[#C9A86A]/40 pt-3 text-sm leading-[1.7] text-[#4d5666]">
-                  <span className="font-medium text-[#0A1931]">
+                <p className="mt-3 border-t border-[#eee3f2] pt-3 text-sm leading-[1.7] text-[#685a6d]">
+                  <span className="font-medium text-[#130b16]">
                     Who can hold it:{' '}
                   </span>
                   {badge.who}

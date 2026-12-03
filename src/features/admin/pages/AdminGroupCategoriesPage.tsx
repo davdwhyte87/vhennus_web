@@ -49,22 +49,22 @@ export default function AdminGroupCategoriesPage() {
     <div>
       <PageHeader eyebrow="Admin" title="Group Categories" description="Categories users can attach to groups." />
       {loading ? (
-        <div className="flex items-center justify-center gap-2 py-16 text-[#4d5666]">
+        <div className="flex items-center justify-center gap-2 py-16 text-[#685a6d]">
           <Loader2 className="h-5 w-5 animate-spin" /> Loading categories…
         </div>
       ) : (
         <AppCard className="mt-6 p-4">
-          <p className="mb-2 text-sm font-medium text-[#0A1931]">Categories ({categories.length})</p>
+          <p className="mb-2 text-sm font-medium text-[#130b16]">Categories ({categories.length})</p>
           <div className="mb-3 flex flex-wrap gap-1.5">
             {categories.map((c) => (
-              <span key={c.id} className="flex items-center gap-1 rounded-full bg-[#0A1931]/10 px-3 py-1 text-xs text-[#0A1931]">
+              <span key={c.id} className="flex items-center gap-1 rounded-full bg-[#912fb1]/10 px-3 py-1 text-xs text-[#130b16]">
                 {c.name}
-                <button type="button" onClick={() => deleteCategory(c.id, c.name)} aria-label={`Delete ${c.name}`} className="text-[#CC5A2A] hover:text-[#0A1931]">
+                <button type="button" onClick={() => deleteCategory(c.id, c.name)} aria-label={`Delete ${c.name}`} className="text-[#af47d2] hover:text-[#130b16]">
                   <Trash2 className="h-3 w-3" />
                 </button>
               </span>
             ))}
-            {categories.length === 0 && <span className="text-xs text-[#6b7180]">No categories.</span>}
+            {categories.length === 0 && <span className="text-xs text-[#85758a]">No categories.</span>}
           </div>
           <div className="flex gap-2">
             <input
@@ -72,9 +72,9 @@ export default function AdminGroupCategoriesPage() {
               onChange={(e) => setNewCat(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && addCategory()}
               placeholder="New category name…"
-              className="flex-1 border border-[#0A1931]/25 px-3 py-2 text-sm outline-none"
+              className="flex-1 border border-[#912fb1]/25 px-3 py-2 text-sm outline-none rounded-full"
             />
-            <button type="button" onClick={addCategory} className="flex items-center gap-1 bg-[#0A1931] px-4 py-2 text-sm text-white">
+            <button type="button" onClick={addCategory} className="flex items-center gap-1 bg-[#912fb1] px-4 py-2 text-sm text-white rounded-full">
               <Plus className="h-4 w-4" /> Add
             </button>
           </div>

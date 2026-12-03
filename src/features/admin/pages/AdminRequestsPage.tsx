@@ -85,8 +85,8 @@ const AdminRequestsPage: React.FC = () => {
 
       <AppCard className="mt-6 flex items-center justify-between gap-3 p-4">
         <div>
-          <p className="font-medium text-[#0A1931]">New applications</p>
-          <p className="text-sm text-[#4d5666]">
+          <p className="font-medium text-[#130b16]">New applications</p>
+          <p className="text-sm text-[#685a6d]">
             {paused === null
               ? 'Loading…'
               : paused
@@ -121,8 +121,8 @@ const AdminRequestsPage: React.FC = () => {
             className={[
               'px-3 py-1.5 text-sm font-medium transition-colors',
               status === value
-                ? 'bg-[#0A1931] text-white'
-                : 'bg-white text-[#4d5666] hover:text-[#0A1931]',
+                ? 'bg-[#912fb1] text-white'
+                : 'bg-white text-[#685a6d] hover:text-[#130b16]',
             ].join(' ')}
           >
             {value === '' ? 'All' : value.replace('_', ' ')}
@@ -131,37 +131,37 @@ const AdminRequestsPage: React.FC = () => {
       </div>
 
       {loading ? (
-        <div className="flex items-center justify-center gap-2 py-16 text-[#4d5666]">
+        <div className="flex items-center justify-center gap-2 py-16 text-[#685a6d]">
           <Loader2 className="h-5 w-5 animate-spin" />
           Loading requests…
         </div>
       ) : error !== null ? (
-        <AppCard className="mt-4 p-6 text-center text-[#CC5A2A]">
+        <AppCard className="mt-4 p-6 text-center text-[#af47d2]">
           {error}
         </AppCard>
       ) : applications.length === 0 ? (
-        <AppCard className="mt-4 p-6 text-center text-[#4d5666]">
+        <AppCard className="mt-4 p-6 text-center text-[#685a6d]">
           No membership requests found.
         </AppCard>
       ) : (
         <AppCard className="mt-4 p-0">
-          <div className="divide-y divide-[#C9A86A]/40">
+          <div className="divide-y divide-[#eee3f2]/40">
             {applications.map((app) => (
               <button
                 key={app.id}
                 type="button"
                 onClick={() => navigate(`/admin/requests/${app.id}`)}
-                className="flex w-full items-center justify-between p-4 text-left transition-colors hover:bg-[#F5F5F0]"
+                className="flex w-full items-center justify-between p-4 text-left transition-colors hover:bg-[#fbf5fc]"
               >
                 <span>
-                  <span className="block font-medium text-[#0A1931]">
+                  <span className="block font-medium text-[#130b16]">
                     {app.user_name}
                   </span>
-                  <span className="mt-1 block text-sm capitalize text-[#4d5666]">
+                  <span className="mt-1 block text-sm capitalize text-[#685a6d]">
                     {app.status.replace('_', ' ')} · Score {app.score}
                   </span>
                 </span>
-                <ChevronRight className="h-4 w-4 shrink-0 text-[#4d5666]" />
+                <ChevronRight className="h-4 w-4 shrink-0 text-[#685a6d]" />
               </button>
             ))}
           </div>

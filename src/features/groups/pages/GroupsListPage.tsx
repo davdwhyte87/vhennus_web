@@ -101,14 +101,14 @@ export const GroupsListPage = () => {
 
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-30 border-b border-[#C9A86A]/60 bg-[#F5F5F0]/95 py-4 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-[#eee3f2] bg-[#fbf5fc]/95 py-4 backdrop-blur-md">
         <div className="mb-4 flex items-center justify-between">
           <PageHeader eyebrow={`${groups.length} group${groups.length === 1 ? '' : 's'}`} title="Groups" />
           <button
             type="button"
             onClick={() => setShowCreate(true)}
             aria-label="Create group"
-            className="grid h-10 w-10 place-items-center rounded-full bg-[#0A1931] text-white hover:bg-[#CC5A2A]"
+            className="grid h-10 w-10 place-items-center rounded-full bg-[#912fb1] text-white hover:bg-[#af47d2]"
           >
             <Plus className="h-5 w-5" />
           </button>
@@ -119,8 +119,8 @@ export const GroupsListPage = () => {
               key={t}
               type="button"
               onClick={() => setTab(t)}
-              className={`flex-1 py-2 text-sm font-medium capitalize ${
-                tab === t ? 'bg-[#0A1931] text-white' : 'bg-white text-[#0A1931] hover:bg-[#0A1931]/5'
+              className={`flex-1 rounded-full py-2.5 text-sm font-medium capitalize ${
+                tab === t ? 'bg-[#912fb1] text-white' : 'bg-white text-[#130b16] hover:bg-[#912fb1]/5'
               }`}
             >
               {t === 'mine' ? `My groups${unreadTotal > 0 ? ` (${unreadTotal})` : ''}` : 'Discover'}
@@ -130,20 +130,20 @@ export const GroupsListPage = () => {
         {tab === 'discover' && (
           <div className="mt-3 flex flex-col gap-2 sm:flex-row">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[#4d5666]" />
+              <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[#685a6d]" />
               <input
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && runSearch()}
                 placeholder="Search by name..."
-                className="w-full border border-[#0A1931]/25 bg-white py-2.5 pl-11 pr-4 outline-none placeholder:text-[#6b7180] focus:border-[#CC5A2A]"
+                className="w-full rounded-full border border-[#eee3f2] bg-white py-2.5 pl-11 pr-4 outline-none placeholder:text-[#85758a] focus:border-[#af47d2]"
               />
             </div>
             <div className="flex gap-2">
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="border border-[#0A1931]/25 bg-white px-3 py-2.5 text-sm outline-none"
+                className="border border-[#912fb1]/25 bg-white px-3 py-2.5 text-sm outline-none rounded-full"
               >
                 <option value="">All categories</option>
                 {categories.map((c) => (
@@ -161,16 +161,16 @@ export const GroupsListPage = () => {
       <main className="pb-20">
         {tab === 'mine' ? (
           loading ? (
-            <div className="flex items-center justify-center gap-2 py-20 text-[#4d5666]">
+            <div className="flex items-center justify-center gap-2 py-20 text-[#685a6d]">
               <Loader2 className="h-5 w-5 animate-spin" /> Loading groups…
             </div>
           ) : groups.length === 0 ? (
             <div className="flex flex-col items-center px-4 py-24">
-              <div className="mb-6 grid h-24 w-24 place-items-center rounded-full bg-[#0A1931]/5">
-                <Users className="h-12 w-12 text-[#C9A86A]" />
+              <div className="mb-6 grid h-24 w-24 place-items-center rounded-full bg-[#912fb1]/5">
+                <Users className="h-12 w-12 text-[#e9d0f1]" />
               </div>
-              <h3 className="mb-2 font-serif text-xl text-[#0A1931]">No groups yet</h3>
-              <p className="mb-6 max-w-sm text-center text-[#4d5666]">
+              <h3 className="mb-2 font-serif text-xl text-[#130b16]">No groups yet</h3>
+              <p className="mb-6 max-w-sm text-center text-[#685a6d]">
                 Create one or discover public groups to join.
               </p>
               <AppButton onClick={() => setShowCreate(true)}>Create group</AppButton>
@@ -184,7 +184,7 @@ export const GroupsListPage = () => {
                       <span className="h-2 w-2 animate-pulse rounded-full bg-green-600" />
                       Live now
                     </h2>
-                    <span className="text-xs text-[#4d5666]">
+                    <span className="text-xs text-[#685a6d]">
                       {liveGroups.length} call{liveGroups.length === 1 ? '' : 's'}
                     </span>
                   </div>
@@ -196,15 +196,15 @@ export const GroupsListPage = () => {
               {unreadGroups.length > 0 && (
                 <>
                   <div className="flex items-center justify-between px-2">
-                    <h2 className="text-sm font-semibold text-[#0A1931]">Recent</h2>
-                    <span className="text-xs text-[#4d5666]">
+                    <h2 className="text-sm font-semibold text-[#130b16]">Recent</h2>
+                    <span className="text-xs text-[#685a6d]">
                       {unreadGroups.length} unread group{unreadGroups.length === 1 ? '' : 's'}
                     </span>
                   </div>
                   {unreadGroups.map((g) => (
                     <GroupListItem key={g.id} group={g} unreadCount={countOf(g)} />
                   ))}
-                  <h2 className="px-2 pt-4 text-sm font-semibold text-[#0A1931]">All groups</h2>
+                  <h2 className="px-2 pt-4 text-sm font-semibold text-[#130b16]">All groups</h2>
                 </>
               )}
               {readGroups.map((g) => (
@@ -213,11 +213,11 @@ export const GroupsListPage = () => {
             </div>
           )
         ) : searching ? (
-          <div className="flex items-center justify-center gap-2 py-20 text-[#4d5666]">
+          <div className="flex items-center justify-center gap-2 py-20 text-[#685a6d]">
             <Loader2 className="h-5 w-5 animate-spin" /> Searching…
           </div>
         ) : results.length === 0 ? (
-          <p className="py-20 text-center text-[#4d5666]">No public groups found. Try another search.</p>
+          <p className="py-20 text-center text-[#685a6d]">No public groups found. Try another search.</p>
         ) : (
           <div className="space-y-2 pt-4">
             {results.map((g) => (
@@ -225,15 +225,15 @@ export const GroupsListPage = () => {
                 key={g.id}
                 type="button"
                 onClick={() => navigate(g.is_member ? `/home/groups/${g.id}` : `/home/groups/join/${g.invite_code}`)}
-                className="flex w-full items-center gap-3 bg-white px-4 py-3 text-left hover:bg-[#F5F5F0]"
+                className="flex w-full items-center gap-3 bg-white px-4 py-3 text-left hover:bg-[#fbf5fc]"
               >
-                <div className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-full bg-[#0A1931]/10 font-serif text-lg">
+                <div className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-full bg-[#912fb1]/10 font-serif text-lg">
                   {g.image ? <img src={g.image} alt={g.name} className="h-full w-full object-cover" /> : g.name.slice(0, 1).toUpperCase()}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-medium text-[#0A1931]">{g.name}</p>
-                  <p className="truncate text-sm text-[#4d5666]">{g.about || 'No description'}</p>
-                  <p className="text-xs text-[#6b7180]">
+                  <p className="truncate font-medium text-[#130b16]">{g.name}</p>
+                  <p className="truncate text-sm text-[#685a6d]">{g.about || 'No description'}</p>
+                  <p className="text-xs text-[#85758a]">
                     {g.member_count} members{g.is_member ? ' · Joined' : ''}
                   </p>
                 </div>
@@ -314,13 +314,13 @@ function CreateGroupModal({
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 px-4" onClick={onClose}>
       <div className="w-full max-w-md bg-white p-6" onClick={(e) => e.stopPropagation()}>
-        <h2 className="font-serif text-2xl text-[#0A1931]">New group</h2>
+        <h2 className="font-serif text-2xl text-[#130b16]">New group</h2>
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Group name"
           maxLength={100}
-          className="mt-4 w-full border border-[#0A1931]/25 px-3 py-2.5 outline-none focus:border-[#CC5A2A]"
+          className="mt-4 w-full border border-[#912fb1]/25 px-3 py-2.5 outline-none focus:border-[#af47d2] rounded-full"
         />
         <textarea
           value={about}
@@ -328,14 +328,14 @@ function CreateGroupModal({
           placeholder="About this group..."
           rows={3}
           maxLength={500}
-          className="mt-2 w-full border border-[#0A1931]/25 px-3 py-2.5 outline-none focus:border-[#CC5A2A]"
+          className="mt-2 w-full border border-[#912fb1]/25 px-3 py-2.5 outline-none focus:border-[#af47d2] rounded-full"
         />
-        <label className="mt-3 flex cursor-pointer items-center gap-2 text-sm text-[#0A1931]">
+        <label className="mt-3 flex cursor-pointer items-center gap-2 text-sm text-[#130b16]">
           <input type="checkbox" checked={isPrivate} onChange={(e) => setIsPrivate(e.target.checked)} />
           Private group (join by request, hidden from search)
         </label>
         <div className="mt-3 flex items-center gap-3">
-          <div className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full bg-[#0A1931]/10 font-serif text-xl">
+          <div className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full bg-[#912fb1]/10 font-serif text-xl">
             {imageUrl ? (
               <img src={imageUrl} alt="" className="h-full w-full object-cover" />
             ) : (
@@ -368,7 +368,7 @@ function CreateGroupModal({
                 type="button"
                 onClick={() => fileRef.current?.click()}
                 disabled={uploading}
-                className="flex items-center gap-1.5 border border-[#0A1931]/25 px-3 py-1.5 text-xs text-[#0A1931] disabled:opacity-50"
+                className="flex items-center gap-1.5 border border-[#912fb1]/25 px-3 py-1.5 text-xs text-[#130b16] disabled:opacity-50 rounded-full"
               >
                 <ImagePlus className="h-4 w-4" /> {uploading ? 'Uploading…' : imageUrl ? 'Change image' : 'Add image'}
               </button>
@@ -376,7 +376,7 @@ function CreateGroupModal({
                 <button
                   type="button"
                   onClick={() => setImageUrl(null)}
-                  className="flex items-center gap-1 px-2 py-1.5 text-xs text-[#CC5A2A] hover:underline"
+                  className="flex items-center gap-1 px-2 py-1.5 text-xs text-[#af47d2] hover:underline"
                 >
                   <X className="h-3.5 w-3.5" /> Remove
                 </button>
@@ -384,15 +384,15 @@ function CreateGroupModal({
             </div>
           </div>
         </div>
-        <p className="mb-1 mt-4 text-sm font-medium text-[#0A1931]">Categories</p>
+        <p className="mb-1 mt-4 text-sm font-medium text-[#130b16]">Categories</p>
         {categories.length > 0 && (
           <div className="relative mb-2">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b7180]" />
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#85758a]" />
             <input
               value={categoryQuery}
               onChange={(e) => setCategoryQuery(e.target.value)}
               placeholder="Search categories..."
-              className="w-full border border-[#0A1931]/25 py-2 pl-9 pr-3 text-sm outline-none placeholder:text-[#6b7180] focus:border-[#CC5A2A]"
+              className="w-full border border-[#912fb1]/25 py-2 pl-9 pr-3 text-sm outline-none placeholder:text-[#85758a] focus:border-[#af47d2]"
             />
           </div>
         )}
@@ -403,19 +403,19 @@ function CreateGroupModal({
               type="button"
               onClick={() => toggle(c)}
               className={`rounded-full px-3 py-1 text-xs ${
-                picked.includes(c) ? 'bg-[#0A1931] text-white' : 'bg-[#0A1931]/10 text-[#0A1931]'
+                picked.includes(c) ? 'bg-[#912fb1] text-white' : 'bg-[#912fb1]/10 text-[#130b16]'
               }`}
             >
               {c}
             </button>
           ))}
-          {categories.length === 0 && <span className="text-xs text-[#6b7180]">No categories yet.</span>}
+          {categories.length === 0 && <span className="text-xs text-[#85758a]">No categories yet.</span>}
           {categories.length > 0 && filteredCategories.length === 0 && (
-            <span className="text-xs text-[#6b7180]">No categories match “{categoryQuery.trim()}”.</span>
+            <span className="text-xs text-[#85758a]">No categories match “{categoryQuery.trim()}”.</span>
           )}
         </div>
         <div className="mt-6 flex gap-2">
-          <button type="button" onClick={onClose} className="flex-1 border border-[#0A1931]/25 py-2.5 text-sm">
+          <button type="button" onClick={onClose} className="flex-1 border border-[#912fb1]/25 py-2.5 text-sm">
             Cancel
           </button>
           <AppButton onClick={submit} className="flex-1">

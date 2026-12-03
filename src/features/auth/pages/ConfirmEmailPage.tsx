@@ -68,11 +68,11 @@ export default function ConfirmEmailPage() {
       backTo="/signup"
       backLabel="Back to account creation"
     >
-      <div className="border border-[#C9A86A] bg-[#F5F5F0] p-5">
-        <p className="font-mono text-[10px] uppercase tracking-[.14em] text-[#CC5A2A]">
+      <div className="rounded-2xl border border-[#eee3f2] bg-[#fbf5fc] p-5">
+        <p className="font-medium text-[13px] text-[#af47d2]">
           Email address
         </p>
-        <p className="mt-2 truncate text-[17px] font-medium text-[#0A1931]">
+        <p className="mt-2 truncate text-[17px] font-medium text-[#130b16]">
           {authStore.emailToBeVerified || 'Your email address'}
         </p>
       </div>
@@ -108,11 +108,11 @@ export default function ConfirmEmailPage() {
         </AppButton>
       </div>
 
-      <p className="mt-7 text-center text-[15px] text-[#4d5666]">
+      <p className="mt-7 text-center text-[15px] text-[#685a6d]">
         Already confirmed?{' '}
         <Link
           to="/login"
-          className="font-medium text-[#CC5A2A] hover:text-[#0A1931]"
+          className="font-medium text-[#af47d2] hover:text-[#130b16]"
         >
           Sign in
         </Link>

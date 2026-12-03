@@ -35,29 +35,29 @@ const AdminHomePage: React.FC = () => {
         description="Community overview."
       />
       {loading ? (
-        <div className="flex items-center justify-center gap-2 py-16 text-[#4d5666]">
+        <div className="flex items-center justify-center gap-2 py-16 text-[#685a6d]">
           <Loader2 className="h-5 w-5 animate-spin" />
           Loading stats…
         </div>
       ) : error !== null ? (
-        <AppCard className="mt-6 p-6 text-center text-[#CC5A2A]">
+        <AppCard className="mt-6 p-6 text-center text-[#af47d2]">
           {error}
         </AppCard>
       ) : (
         <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <AppCard className="p-6 text-center">
-            <Users className="mx-auto h-8 w-8 text-[#C9A86A]" />
-            <p className="mt-3 font-serif text-4xl text-[#0A1931]">
+            <Users className="mx-auto h-8 w-8 text-[#e9d0f1]" />
+            <p className="mt-3 font-serif text-4xl text-[#130b16]">
               {stats?.total_users ?? 0}
             </p>
-            <p className="mt-1 text-[15px] text-[#4d5666]">Users</p>
+            <p className="mt-1 text-[15px] text-[#685a6d]">Users</p>
           </AppCard>
           <AppCard className="p-6 text-center">
-            <Medal className="mx-auto h-8 w-8 text-[#C9A86A]" />
-            <p className="mt-3 font-serif text-4xl text-[#0A1931]">
+            <Medal className="mx-auto h-8 w-8 text-[#e9d0f1]" />
+            <p className="mt-3 font-serif text-4xl text-[#130b16]">
               {stats?.total_members ?? 0}
             </p>
-            <p className="mt-1 text-[15px] text-[#4d5666]">Members</p>
+            <p className="mt-1 text-[15px] text-[#685a6d]">Members</p>
           </AppCard>
         </div>
       )}
