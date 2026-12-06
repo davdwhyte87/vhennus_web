@@ -46,13 +46,13 @@ const Poll: React.FC<PollProps> = ({ postId, initialPoll }) => {
 
   return (
     <div
-      className="mt-3 rounded-2xl border border-[#eee3f2] bg-[#fbf5fc] p-4"
+      className="mt-3.5 rounded-[18px] bg-[#f5f5f7] p-4"
       onClick={(e) => e.stopPropagation()}
     >
       <div className="mb-3 flex items-center gap-2">
-        <BarChart3 className="h-4 w-4 text-[#af47d2]" />
-        <span className="text-sm font-semibold text-[#130b16]">Poll</span>
-        <span className="text-xs text-[#685a6d]">
+        <BarChart3 className="h-4 w-4 text-[#120a16]" />
+        <span className="text-[13px] font-semibold text-[#120a16]">Poll</span>
+        <span className="text-xs text-[#5e5668]">
           • {totalVotes} vote{totalVotes === 1 ? "" : "s"}
         </span>
       </div>
@@ -67,19 +67,19 @@ const Poll: React.FC<PollProps> = ({ postId, initialPoll }) => {
                 type="button"
                 onClick={() => setSelectedOptionId(opt.id)}
                 className={[
-                  "flex w-full items-center gap-3 rounded-full border px-4 py-2.5 text-left text-sm transition-colors",
+                  "flex w-full items-center gap-3 rounded-xl border bg-white px-3.5 py-3 text-left text-[15px] transition-colors",
                   selected
-                    ? "border-[#912fb1] bg-[#912fb1] text-white"
-                    : "border-[#912fb1]/20 bg-white text-[#130b16] hover:border-[#af47d2]",
+                    ? "border-[#120a16] text-[#120a16]"
+                    : "border-transparent text-[#120a16] hover:border-[#dcdce1]",
                 ].join(" ")}
               >
                 <span
                   className={[
                     "grid h-5 w-5 shrink-0 place-items-center rounded-full border",
-                    selected ? "border-white bg-white" : "border-[#912fb1]/40",
+                    selected ? "border-[#120a16] bg-[#120a16]" : "border-[#c4c0c8]",
                   ].join(" ")}
                 >
-                  {selected && <Check className="h-3.5 w-3.5 text-[#130b16]" />}
+                  {selected && <Check className="h-3.5 w-3.5 text-white" />}
                 </span>
                 <span className="flex-1 font-medium">{opt.text}</span>
               </button>
@@ -90,7 +90,7 @@ const Poll: React.FC<PollProps> = ({ postId, initialPoll }) => {
             type="button"
             onClick={handleVote}
             disabled={!selectedOptionId || isVoting}
-            className="mt-2 inline-flex w-full items-center justify-center gap-2 bg-[#912fb1] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#af47d2] disabled:cursor-not-allowed disabled:opacity-60 rounded-full"
+            className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#6e1fa3] px-4 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#5b1a8a] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isVoting && <Loader2 className="h-4 w-4 animate-spin" />}
             {isVoting ? "Submitting..." : "Vote"}
@@ -105,37 +105,37 @@ const Poll: React.FC<PollProps> = ({ postId, initialPoll }) => {
               <div
                 key={opt.id}
                 className={[
-                  "relative overflow-hidden rounded-full border px-4 py-2.5",
-                  isMine ? "border-[#912fb1] bg-white" : "border-[#912fb1]/15 bg-white",
+                  "relative overflow-hidden rounded-xl bg-white px-3.5 py-3",
+                  isMine ? "ring-1 ring-[#120a16]/10" : "",
                 ].join(" ")}
               >
                 <div
                   className={[
                     "absolute inset-y-0 left-0 transition-all",
-                    isMine ? "bg-[#af47d2]/40" : "bg-[#912fb1]/10",
+                    isMine ? "bg-[#e4e4e9]" : "bg-[#f0f0f3]",
                   ].join(" ")}
                   style={{ width: `${pct}%` }}
                 />
-                <div className="relative flex items-center justify-between gap-2 text-sm">
-                  <span className="flex items-center gap-2 font-medium text-[#130b16]">
+                <div className="relative flex items-center justify-between gap-2 text-[15px]">
+                  <span className={`flex items-center gap-2 text-[#120a16] ${isMine ? "font-semibold" : ""}`}>
                     {opt.text}
                     {isMine && (
-                      <span className="inline-flex items-center gap-1 bg-[#912fb1] px-1.5 py-0.5 text-[11px] font-semibold text-white rounded-full">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#120a16] px-1.5 py-0.5 text-[11px] font-semibold text-white">
                         <Check className="h-3 w-3" /> Your vote
                       </span>
                     )}
                   </span>
-                  <span className="shrink-0 text-xs font-semibold text-[#685a6d]">
-                    {pct}% • {opt.vote_count}
+                  <span className={`shrink-0 text-[14px] font-semibold ${isMine ? "text-[#6e1fa3]" : "text-[#5e5668]"}`}>
+                    {pct}%
                   </span>
                 </div>
               </div>
             );
           })}
-          <p className="pt-1 text-xs text-[#685a6d]">
+          <p className="pt-1 text-[13px] text-[#8e8496]">
             {totalVotes} vote{totalVotes === 1 ? "" : "s"} total
             {poll.user_voted_option_id
-              ? " • Tap an option below to change your vote in a future update."
+              ? " · You voted"
               : ""}
           </p>
         </div>

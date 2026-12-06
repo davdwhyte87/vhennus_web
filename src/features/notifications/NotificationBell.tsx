@@ -96,26 +96,26 @@ const NotificationBell: React.FC = () => {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label="Notifications"
-        className="relative grid h-10 w-10 place-items-center rounded-full text-[#130b16] transition-colors hover:bg-[#912fb1]/5"
+        className="relative grid h-10 w-10 place-items-center rounded-full text-[#120a16] transition-colors hover:bg-[#6e1fa3]/5"
       >
         <Bell className="h-5 w-5" />
         {unread > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-[#af47d2] px-1 text-[11px] font-bold text-white">
+          <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-[#6e1fa3] px-1 text-[11px] font-bold text-white">
             {unread > 99 ? '99+' : unread}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="absolute right-0 top-12 z-50 w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-2xl border border-[#eee3f2] bg-white shadow-2xl">
+        <div className="absolute right-0 top-12 z-50 w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-2xl border border-[#e9e9ec] bg-white shadow-2xl">
           <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
-            <p className="text-sm font-bold text-[#130b16]">Notifications</p>
+            <p className="text-sm font-bold text-[#120a16]">Notifications</p>
             <div className="flex items-center gap-2">
               {unread > 0 && (
                 <button
                   type="button"
                   onClick={handleMarkAllRead}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#af47d2] hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#6e1fa3] hover:underline"
                 >
                   <CheckCheck className="h-3.5 w-3.5" />
                   Mark all read
@@ -127,7 +127,7 @@ const NotificationBell: React.FC = () => {
                   setOpen(false)
                   navigate('/home/notifications')
                 }}
-                className="text-xs font-semibold text-[#130b16] hover:underline"
+                className="text-xs font-semibold text-[#120a16] hover:underline"
               >
                 View all
               </button>
@@ -148,21 +148,21 @@ const NotificationBell: React.FC = () => {
                   type="button"
                   onClick={() => handleOpenItem(item)}
                   className={[
-                    'flex w-full gap-3 border-b border-gray-50 px-4 py-3 text-left transition-colors last:border-0 hover:bg-[#fbf5fc]',
-                    !item.is_read ? 'bg-[#af47d2]/10' : '',
+                    'flex w-full gap-3 border-b border-gray-50 px-4 py-3 text-left transition-colors last:border-0 hover:bg-[#f5f5f7]',
+                    !item.is_read ? 'bg-[#6e1fa3]/10' : '',
                   ].join(' ')}
                 >
                   <span
                     className={[
                       'mt-1.5 h-2 w-2 shrink-0 rounded-full',
-                      item.is_read ? 'bg-transparent' : 'bg-[#af47d2]',
+                      item.is_read ? 'bg-transparent' : 'bg-[#6e1fa3]',
                     ].join(' ')}
                   />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-semibold text-[#130b16]">
+                    <span className="block truncate text-sm font-semibold text-[#120a16]">
                       {item.title}
                     </span>
-                    <span className="mt-0.5 line-clamp-2 block text-xs leading-relaxed text-[#685a6d]">
+                    <span className="mt-0.5 line-clamp-2 block text-xs leading-relaxed text-[#5e5668]">
                       {item.body}
                     </span>
                     <span className="mt-1 block text-[11px] text-gray-400">

@@ -1,4 +1,4 @@
-import { Camera, User, Edit2, Upload, CheckCircle } from "lucide-react"
+import { Camera, CheckCircle, Lock, Lightbulb, Check } from "lucide-react"
 import AppButton from "../../../Shared/components/Button"
 import AppInput from "../../../Shared/components/AppInput"
 import TextArea from "../../../Shared/components/TextArea"
@@ -147,129 +147,88 @@ const EditProfilePage: React.FC = () => {
         getUserProfile();
     }, []);
 
+    const card = "rounded-[24px] border border-[#e9e9ec] bg-white p-5 sm:p-6";
+
     return (
         <div className="min-h-screen">
-            <style>{`
-                @keyframes pulse-glow {
-                    0% { box-shadow: 0 0 0 0 rgba(175,71,210, 0.4); }
-                    70% { box-shadow: 0 0 0 10px rgba(175,71,210, 0); }
-                    100% { box-shadow: 0 0 0 0 rgba(175,71,210, 0); }
-                }
-                .animate-pulse-glow { animation: pulse-glow 2s infinite; }
-            `}</style>
+            <PageLoad loading={getProfileLoading} />
+            <div className="mx-auto flex max-w-[984px] items-start justify-center gap-8">
+                <main className="w-full min-w-0 max-w-[640px] pb-24 lg:pb-10">
+                    <BackNav
+                        title="Edit Profile"
+                        right={
+                            <span className="lg:hidden">
+                                <AppButton size="md" loading={isSaving} onClick={handleSaveChanges}>
+                                    Save
+                                </AppButton>
+                            </span>
+                        }
+                    />
 
-            <BackNav title="Edit Profile" className="bg-white border-b border-gray-200" />
-
-            <main className="pb-20">
-                <PageLoad loading={getProfileLoading} />
-
-                {/* Profile Image Upload Section */}
-                <div className="relative mt-2 overflow-hidden rounded-[28px] bg-[radial-gradient(120%_120%_at_100%_0%,#c578de_0%,transparent_55%),radial-gradient(120%_120%_at_0%_100%,#af47d2_0%,transparent_55%),linear-gradient(135deg,#912fb1,#3e164b)] py-10">
-                    <div className="flex flex-col items-center justify-center px-4">
-                        <div className="relative group">
-                            <div className="w-40 h-40 rounded-full border-4 border-white shadow-2xl overflow-hidden">
-                                <img
-                                    className="w-full h-full object-cover"
-                                    src={previewUrl || userProfile?.image || profileImage}
-                                    alt="Profile"
-                                />
-                            </div>
-                            
-                            {/* Camera Button Overlay */}
-                            <div 
-                                className="absolute inset-0 rounded-full bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center cursor-pointer"
-                                onClick={handleImageClick}
-                            >
-                                <div className="bg-white/20 backdrop-blur-sm p-3 rounded-full">
-                                    <Camera className="w-8 h-8 text-white" />
+                    <div className="flex flex-col gap-5">
+                        {/* Photo */}
+                        <section className={card}>
+                            <div className="flex items-center gap-4 sm:gap-5">
+                                <div className="relative shrink-0">
+                                    <img
+                                        className="h-20 w-20 rounded-full object-cover sm:h-24 sm:w-24"
+                                        src={previewUrl || userProfile?.image || profileImage}
+                                        alt="Profile"
+                                    />
+                                    <button
+                                        type="button"
+                                        onClick={handleImageClick}
+                                        aria-label="Change photo"
+                                        className="absolute -bottom-0.5 -right-0.5 grid h-8 w-8 place-items-center rounded-full border-[3px] border-white bg-[#120a16] text-white"
+                                    >
+                                        <Camera className="h-3.5 w-3.5" />
+                                    </button>
                                 </div>
-                            </div>
-
-                            {/* Upload Status Indicator */}
-                            <div className="absolute -bottom-2 -right-2">
-                                {uploadStatus === 'uploading' ? (
-                                    <div className="bg-[#af47d2] text-white p-2 rounded-full animate-pulse-glow">
-                                        <Upload className="w-5 h-5" />
+                                <div className="min-w-0 flex-1">
+                                    <p className="text-[16px] font-bold">Profile picture</p>
+                                    <p className="text-[14px] text-[#8e8496]">Use a clear, friendly profile picture.</p>
+                                    <div className="mt-2.5 flex items-center gap-3">
+                                        <button
+                                            type="button"
+                                            onClick={handleImageClick}
+                                            disabled={uploadStatus === 'uploading'}
+                                            className="inline-flex items-center gap-2 rounded-full border border-[#e9e9ec] bg-white px-3.5 py-2 text-[14px] font-semibold hover:border-[#120a16] disabled:opacity-60"
+                                        >
+                                            <Camera className="h-4 w-4" />
+                                            {uploadStatus === 'uploading' ? `Uploading ${uploadProgress ?? 0}%` : 'Change photo'}
+                                        </button>
+                                        {uploadStatus === 'success' && (
+                                            <span className="inline-flex items-center gap-1 text-[13px] font-medium text-[#1f8a5b]">
+                                                <CheckCircle className="h-4 w-4" /> Uploaded
+                                            </span>
+                                        )}
                                     </div>
-                                ) : uploadStatus === 'success' ? (
-                                    <div className="bg-green-600 text-white p-2 rounded-full">
-                                        <CheckCircle className="w-5 h-5" />
-                                    </div>
-                                ) : (
-                                    <div className="bg-gray-600 text-white p-2 rounded-full">
-                                        <User className="w-5 h-5" />
-                                    </div>
-                                )}
-                            </div>
-                        </div>
-
-                        <input
-                            type="file"
-                            accept="image/*"
-                            className="hidden"
-                            ref={fileInputRef}
-                            onChange={handleImageChange}
-                        />
-
-                        {/* Upload Progress Bar */}
-                        {uploadStatus === 'uploading' && (
-                            <div className="mt-6 w-full max-w-xs">
-                                <div className="flex justify-between text-sm text-white mb-1">
-                                    <span>Uploading...</span>
-                                    <span>{uploadProgress}%</span>
                                 </div>
-                                <div className="w-full bg-white/30 rounded-full h-2">
-                                    <div
-                                        className="bg-gradient-to-r from-green-400 to-emerald-500 h-2 rounded-full transition-all duration-300"
-                                        style={{ width: `${uploadProgress || 0}%` }}
-                                    ></div>
+                                <input type="file" accept="image/*" className="hidden" ref={fileInputRef} onChange={handleImageChange} />
+                            </div>
+                        </section>
+
+                        {/* Info */}
+                        <section className={card}>
+                            <h2 className="text-[18px] font-bold tracking-[-0.01em]">Profile Information</h2>
+                            <p className="text-[14px] text-[#8e8496]">Update your personal details</p>
+                            <div className="mt-5 space-y-5">
+                                <div>
+                                    <AppInput label="Full Name" placeholder="Enter your full name" value={name} onChange={handleNameChange} name="name" />
+                                    <p className="mt-2 text-[13px] text-[#8e8496]">This name will be displayed on your profile</p>
                                 </div>
-                            </div>
-                        )}
-
-                        <button
-                            onClick={handleImageClick}
-                            className="mt-4 text-white/90 hover:text-white font-medium text-sm flex items-center gap-2 transition-colors"
-                        >
-                            <Camera className="w-4 h-4" />
-                            {uploadStatus === 'uploading' ? 'Uploading...' : 'Change Profile Photo'}
-                        </button>
-                    </div>
-                </div>
-
-                {/* Edit Form Section */}
-                <div className="px-4 -mt-4">
-                    <div className="border border-[#eee3f2] bg-white p-6 rounded-2xl">
-                        {/* Form Header */}
-                        <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
-                            <div className="bg-[#af47d2]/20 p-2">
-                                <Edit2 className="w-5 h-5 text-[#130b16]" />
-                            </div>
-                            <div>
-                                <h2 className="text-xl font-bold text-gray-900">Profile Information</h2>
-                                <p className="text-sm text-gray-500">Update your personal details</p>
-                            </div>
-                        </div>
-
-                        {/* Form Fields */}
-                        <div className="space-y-6">
-                            <div>
-                                <AppInput
-                                    label="Full Name"
-                                    placeholder="Enter your full name"
-                                    value={name}
-                                    onChange={handleNameChange}
-                                    name="name"
-                                    className="w-full"
-                                />
-                                <p className="text-xs text-gray-500 mt-2">This name will be displayed on your profile</p>
-                            </div>
-
-                            <div>
-                                <label className="block text-left text-sm font-medium text-gray-700 mb-2">
-                                    Bio
-                                </label>
-                                <div className="relative">
+                                <div>
+                                    <p className="mb-2 text-[14px] font-semibold">Username</p>
+                                    <div className="flex h-[52px] items-center justify-between rounded-[14px] bg-[#f5f5f7] px-4 text-[15px] text-[#5e5668]">
+                                        @{userProfile?.user_name}
+                                        <Lock className="h-4 w-4 text-[#8e8496]" />
+                                    </div>
+                                </div>
+                                <div>
+                                    <div className="mb-1 flex items-center justify-between">
+                                        <label className="text-[14px] font-semibold">Bio</label>
+                                        <span className="text-[12px] text-[#8e8496]">{(bio ?? "").length}/150</span>
+                                    </div>
                                     <TextArea
                                         label=""
                                         placeholder="Tell us something about yourself..."
@@ -277,19 +236,24 @@ const EditProfilePage: React.FC = () => {
                                         onChange={handleBioChange}
                                         name="bio"
                                         rows={4}
-                                        className="w-full p-3 border-2 border-gray-200 focus:border-[#af47d2] focus:ring-2 focus:ring-[#af47d2]/30 resize-none transition-all"
+                                        className="min-h-[110px] max-h-none text-[15px]"
                                     />
-                                    <div className="text-xs text-gray-500 mt-2 text-right">
-                                        {(bio ?? "").length}/150
-                                    </div>
                                 </div>
                             </div>
+                        </section>
 
-                            {/* Skills & Interests */}
-                            <div>
-                                <label className="block text-left text-sm font-medium text-gray-700 mb-2">
-                                    Skills
-                                </label>
+                        {/* Skills & interests */}
+                        <section className={card}>
+                            <h2 className="text-[18px] font-bold tracking-[-0.01em]">Skills &amp; Interests</h2>
+                            <p className="text-[14px] text-[#8e8496]">Help friends find you by what you do and what you love.</p>
+                            <div className="mt-5">
+                                <div className="mb-1 flex items-center justify-between">
+                                    <p className="text-[14px] font-semibold">Skills</p>
+                                    <span className="text-[12px] text-[#8e8496]">
+                                        {mySkillIds.length} / {MAX_SKILLS_PER_USER}
+                                    </span>
+                                </div>
+                                <p className="mb-2.5 text-[13px] text-[#8e8496]">What are you good at? Friends can find you by these.</p>
                                 <TagPicker
                                     tags={allSkills}
                                     selectedIds={mySkillIds}
@@ -299,13 +263,16 @@ const EditProfilePage: React.FC = () => {
                                     emptyText="No skills available yet."
                                     onLimitReached={() => toast.info(`Pick at most ${MAX_SKILLS_PER_USER} skills`)}
                                 />
-                                <p className="text-xs text-gray-500 mt-2">What are you good at? Friends can find you by these.</p>
                             </div>
-
+                            <div className="my-5 h-px bg-[#efeff1]" />
                             <div>
-                                <label className="block text-left text-sm font-medium text-gray-700 mb-2">
-                                    Interests
-                                </label>
+                                <div className="mb-1 flex items-center justify-between">
+                                    <p className="text-[14px] font-semibold">Interests</p>
+                                    <span className="text-[12px] text-[#8e8496]">
+                                        {myInterestIds.length} / {MAX_INTERESTS_PER_USER}
+                                    </span>
+                                </div>
+                                <p className="mb-2.5 text-[13px] text-[#8e8496]">What do you enjoy? Friends with the same interests can find you.</p>
                                 <TagPicker
                                     tags={allInterests}
                                     selectedIds={myInterestIds}
@@ -316,75 +283,51 @@ const EditProfilePage: React.FC = () => {
                                     emptyText="No interests available yet."
                                     onLimitReached={() => toast.info(`Pick at most ${MAX_INTERESTS_PER_USER} interests`)}
                                 />
-                                <p className="text-xs text-gray-500 mt-2">What do you enjoy? Friends with the same interests can find you.</p>
                             </div>
+                        </section>
 
-                            {/* Additional Info Card (Read-only) */}
-                            <div className="bg-gradient-to-r from-gray-50 to-gray-100 rounded-xl p-4 border border-gray-200">
-                                <h3 className="text-sm font-medium text-gray-700 mb-2">Additional Information</h3>
-                                <div className="grid grid-cols-2 gap-4 text-sm">
-                                    <div>
-                                        <p className="text-gray-500">Username</p>
-                                        <p className="font-medium text-gray-900">@{userProfile?.user_name}</p>
-                                    </div>
-                                    <div>
-                                        <p className="text-gray-500">Member Since</p>
-                                        <p className="font-medium text-gray-900">
-                                            {userProfile?.created_at ? new Date(userProfile.created_at).toLocaleDateString() : 'N/A'}
-                                        </p>
-                                    </div>
-                                </div>
+                        {/* Additional */}
+                        <section className={card}>
+                            <h2 className="text-[18px] font-bold tracking-[-0.01em]">Additional Information</h2>
+                            <p className="mb-2 mt-4 text-[14px] font-semibold">Member Since</p>
+                            <div className="flex h-[52px] items-center justify-between rounded-[14px] bg-[#f5f5f7] px-4 text-[15px] text-[#5e5668]">
+                                {userProfile?.created_at
+                                    ? new Date(userProfile.created_at).toLocaleDateString(undefined, { month: 'long', year: 'numeric' })
+                                    : 'N/A'}
+                                <Lock className="h-4 w-4 text-[#8e8496]" />
                             </div>
-                        </div>
+                        </section>
 
-                        {/* Save Button */}
-                        <div className="mt-8 pt-6 border-t border-gray-100">
-                            <AppButton
-                                fullWidth
-                                loading={isSaving}
-                                onClick={handleSaveChanges}
-                            >
-                                <CheckCircle className="w-5 h-5 mr-2" />
-                                {isSaving ? 'Saving...' : 'Save Changes'}
-                            </AppButton>
-
-                            {/* Cancel Button */}
-                            <AppButton
-                                fullWidth
-                                variant="secondary"
-                                className="mt-3"
-                                onClick={() => window.history.back()}
-                            >
+                        <div className="hidden justify-end gap-3 lg:flex">
+                            <AppButton variant="secondary" onClick={() => window.history.back()}>
                                 Cancel
                             </AppButton>
+                            <AppButton loading={isSaving} onClick={handleSaveChanges}>
+                                {isSaving ? 'Saving...' : 'Save changes'}
+                            </AppButton>
                         </div>
                     </div>
+                </main>
 
-                    {/* Tips Section */}
-                    <div className="mt-6 border border-[#eee3f2] bg-[#af47d2]/10 p-5">
-                        <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold text-[#130b16]">
-                            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                                <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
-                            </svg>
-                            Tips for a great profile
-                        </h3>
-                        <ul className="space-y-1 text-sm text-[#685a6d]">
-                            <li className="flex items-start gap-2">
-                                <span className="text-[#af47d2]">•</span>
-                                <span>Use a clear, friendly profile picture</span>
-                            </li>
-                            <li className="flex items-start gap-2">
-                                <span className="text-[#af47d2]">•</span>
-                                <span>Write a bio that reflects your personality</span>
-                            </li>
-                            <li className="flex items-start gap-2">
-                                <span className="text-[#af47d2]">•</span>
-                                <span>Keep your name recognizable to friends</span>
-                            </li>
+                <aside className="sticky top-6 hidden w-[300px] shrink-0 xl:block">
+                    <div className="rounded-[24px] border border-[#e9e9ec] bg-white p-5">
+                        <div className="flex items-center gap-2.5">
+                            <span className="grid h-9 w-9 place-items-center rounded-[10px] bg-[#fff4d6]">
+                                <Lightbulb className="h-[18px] w-[18px] text-[#b07800]" />
+                            </span>
+                            <p className="text-[16px] font-bold">Profile tips</p>
+                        </div>
+                        <ul className="mt-3.5 space-y-2.5">
+                            {['Use a clear, friendly profile picture', 'Keep your name recognizable to friends', 'Write a bio that reflects your personality'].map((t) => (
+                                <li key={t} className="flex items-start gap-2.5 text-[14px] leading-[1.45] text-[#5e5668]">
+                                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#1f8a5b]" />
+                                    {t}
+                                </li>
+                            ))}
                         </ul>
                     </div>
-                </div>
-            </main>
+                </aside>
+            </div>
         </div>
     )
 }

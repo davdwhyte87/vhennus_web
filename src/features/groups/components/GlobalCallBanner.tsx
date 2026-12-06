@@ -98,15 +98,15 @@ export default function GlobalCallBanner() {
             key={call.group_id}
             type="button"
             onClick={open}
-            className="flex w-full items-center gap-2.5 bg-[#912fb1] px-4 py-2.5 text-left text-sm text-white shadow-md"
+            className="flex w-full items-center gap-2.5 rounded-[16px] border border-[#cdebdc] bg-[#e8f6ef] px-4 py-3 text-left text-[14px] text-[#120a16]"
           >
-            <span className="h-2.5 w-2.5 shrink-0 animate-pulse rounded-full bg-green-400" />
+            <span className="h-2.5 w-2.5 shrink-0 animate-pulse rounded-full bg-[#1f8a5b]" />
             <span className="min-w-0 flex-1 truncate">
-              <span className="font-medium text-green-300">Live</span>
-              <span className="text-white/80"> in {nameOf(call.group_id)}</span>
-              <span className="text-white/60"> · {count} on call</span>
+              <span className="font-bold text-[#1f8a5b]">Live</span>
+              <span className="font-semibold"> in {nameOf(call.group_id)}</span>
+              <span className="text-[#5e5668]"> · {count} on call</span>
             </span>
-            <span className="flex shrink-0 items-center gap-1 bg-[#af47d2] px-3 py-1.5 text-xs font-bold text-[#130b16]">
+            <span className="flex shrink-0 items-center gap-1 rounded-full bg-[#1f8a5b] px-3.5 py-1.5 text-xs font-bold text-white">
               <Phone className="h-3.5 w-3.5" /> {amIn ? 'Return' : 'Join'}
             </span>
           </button>

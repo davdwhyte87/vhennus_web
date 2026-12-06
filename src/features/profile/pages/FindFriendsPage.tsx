@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import BackNav from "../../../Shared/components/BackNav";
 
-import { Search, UserPlus, Users, Clock, Check, X, UserCheck, Mail, MoreVertical, Loader2, Sparkles, Heart } from "lucide-react";
+import { Search, UserPlus, Users, Check, X, Mail, Loader2 } from "lucide-react";
+import PersonRow, { btn } from "../components/PersonRow";
+import RailCard from "../components/RailCard";
 import AppButton from "../../../Shared/components/Button";
-import AppInput from "../../../Shared/components/AppInput";
 import {
     type FriendRequestResp,
     getMyFriendRequestsAPI,
@@ -20,14 +21,14 @@ import axios from "axios";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 
-const profileImage = (await import("../../../assets/profile2.png")).default
 
 const FindFriendsPage = () => {
+    const navigate = useNavigate()
     const [searchData, setSearchData] = useState<string>("");
     const [friendSearchResults, setfriendSearchResults] = useState<FriendSearchHit[]>([])
     const [friendRequests, setFriendRequests] = useState<FriendRequestResp[]>([])
     const [isLoadingsearch, setIsLoadingsearch] = useState<boolean>(false)
-    const [showRequests, setShowRequests] = useState<boolean>(true)
+    // (pending requests are linked from the rail / shortcut card)
     const [hasSearched, setHasSearched] = useState<boolean>(false)
 
     const [allSkills, setAllSkills] = useState<SearchTag[]>([])
@@ -136,298 +137,174 @@ const FindFriendsPage = () => {
 
     const activeFilterCount = selectedSkills.length + selectedInterests.length
 
+    const steps = [
+        { n: '1', title: 'Search', text: 'Name, username, or bio' },
+        { n: '2', title: 'Filter', text: 'By skills & interests' },
+        { n: '3', title: 'Connect', text: 'Send requests & chat' },
+    ];
+
     return (
-        <>
-            <style>{`
-                @keyframes fadeIn {
-                    from { opacity: 0; transform: translateY(10px); }
-                    to { opacity: 1; transform: translateY(0); }
-                }
-                @keyframes slideIn {
-                    from { opacity: 0; transform: translateX(-10px); }
-                    to { opacity: 1; transform: translateX(0); }
-                }
-                .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
-                .animate-slide-in { animation: slideIn 0.3s ease-out forwards; }
-                .glass-card {
-                    background: rgba(255, 255, 255, 0.95);
-                    backdrop-filter: blur(10px);
-                }
-                .search-card {
-                    background: linear-gradient(135deg, #fbf5fc 0%, #f6ebf9 100%);
-                    border: 1px solid #eee3f2;
-                }
-                .request-card {
-                    border-left: 4px solid #af47d2;
-                }
-                .search-highlight {
-                    background: rgba(175,71,210, 0.12);
-                }
-            `}</style>
+        <div className="min-h-screen">
+            <div className="mx-auto flex max-w-[984px] items-start justify-center gap-8">
+                <main className="w-full min-w-0 max-w-[640px] pb-24 lg:pb-10">
+                    <BackNav title="Find Friends" />
 
-            <div className="min-h-screen">
-                <BackNav title="Find Friends" />
-
-                <main className="h-screen flex flex-col">
-                    {/* Search Section */}
-                    <div className="p-4 flex-shrink-0 animate-fade-in">
-                        <div className="relative mb-2">
-                            <div className="flex items-center space-x-2 mb-3">
-                                <div className="rounded-xl bg-[#912fb1] p-2">
-                                    <Search className="w-5 h-5 text-[#e9d0f1]" />
-                                </div>
-                                <h2 className="text-lg font-semibold text-gray-900">Search Friends</h2>
-                            </div>
-
-                            <div className="relative">
-                                <AppInput
-                                    name={"Search"}
+                    {/* Search card */}
+                    <section className="rounded-[24px] border border-[#e9e9ec] bg-white p-4 sm:p-5">
+                        <h2 className="hidden text-[18px] font-bold tracking-[-0.01em] sm:block">Search Friends</h2>
+                        <div className="flex items-center gap-2.5 sm:mt-4">
+                            <div className="flex min-w-0 flex-1 items-center gap-2.5 rounded-[14px] border-[1.5px] border-[#120a16] bg-white px-4">
+                                <Search className="h-[18px] w-[18px] shrink-0 text-[#8e8496]" />
+                                <input
+                                    name="Search"
                                     value={searchData}
                                     onChange={handleChangeSearchData}
                                     onKeyDown={(e) => { if (e.key === "Enter") getFriend() }}
                                     placeholder="Search name, username, or bio..."
-                                    className="w-full"
-                                    rightElement={
-                                        <button
-                                            type="button"
-                                            onClick={() => getFriend()}
-                                            disabled={isLoadingsearch}
-                                            className="mr-1 flex h-11 w-11 items-center justify-center rounded-full bg-primary text-white transition-colors hover:bg-primary/90 active:bg-primary/80 disabled:opacity-70"
-                                            aria-label="Search"
-                                        >
-                                            {isLoadingsearch ? <Loader2 className="h-5 w-5 animate-spin" /> : <Search className="h-5 w-5" />}
-                                        </button>
-                                    }
+                                    aria-label="Search people"
+                                    className="h-[50px] min-w-0 flex-1 bg-transparent text-[15px] text-[#120a16] placeholder:text-[#8e8496] focus:outline-none"
                                 />
                                 {searchData && (
-                                    <button
-                                        onClick={clearSearch}
-                                        className="absolute right-12 top-1/2 transform -translate-y-1/2 p-1 text-gray-400 hover:text-gray-600 transition-colors"
-                                    >
-                                        <X className="w-4 h-4" />
+                                    <button type="button" onClick={clearSearch} aria-label="Clear search" className="text-[#8e8496] hover:text-[#120a16]">
+                                        <X className="h-4 w-4" />
                                     </button>
                                 )}
                             </div>
-
-                            <div className="flex items-center justify-between mt-2 px-1">
-                                <p className="text-sm text-gray-500">
-                                    Search by name, username, or bio
-                                </p>
-                                <button
-                                    onClick={() => setShowFilters((v) => !v)}
-                                    className="text-sm font-medium text-primary hover:text-primary/80 transition-colors"
-                                >
-                                    {showFilters ? "Hide filters" : `Filters${activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}`}
-                                </button>
-                            </div>
-
-                            {showFilters && (
-                                <div className="mt-3 space-y-3 animate-fade-in">
-                                    <div className="border border-[#eee3f2] bg-white p-3 rounded-2xl">
-                                        <p className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-[#130b16]">
-                                            <Sparkles className="h-4 w-4 text-[#af47d2]" />
-                                            Skills
-                                        </p>
-                                        <TagPicker
-                                            tags={allSkills}
-                                            selectedIds={selectedSkills}
-                                            onChange={applySkillFilter}
-                                            maxSelected={MAX_SKILLS_PER_USER}
-                                            placeholder="Search skills…"
-                                            emptyText="No skills yet — check back soon."
-                                            onLimitReached={() => toast.info(`Pick at most ${MAX_SKILLS_PER_USER} skills`)}
-                                        />
-                                    </div>
-
-                                    <div className="border border-[#eee3f2] bg-white p-3 rounded-2xl">
-                                        <p className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-[#130b16]">
-                                            <Heart className="h-4 w-4 text-[#af47d2]" />
-                                            Interests
-                                        </p>
-                                        <TagPicker
-                                            tags={allInterests}
-                                            selectedIds={selectedInterests}
-                                            onChange={applyInterestFilter}
-                                            maxSelected={MAX_INTERESTS_PER_USER}
-                                            placeholder="Search interests…"
-                                            pill
-                                            emptyText="No interests yet — check back soon."
-                                            onLimitReached={() => toast.info(`Pick at most ${MAX_INTERESTS_PER_USER} interests`)}
-                                        />
-                                    </div>
-
-                                    {activeFilterCount > 0 && (
-                                        <button
-                                            type="button"
-                                            onClick={() => {
-                                                setSelectedSkills([])
-                                                setSelectedInterests([])
-                                            }}
-                                            className="text-xs font-medium text-gray-500 hover:text-gray-700"
-                                        >
-                                            Clear filters
-                                        </button>
-                                    )}
-                                </div>
-                            )}
+                            <button
+                                type="button"
+                                onClick={() => getFriend()}
+                                disabled={isLoadingsearch}
+                                aria-label="Search"
+                                className="inline-flex h-[52px] items-center gap-2 rounded-full bg-[#6e1fa3] px-4 text-[15px] font-semibold text-white hover:bg-[#5b1a8a] disabled:opacity-70 sm:px-5"
+                            >
+                                {isLoadingsearch ? <Loader2 className="h-5 w-5 animate-spin" /> : <Search className="h-5 w-5 sm:hidden" />}
+                                <span className="hidden sm:inline">Search</span>
+                            </button>
                         </div>
-                    </div>
 
-                    {/* Friend Requests Section */}
-                    {friendRequests.length > 0 && !hasSearched && (
-                        <div className="px-4 pb-4 animate-slide-in">
-                            <div className="flex items-center justify-between mb-3">
-                                <div className="flex items-center space-x-2">
-                                    <div className="bg-[#af47d2]/20 p-2">
-                                        <Mail className="w-5 h-5 text-[#130b16]" />
-                                    </div>
-                                    <h3 className="font-semibold text-gray-900">Friend Requests</h3>
+                        <div className="mt-3 flex items-center justify-between">
+                            <p className="text-[13px] text-[#8e8496]">Search by name, username, or bio</p>
+                            <button type="button" onClick={() => setShowFilters((v) => !v)} className="text-[14px] font-semibold text-[#6e1fa3]">
+                                {showFilters ? "Hide filters" : `Filters${activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}`}
+                            </button>
+                        </div>
+
+                        {showFilters && (
+                            <div className="mt-4 space-y-4 border-t border-[#efeff1] pt-4">
+                                <div>
+                                    <p className="mb-2 text-[13px] font-semibold uppercase tracking-[0.06em] text-[#8e8496]">Skills</p>
+                                    <TagPicker
+                                        tags={allSkills}
+                                        selectedIds={selectedSkills}
+                                        onChange={applySkillFilter}
+                                        maxSelected={MAX_SKILLS_PER_USER}
+                                        placeholder="Search skills…"
+                                        emptyText="No skills yet — check back soon."
+                                        onLimitReached={() => toast.info(`Pick at most ${MAX_SKILLS_PER_USER} skills`)}
+                                    />
                                 </div>
-                                <div className="relative">
-                                    <span className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">
-                                        {friendRequests.length}
-                                    </span>
+                                <div>
+                                    <p className="mb-2 text-[13px] font-semibold uppercase tracking-[0.06em] text-[#8e8496]">Interests</p>
+                                    <TagPicker
+                                        tags={allInterests}
+                                        selectedIds={selectedInterests}
+                                        onChange={applyInterestFilter}
+                                        maxSelected={MAX_INTERESTS_PER_USER}
+                                        placeholder="Search interests…"
+                                        pill
+                                        emptyText="No interests yet — check back soon."
+                                        onLimitReached={() => toast.info(`Pick at most ${MAX_INTERESTS_PER_USER} interests`)}
+                                    />
+                                </div>
+                                {activeFilterCount > 0 && (
                                     <button
-                                        onClick={() => setShowRequests(!showRequests)}
-                                        className="text-sm text-gray-500 hover:text-gray-700 transition-colors"
+                                        type="button"
+                                        onClick={() => {
+                                            setSelectedSkills([])
+                                            setSelectedInterests([])
+                                        }}
+                                        className="text-[13px] font-medium text-[#5e5668] hover:text-[#120a16]"
                                     >
-                                        {showRequests ? "Hide" : "Show"}
+                                        Clear filters
                                     </button>
-                                </div>
+                                )}
                             </div>
+                        )}
+                    </section>
 
-                            {showRequests && (
-                                <div className="space-y-3 max-h-64 overflow-y-auto pr-2">
-                                    {friendRequests.map((request, index) => (
-                                        <div
-                                            key={request.id}
-                                            className="bg-white rounded-xl p-4 shadow-sm border border-gray-200 hover:shadow-md transition-all duration-300 request-card animate-fade-in"
-                                            style={{ animationDelay: `${index * 0.1}s` }}
-                                        >
-                                            <div className="flex items-center justify-between">
-                                                <div className="flex items-center space-x-3">
-                                                    <div className="relative">
-                                                        <img
-                                                            className="w-12 h-12 rounded-full border-2 border-white shadow"
-                                                            src={request.image || profileImage}
-                                                            alt={request.name}
-                                                        />
-                                                    </div>
-                                                    <div>
-                                                        <h4 className="font-semibold text-gray-900">{request.name}</h4>
-                                                        <p className="text-sm text-gray-500">@{request.user_name}</p>
-                                                    </div>
-                                                </div>
-                                                <button className="p-2 hover:bg-gray-100 rounded-full transition-colors">
-                                                    <MoreVertical className="w-5 h-5 text-gray-400" />
-                                                </button>
-                                            </div>
-                                            <div className="flex space-x-2 mt-3">
-                                                <AppButton
-                                                    size="sm"
-                                                    className="flex-1 bg-green-700"
-                                                >
-                                                    <Check className="w-4 h-4 mr-2" />
-                                                    Accept
-                                                </AppButton>
-                                                <AppButton
-                                                    variant="outline"
-                                                    size="sm"
-                                                    className="flex-1 border-red-200 text-red-600 hover:bg-red-50"
-                                                >
-                                                    <X className="w-4 h-4 mr-2" />
-                                                    Ignore
-                                                </AppButton>
-                                            </div>
-                                        </div>
-                                    ))}
+                    {/* Pending requests shortcut (mobile) */}
+                    {friendRequests.length > 0 && (
+                        <button
+                            type="button"
+                            onClick={() => navigate('/my_friend_requests')}
+                            className="mt-3 flex w-full items-center gap-3 rounded-[18px] border border-[#e9e9ec] bg-white p-4 text-left xl:hidden"
+                        >
+                            <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#f5f5f7]">
+                                <Mail className="h-[18px] w-[18px]" />
+                            </span>
+                            <span className="flex-1 text-[15px] font-semibold">Friend Requests</span>
+                            <span className="rounded-full bg-[#ff5a36] px-2 py-0.5 text-[12px] font-bold text-white">{friendRequests.length}</span>
+                        </button>
+                    )}
+
+                    {/* How it works */}
+                    {!hasSearched && (
+                        <div className="mt-4 grid gap-2.5 sm:grid-cols-3">
+                            {steps.map((st) => (
+                                <div key={st.n} className="flex items-center gap-3 rounded-2xl bg-[#f5f5f7] p-3.5">
+                                    <span className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full bg-[#120a16] text-[13px] font-bold text-white">{st.n}</span>
+                                    <span>
+                                        <span className="block text-[14px] font-semibold">{st.title}</span>
+                                        <span className="block text-[12px] text-[#8e8496]">{st.text}</span>
+                                    </span>
                                 </div>
-                            )}
+                            ))}
                         </div>
                     )}
 
-                    {/* Search Results Section */}
-                    <div className="flex-1 px-4 pb-4 overflow-y-auto">
-                        {hasSearched ? (
-                            <>
-                                <div className="flex items-center justify-between mb-4">
-                                    <h3 className="font-semibold text-gray-900 flex items-center space-x-2">
-                                        <Search className="w-5 h-5 text-gray-400" />
-                                        <span>Search Results</span>
-                                    </h3>
-                                    <span className="text-sm text-gray-500">
-                                        {friendSearchResults.length} found
-                                    </span>
-                                </div>
-
-                                {(friendSearchResults.length > 0) ? (
-                                    <div className="space-y-3">
-                                        {friendSearchResults.map((data) => (
-                                            <FriendSearchResult
-                                                key={data.user_name}
-                                                friend={data}
-                                                friendRequests={friendRequests}
-                                            />
-                                        ))}
-                                    </div>
-                                ) : (
-                                    <div className="text-center py-12 animate-fade-in">
-                                        <div className="w-20 h-20 mx-auto mb-4 bg-gradient-to-r from-gray-100 to-gray-200 rounded-full flex items-center justify-center">
-                                            <Users className="w-10 h-10 text-gray-400" />
-                                        </div>
-                                        <h3 className="text-lg font-semibold text-gray-700 mb-2">No users found</h3>
-                                        <p className="text-gray-500 mb-6">Try a different name or fewer filters</p>
-                                        <AppButton
-                                            variant="secondary"
-                                            size="sm"
-                                            onClick={clearSearch}
-                                        >
-                                            Clear search
-                                        </AppButton>
-                                    </div>
-                                )}
-                            </>
-                        ) : !searchData && friendSearchResults.length === 0 && !hasSearched ? (
-                            <div className="text-center py-12 animate-fade-in">
-                                    <div className="mx-auto mb-6 grid h-24 w-24 place-items-center rounded-full bg-[#af47d2]/20">
-                                        <UserPlus className="w-12 h-12 text-[#130b16]" />
-                                    </div>
-                                <h3 className="text-xl font-bold text-gray-900 mb-3">Find Your Friends</h3>
-                                <p className="text-gray-600 max-w-md mx-auto mb-8 px-4">
-                                    Search by name, username, or bio — or filter by skills and interests
-                                </p>
-
-                                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-2xl mx-auto mb-8 px-4">
-                                    <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
-                                        <div className="mx-auto mb-3 grid h-10 w-10 place-items-center bg-[#912fb1]/5 rounded-2xl">
-                                            <Search className="w-5 h-5 text-[#130b16]" />
-                                        </div>
-                                        <h4 className="font-semibold text-gray-900 mb-1 text-center">1. Search</h4>
-                                        <p className="text-sm text-gray-500 text-center">Name, username, or bio</p>
-                                    </div>
-
-                                    <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
-                                        <div className="mx-auto mb-3 grid h-10 w-10 place-items-center bg-[#912fb1]/5 rounded-2xl">
-                                            <UserCheck className="w-5 h-5 text-[#af47d2]" />
-                                        </div>
-                                        <h4 className="font-semibold text-gray-900 mb-1 text-center">2. Filter</h4>
-                                        <p className="text-sm text-gray-500 text-center">By skills &amp; interests</p>
-                                    </div>
-
-                                    <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
-                                        <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mb-3 mx-auto">
-                                            <Clock className="w-5 h-5 text-green-600" />
-                                        </div>
-                                        <h4 className="font-semibold text-gray-900 mb-1 text-center">3. Connect</h4>
-                                        <p className="text-sm text-gray-500 text-center">Send requests &amp; chat</p>
-                                    </div>
-                                </div>
+                    {/* Results */}
+                    {hasSearched && (
+                        <>
+                            <div className="mb-3 mt-6 flex items-center justify-between">
+                                <h3 className="text-[18px] font-bold tracking-[-0.01em]">Search Results</h3>
+                                <span className="text-[14px] text-[#8e8496]">
+                                    {friendSearchResults.length} {friendSearchResults.length === 1 ? 'person' : 'people'}
+                                </span>
                             </div>
-                        ) : null}
-                    </div>
+                            {friendSearchResults.length > 0 ? (
+                                <div className="space-y-3">
+                                    {friendSearchResults.map((friend) => (
+                                        <FriendSearchResult key={friend.user_name} friend={friend} friendRequests={friendRequests} />
+                                    ))}
+                                </div>
+                            ) : (
+                                <div className="rounded-[24px] border border-dashed border-[#dcdce1] bg-white px-6 py-12 text-center">
+                                    <div className="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-full bg-[#f5f5f7]">
+                                        <Users className="h-8 w-8 text-[#6e1fa3]" />
+                                    </div>
+                                    <h3 className="mb-1 text-[18px] font-bold">No users found</h3>
+                                    <p className="mb-5 text-[#8e8496]">Try a different name or fewer filters</p>
+                                    <AppButton variant="secondary" size="sm" onClick={clearSearch}>
+                                        Clear search
+                                    </AppButton>
+                                </div>
+                            )}
+                        </>
+                    )}
                 </main>
+
+                <aside className="sticky top-6 hidden w-[300px] shrink-0 xl:block">
+                    <RailCard
+                        icon={<Mail className="h-[18px] w-[18px]" />}
+                        title="Friend Requests"
+                        text={friendRequests.length > 0 ? `${friendRequests.length} ${friendRequests.length === 1 ? 'person wants' : 'people want'} to connect with you.` : 'No pending requests right now.'}
+                        cta="View requests"
+                        onClick={() => navigate('/my_friend_requests')}
+                        extra={friendRequests.length > 0 ? <span className="rounded-full bg-[#ff5a36] px-2 py-0.5 text-[12px] font-bold text-white">{friendRequests.length}</span> : undefined}
+                    />
+                </aside>
             </div>
-        </>
+        </div>
     )
 }
 
@@ -446,7 +323,7 @@ const FriendSearchResult: React.FC<FriendSearchProps> = ({ friend, friendRequest
         try {
             const resp = await sendFriendRequest(friend.user_name);
             console.log("Friend request sent successfully", resp);
-            toast.success("✅ Friend request sent!");
+            toast.success("Friend request sent");
             setIsSendFriendRequestLoading(false);
         } catch (err) {
             if (axios.isAxiosError(err)) {
@@ -459,70 +336,25 @@ const FriendSearchResult: React.FC<FriendSearchProps> = ({ friend, friendRequest
     }
 
     return (
-        <div className="border border-[#eee3f2] bg-white p-4 transition-colors hover:border-[#af47d2] rounded-2xl">
-            <div className="flex items-center justify-between gap-3">
-                {/* User Info */}
-                <div
-                    className="flex min-w-0 flex-1 cursor-pointer items-center gap-4 text-left"
-                    onClick={() => { navigate(`/user_profile/${friend.user_name}`) }}
-                >
-                    <div className="relative shrink-0">
-                        <img
-                            className="h-14 w-14 rounded-full border-2 border-white object-cover shadow-sm"
-                            src={friend.image || profileImage}
-                            alt={friend.name ?? friend.user_name}
-                        />
-                        <div className="absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full border-2 border-white bg-green-500" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                        <h3 className="truncate text-base font-semibold text-[#130b16]">{friend.name || friend.user_name}</h3>
-                        <p className="truncate text-sm text-[#685a6d]">@{friend.user_name}</p>
-                        {friend.bio && (
-                            <p className="mt-0.5 truncate text-left text-sm text-[#685a6d]">{friend.bio}</p>
-                        )}
-                        {(friend.skills.length > 0 || friend.interests.length > 0) && (
-                            <div className="mt-1.5 flex flex-wrap gap-1">
-                                {friend.skills.slice(0, 3).map((s) => (
-                                    <span key={s.id} className="bg-[#912fb1]/5 px-2 py-0.5 text-[11px] font-medium text-[#130b16]">
-                                        {s.name}
-                                    </span>
-                                ))}
-                                {friend.interests.slice(0, 3).map((s) => (
-                                    <span key={s.id} className="rounded-full bg-[#af47d2]/20 px-2 py-0.5 text-[11px] font-medium text-[#130b16]">
-                                        {s.name}
-                                    </span>
-                                ))}
-                            </div>
-                        )}
-                        {hasPendingRequest && (
-                            <p className="mt-1 text-xs font-medium text-[#af47d2]">
-                                Request pending
-                            </p>
-                        )}
-                    </div>
-                </div>
-
-                {/* Action Button */}
-                <div className="ml-3 shrink-0">
-                    {hasPendingRequest ? (
-                        <span className="bg-[#af47d2]/20 px-3 py-2 text-sm font-medium text-[#130b16]">
-                            Requested
-                        </span>
-                    ) : (
-                        <AppButton
-                            onClick={() => { handleSendFriendRequest() }}
-                            loading={isSendFriendReuqestLoading}
-                            size="sm"
-                        >
-                            <UserPlus className="h-4 w-4" />
-                            <span className="ml-2 hidden text-sm font-medium sm:inline">
-                                Add Friend
-                            </span>
-                        </AppButton>
-                    )}
-                </div>
-            </div>
-        </div>
+        <PersonRow
+            name={friend.name}
+            userName={friend.user_name}
+            bio={friend.bio}
+            image={friend.image}
+            onOpen={() => navigate(`/user_profile/${friend.user_name}`)}
+            actions={
+                hasPendingRequest ? (
+                    <span className={btn.soft}>
+                        <Check className="h-4 w-4" /> <span className="hidden sm:inline">Request sent</span>
+                    </span>
+                ) : (
+                    <button type="button" onClick={handleSendFriendRequest} disabled={isSendFriendReuqestLoading} className={btn.dark}>
+                        {isSendFriendReuqestLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <UserPlus className="h-4 w-4" />}
+                        <span className="hidden sm:inline">Add friend</span>
+                    </button>
+                )
+            }
+        />
     )
 }
 

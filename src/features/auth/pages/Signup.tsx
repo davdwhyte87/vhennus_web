@@ -64,6 +64,7 @@ export default function SignupPage() {
       eyebrow="Become a member"
       title="Start building."
       description="Create your Vhennus account and join a community shaped by shared purpose."
+      art="social"
     >
       <div className="space-y-5">
         <AppInput
@@ -125,11 +126,11 @@ export default function SignupPage() {
         <ArrowRight size={18} />
       </AppButton>
 
-      <p className="mt-7 border-t border-[#eee3f2] pt-6 text-center text-[15px] text-[#685a6d]">
+      <p className="mt-7 border-t border-[#e9e9ec] pt-6 text-center text-[15px] text-[#5e5668]">
         Already a member?{' '}
         <Link
           to="/login"
-          className="font-medium text-[#af47d2] hover:text-[#130b16]"
+          className="font-medium text-[#6e1fa3] hover:text-[#120a16]"
         >
           Sign in
         </Link>

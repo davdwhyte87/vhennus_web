@@ -24,9 +24,9 @@ export function LogoutPage() {
       backTo="/home/feeds"
       backLabel="Return to the community"
     >
-      <div className="rounded-2xl border border-[#eee3f2] bg-[#fbf5fc] p-6">
-        <LogOut className="text-[#af47d2]" size={25} />
-        <p className="mt-4 text-[17px] leading-[1.7] text-[#685a6d]">
+      <div className="rounded-2xl border border-[#e9e9ec] bg-[#f5f5f7] p-6">
+        <LogOut className="text-[#6e1fa3]" size={25} />
+        <p className="mt-4 text-[17px] leading-[1.7] text-[#5e5668]">
           You can return whenever you are ready to continue building with
           the community.
         </p>

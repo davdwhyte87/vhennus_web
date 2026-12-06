@@ -67,14 +67,20 @@ export default function ConfirmEmailPage() {
       description="Use the code we sent to activate your Vhennus account."
       backTo="/signup"
       backLabel="Back to account creation"
+      art="envelope"
+      panelTitle="Almost there."
+      panelText="Confirm your email to activate your account and claim your place on the planet."
     >
-      <div className="rounded-2xl border border-[#eee3f2] bg-[#fbf5fc] p-5">
-        <p className="font-medium text-[13px] text-[#af47d2]">
-          Email address
-        </p>
-        <p className="mt-2 truncate text-[17px] font-medium text-[#130b16]">
-          {authStore.emailToBeVerified || 'Your email address'}
-        </p>
+      <div className="flex items-center gap-3.5 rounded-[18px] bg-[#f5f5f7] p-4">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white">
+          <Mail size={19} className="text-[#120a16]" />
+        </span>
+        <span className="min-w-0">
+          <span className="block text-[15px] font-bold text-[#120a16]">Check your inbox</span>
+          <span className="block truncate text-[14px] text-[#5e5668]">
+            We sent a code to {authStore.emailToBeVerified || 'your email address'}
+          </span>
+        </span>
       </div>
 
       <div className="mt-7">
@@ -108,11 +114,11 @@ export default function ConfirmEmailPage() {
         </AppButton>
       </div>
 
-      <p className="mt-7 text-center text-[15px] text-[#685a6d]">
+      <p className="mt-7 text-center text-[15px] text-[#5e5668]">
         Already confirmed?{' '}
         <Link
           to="/login"
-          className="font-medium text-[#af47d2] hover:text-[#130b16]"
+          className="font-medium text-[#6e1fa3] hover:text-[#120a16]"
         >
           Sign in
         </Link>

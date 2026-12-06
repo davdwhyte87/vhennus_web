@@ -85,7 +85,7 @@ const AdminRequestDetailPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center gap-2 py-16 text-[#685a6d]">
+      <div className="flex items-center justify-center gap-2 py-16 text-[#5e5668]">
         <Loader2 className="h-5 w-5 animate-spin" />
         Loading application…
       </div>
@@ -94,7 +94,7 @@ const AdminRequestDetailPage: React.FC = () => {
 
   if (!detail) {
     return (
-      <AppCard className="mt-6 p-6 text-center text-[#685a6d]">
+      <AppCard className="mt-6 p-6 text-center text-[#5e5668]">
         Application not found.
       </AppCard>
     )
@@ -105,7 +105,7 @@ const AdminRequestDetailPage: React.FC = () => {
   const isUnderReview = application.status === 'under_review'
 
   const statusStyles: Record<string, string> = {
-    submitted: 'bg-[#af47d2]/20 text-[#73258d]',
+    submitted: 'bg-[#6e1fa3]/20 text-[#5b1a8a]',
     under_review: 'bg-blue-100 text-blue-800',
     approved: 'bg-green-100 text-green-800',
     rejected: 'bg-red-100 text-red-800',
@@ -126,50 +126,50 @@ const AdminRequestDetailPage: React.FC = () => {
 
       <AppCard className="mt-4 p-5">
         <div className="flex items-center gap-4">
-          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#912fb1] font-serif text-2xl text-[#e9d0f1]">
+          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#6e1fa3] font-serif text-2xl text-[#f2f2f4]">
             {application.user_name.charAt(0).toUpperCase()}
           </span>
           <div className="min-w-0">
-            <p className="truncate font-medium text-[#130b16]">
+            <p className="truncate font-medium text-[#120a16]">
               {application.user_name}
             </p>
             <span
               className={[
                 'mt-1 inline-block px-2 py-0.5 text-xs font-medium capitalize',
                 statusStyles[application.status] ??
-                  'bg-[#912fb1]/5 text-[#685a6d]',
+                  'bg-[#6e1fa3]/5 text-[#5e5668]',
               ].join(' ')}
             >
               {application.status.replace('_', ' ')}
             </span>
           </div>
           <div className="ml-auto shrink-0 text-right">
-            <p className="font-serif text-3xl text-[#130b16]">
+            <p className="font-serif text-3xl text-[#120a16]">
               {application.score}
-              <span className="text-base text-[#685a6d]">
+              <span className="text-base text-[#5e5668]">
                 /{detail.total_questions}
               </span>
             </p>
-            <p className="text-xs text-[#685a6d]">Score</p>
+            <p className="text-xs text-[#5e5668]">Score</p>
           </div>
         </div>
       </AppCard>
 
       <AppCard className="mt-4 p-0">
-        <p className="border-b border-[#eee3f2] px-5 py-3 font-medium text-[13px] text-[#685a6d]">
+        <p className="border-b border-[#e9e9ec] px-5 py-3 font-medium text-[13px] text-[#5e5668]">
           Contact details
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           {contactRows.map(({ icon: Icon, label, value }) => (
             <div key={label} className="flex items-center gap-3 px-5 py-3">
-              <span className="grid h-9 w-9 shrink-0 place-items-center bg-[#912fb1]/5 text-[#130b16] rounded-2xl">
+              <span className="grid h-9 w-9 shrink-0 place-items-center bg-[#6e1fa3]/5 text-[#120a16] rounded-2xl">
                 <Icon className="h-4 w-4" />
               </span>
               <div className="min-w-0">
-                <p className="text-xs uppercase tracking-wide text-[#685a6d]">
+                <p className="text-xs uppercase tracking-wide text-[#5e5668]">
                   {label}
                 </p>
-                <p className="truncate text-[15px] text-[#130b16]">
+                <p className="truncate text-[15px] text-[#120a16]">
                   {value ?? 'Not provided'}
                 </p>
               </div>
@@ -178,24 +178,24 @@ const AdminRequestDetailPage: React.FC = () => {
         </div>
       </AppCard>
 
-      <p className="mb-3 mt-6 font-medium text-[13px] text-[#685a6d]">
+      <p className="mb-3 mt-6 font-medium text-[13px] text-[#5e5668]">
         Answers
       </p>
       <div className="space-y-3">
         {answers.map((answer, qi) => (
           <AppCard key={answer.question_id} className="p-4">
-            <p className="whitespace-pre-wrap break-words text-left font-medium text-[#130b16]">
-              <span className="mr-2 font-medium text-xs text-[#af47d2]">
+            <p className="whitespace-pre-wrap break-words text-left font-medium text-[#120a16]">
+              <span className="mr-2 font-medium text-xs text-[#6e1fa3]">
                 {qi + 1}
               </span>
               {answer.question}
             </p>
-            <p className="mt-2 flex items-start gap-2 text-left text-[15px] text-[#685a6d]">
+            <p className="mt-2 flex items-start gap-2 text-left text-[15px] text-[#5e5668]">
               {answer.is_correct === true && (
                 <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-green-600" />
               )}
               {answer.is_correct === false && (
-                <XCircle className="mt-1 h-4 w-4 shrink-0 text-[#af47d2]" />
+                <XCircle className="mt-1 h-4 w-4 shrink-0 text-[#6e1fa3]" />
               )}
               <span className="whitespace-pre-wrap break-words text-left">
                 {answer.option_text ?? 'Not answered'}

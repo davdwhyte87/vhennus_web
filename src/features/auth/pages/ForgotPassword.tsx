@@ -68,13 +68,19 @@ export default function ForgotPasswordPage() {
       description="Request a reset code, then choose a new password for your account."
       backTo="/login"
       backLabel="Back to sign in"
+      art="key"
+      panelTitle={<>Locked out?<br />We&rsquo;ve got you.</>}
+      panelText="Reset your password in a couple of steps and get back to your world on Vhennus."
     >
-      <div className="rounded-none border border-[#eee3f2] bg-[#fbf5fc] p-5 text-[15px] leading-[1.7] text-[#685a6d]">
-        <p className="font-medium text-[#130b16]">How it works</p>
-        <ol className="mt-2 list-decimal space-y-1 pl-5">
-          <li>Enter your username and request a code.</li>
-          <li>Check your email for the code.</li>
-          <li>Enter the code and your new password below.</li>
+      <div className="rounded-[20px] bg-[#f5f5f7] p-5">
+        <p className="text-[15px] font-bold text-[#120a16]">How it works</p>
+        <ol className="mt-3 space-y-3">
+          {['Enter your username and request a code.', 'Check your email for the code.', 'Enter the code and your new password below.'].map((step, i) => (
+            <li key={step} className="flex items-center gap-3 text-[15px] text-[#3d3445]">
+              <span className="grid h-[26px] w-[26px] shrink-0 place-items-center rounded-full bg-[#120a16] text-[13px] font-bold text-white">{i + 1}</span>
+              {step}
+            </li>
+          ))}
         </ol>
       </div>
 
@@ -97,6 +103,11 @@ export default function ForgotPasswordPage() {
           <Mail size={18} />
           Send reset code
         </AppButton>
+        <div className="flex items-center gap-3.5 py-1 text-[12px] font-semibold tracking-[0.08em] text-[#8e8496]">
+          <span className="h-px flex-1 bg-[#e9e9ec]" />
+          THEN
+          <span className="h-px flex-1 bg-[#e9e9ec]" />
+        </div>
         <AppInput
           label="Reset code"
           value={authStore.confirmationCode}
@@ -137,11 +148,11 @@ export default function ForgotPasswordPage() {
         <Check size={18} />
       </AppButton>
 
-      <p className="mt-7 text-center text-[15px] text-[#685a6d]">
+      <p className="mt-7 text-center text-[15px] text-[#5e5668]">
         Remembered it?{' '}
         <Link
           to="/login"
-          className="font-medium text-[#af47d2] hover:text-[#130b16]"
+          className="font-medium text-[#6e1fa3] hover:text-[#120a16]"
         >
           Sign in
         </Link>

@@ -1,4 +1,6 @@
 import React, { useState, useRef } from 'react'
+import Avatar from '../../../Shared/components/Avatar'
+import { useMySummary } from '../../../Shared/useMySummary'
 import AppButton from '../../../Shared/components/Button'
 import {
   X,
@@ -11,7 +13,7 @@ import {
 } from 'lucide-react'
 import { type CreatePostData, createPost } from '../api'
 import { toast } from 'react-toastify'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { uploadImageDirect } from '../../../Shared/api'
 import { useAuthStore } from '../../auth/useAuthStore'
 
@@ -29,14 +31,15 @@ const CreateFeedPage = () => {
   const [uploadStatus, setUploadStatus] = useState<
     'idle' | 'uploading' | 'success' | 'error'
   >('idle')
-  const [showPoll, setShowPoll] = useState(false)
+  const [searchParams] = useSearchParams()
+  const [showPoll, setShowPoll] = useState(searchParams.get('poll') === '1')
   const [pollOptions, setPollOptions] = useState<string[]>(['', ''])
   const fileInputRef = useRef<HTMLInputElement>(null)
   const navigate = useNavigate()
   const authUserName = useAuthStore((s) => s.authUserName)
+  const me = useMySummary()
 
   const displayName = authUserName ? `@${authUserName}` : 'You'
-  const avatarInitial = (authUserName || 'Y').charAt(0).toUpperCase()
   const trimmedLength = postTextValue.trim().length
   const isUploadingImage = uploadStatus === 'uploading'
   const isPublishDisabled =
@@ -46,7 +49,7 @@ const CreateFeedPage = () => {
       ? 'text-red-500'
       : postTextValue.length > 400
         ? 'text-amber-600'
-        : 'text-gray-400'
+        : 'text-[#8e8496]'
 
   const validatePost = (): boolean => {
     if (postTextValue.trim() === '') {
@@ -159,239 +162,181 @@ const CreateFeedPage = () => {
     setUploadStatus('idle')
   }
 
+  const chipCls = (on: boolean) =>
+    [
+      'inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[14px] font-medium transition-colors',
+      on ? 'bg-[#120a16] text-white' : 'bg-[#f5f5f7] text-[#120a16] hover:bg-[#efeff1]',
+    ].join(' ')
+
   return (
     <div className="min-h-screen">
-      {/* Top bar */}
-      <nav className="sticky top-0 z-40 border-b border-[#eee3f2] bg-[#fbf5fc]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-14 w-full max-w-xl items-center justify-between gap-2 px-4 sm:h-16 sm:px-2">
+      {/* Mobile top bar */}
+      <nav className="sticky top-0 z-40 -mx-4 flex h-16 items-center gap-3 bg-white/95 px-4 backdrop-blur-md sm:-mx-6 sm:px-6 lg:hidden">
+        <button
+          type="button"
+          onClick={() => navigate(-1)}
+          aria-label="Close"
+          className="grid h-10 w-10 place-items-center rounded-full border border-[#e9e9ec] bg-white"
+        >
+          <X className="h-5 w-5" />
+        </button>
+        <h1 className="flex-1 text-[18px] font-bold tracking-[-0.01em]">Create post</h1>
+        <AppButton loading={iscreatePostLoading} size="md" disabled={isPublishDisabled} onClick={handleCreatePost}>
+          Publish
+        </AppButton>
+      </nav>
+
+      <main className="mx-auto w-full max-w-[680px] pb-28 pt-2 lg:pb-14 lg:pt-2">
+        {/* Desktop title */}
+        <div className="mb-5 hidden items-center gap-3 lg:flex">
           <button
             type="button"
             onClick={() => navigate(-1)}
             aria-label="Go back"
-            className="grid h-10 w-10 place-items-center rounded-full text-[#130b16] transition-colors hover:bg-[#912fb1]/5"
+            className="grid h-10 w-10 place-items-center rounded-full border border-[#e9e9ec] bg-white hover:border-[#120a16]"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
-
-          <div className="min-w-0 flex-1 text-center">
-            <h1 className="truncate font-serif text-base text-[#130b16] sm:text-lg">
-              Create post
-            </h1>
-          </div>
-
-          <AppButton
-            loading={iscreatePostLoading}
-            size="sm"
-            disabled={isPublishDisabled}
-            onClick={handleCreatePost}
-            className="shrink-0 rounded-full px-4"
-          >
-            Publish
-          </AppButton>
-        </div>
-      </nav>
-
-      <main className="mx-auto w-full max-w-xl px-4 pb-10 pt-4 sm:px-2 sm:pt-6">
-        {/* Author */}
-        <div className="flex items-center justify-start gap-3 text-left">
-          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#912fb1] text-sm font-bold text-[#e9d0f1]">
-            {avatarInitial}
-          </div>
-          <div className="min-w-0 text-left">
-            <p className="truncate text-left text-sm font-semibold text-[#130b16]">
-              {displayName}
-            </p>
-            <span className="mt-0.5 inline-flex items-center gap-1 rounded-full border border-[#eee3f2] bg-white px-2 py-0.5 text-[11px] font-semibold text-[#685a6d]">
-              <Globe className="h-3 w-3" />
-              Everyone can see this
-            </span>
+          <div>
+            <h1 className="text-[24px] font-bold leading-tight tracking-[-0.02em]">Create post</h1>
+            <p className="text-[14px] text-[#8e8496]">Share something with the community</p>
           </div>
         </div>
 
-        {/* Composer card */}
-        <section className="mt-3 rounded-2xl border border-[#eee3f2] bg-white shadow-[0_1px_2px_rgba(19,11,22,0.06)]">
-          <div className="p-4 sm:p-5">
-            <label htmlFor="post-text" className="sr-only">
-              Post text
-            </label>
-            <textarea
-              id="post-text"
-              value={postTextValue}
-              onChange={(e) => setTextValue(e.target.value)}
-              placeholder="What's on your mind?"
-              rows={5}
-              maxLength={MAX_POST_LENGTH}
-              className="min-h-[140px] w-full resize-none bg-transparent text-[15px] leading-relaxed text-[#130b16] placeholder:text-gray-400 focus:outline-none sm:text-base"
-            />
-            <div className="mt-1 flex items-center justify-between border-t border-gray-100 pt-3">
-              <p className="text-xs text-gray-400">
-                {showPoll ? 'Post + poll' : 'Plain text post'}
-                {uploadedUrl ? ' • 1 photo' : ''}
-              </p>
-              <span className={`text-xs font-medium tabular-nums ${countColor}`}>
-                {postTextValue.length}/{MAX_POST_LENGTH}
+        <section className="rounded-[24px] border border-[#e9e9ec] bg-white p-4 sm:p-6">
+          {/* Author */}
+          <div className="flex items-center gap-3">
+            <Avatar src={me.image} name={me.name || authUserName} size={44} />
+            <div className="min-w-0">
+              <p className="truncate text-[15px] font-bold text-[#120a16]">{me.name || displayName}</p>
+              <span className="mt-0.5 inline-flex items-center gap-1.5 rounded-full bg-[#f2f2f4] px-2 py-0.5 text-[12px] font-semibold text-[#120a16]">
+                <Globe className="h-3 w-3" />
+                Community feed
               </span>
             </div>
           </div>
 
-          {/* Attach toolbar */}
-          <div className="grid grid-cols-2 gap-2 border-t border-gray-100 p-3 sm:p-4">
-            <button
-              type="button"
-              onClick={handleImageClick}
-              className={[
-                'flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-semibold transition-colors',
-                previewUrl
-                  ? 'border-[#912fb1] bg-[#912fb1] text-white'
-                  : 'border-[#eee3f2] bg-white text-[#130b16] hover:border-[#af47d2] hover:text-[#af47d2]',
-              ].join(' ')}
-            >
-              {previewUrl ? (
-                <Check className="h-4 w-4" />
-              ) : (
-                <ImagePlus className="h-4 w-4" />
-              )}
-              {previewUrl ? 'Photo added' : 'Photo'}
-            </button>
-            <button
-              type="button"
-              onClick={handleTogglePoll}
-              aria-pressed={showPoll}
-              className={[
-                'flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-semibold transition-colors',
-                showPoll
-                  ? 'border-[#912fb1] bg-[#912fb1] text-white'
-                  : 'border-[#eee3f2] bg-white text-[#130b16] hover:border-[#af47d2] hover:text-[#af47d2]',
-              ].join(' ')}
-            >
-              <BarChart3 className="h-4 w-4" />
-              {showPoll ? 'Poll on' : 'Poll'}
-            </button>
-          </div>
-
-          {/* Poll editor */}
-          {showPoll && (
-            <div className="border-t border-gray-100 p-3 sm:p-4">
-              <div className="rounded-xl border border-[#eee3f2] bg-[#fbf5fc]/70 p-3">
-                <div className="mb-2.5 flex items-center justify-between">
-                  <p className="text-xs font-bold uppercase tracking-wide text-[#685a6d]">
-                    Poll options
-                  </p>
-                  <span className="text-[11px] font-medium text-gray-400">
-                    {pollOptions.length}/{MAX_POLL_OPTIONS}
-                  </span>
-                </div>
-                <div className="space-y-2">
-                  {pollOptions.map((opt, idx) => (
-                    <div key={idx} className="flex items-center gap-2">
-                      <span className="grid h-10 w-8 shrink-0 place-items-center rounded-lg border border-[#eee3f2] bg-white text-xs font-bold text-[#130b16]">
-                        {OPTION_LETTERS[idx] ?? idx + 1}
-                      </span>
-                      <input
-                        type="text"
-                        value={opt}
-                        onChange={(e) =>
-                          handlePollOptionChange(idx, e.target.value)
-                        }
-                        placeholder={`Option ${idx + 1}`}
-                        maxLength={280}
-                        aria-label={`Poll option ${idx + 1}`}
-                        className="h-10 min-w-0 flex-1 rounded-xl border border-[#eee3f2] bg-white px-3 text-sm text-[#130b16] placeholder:text-gray-400 focus:border-[#af47d2] focus:outline-none"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => handleRemovePollOption(idx)}
-                        disabled={pollOptions.length <= MIN_POLL_OPTIONS}
-                        aria-label={`Remove option ${idx + 1}`}
-                        className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#eee3f2] bg-white text-gray-400 transition-colors hover:border-red-300 hover:text-red-500 disabled:opacity-30"
-                      >
-                        <X className="h-4 w-4" />
-                      </button>
-                    </div>
-                  ))}
-                </div>
-                {pollOptions.length < MAX_POLL_OPTIONS ? (
-                  <button
-                    type="button"
-                    onClick={handleAddPollOption}
-                    className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-[#eee3f2] bg-white px-3 py-2.5 text-sm font-semibold text-[#130b16] transition-colors hover:border-[#af47d2] hover:text-[#af47d2]"
-                  >
-                    <Plus className="h-4 w-4" />
-                    Add option
-                  </button>
-                ) : null}
-                <p className="mt-2 text-[11px] leading-relaxed text-gray-400">
-                  2–{MAX_POLL_OPTIONS} options. Results and vote counts appear
-                  after you publish.
-                </p>
-              </div>
-            </div>
-          )}
-        </section>
-
-        {/* Photo section */}
-        <section className="mt-3 rounded-2xl border border-[#eee3f2] bg-white p-3 shadow-[0_1px_2px_rgba(19,11,22,0.06)] sm:p-4">
-          <input
-            type="file"
-            accept="image/*"
-            className="hidden"
-            ref={fileInputRef}
-            onChange={handleImageChange}
+          {/* Text */}
+          <label htmlFor="post-text" className="sr-only">
+            Post text
+          </label>
+          <textarea
+            id="post-text"
+            value={postTextValue}
+            onChange={(e) => setTextValue(e.target.value)}
+            placeholder="What's on your mind?"
+            rows={4}
+            maxLength={MAX_POST_LENGTH}
+            className="mt-4 min-h-[110px] w-full resize-none bg-transparent text-[17px] leading-[1.55] text-[#120a16] placeholder:text-[#8e8496] focus:outline-none sm:text-[19px]"
           />
 
-          {!previewUrl ? (
-            <button
-              type="button"
-              onClick={handleImageClick}
-              className="flex w-full flex-col items-center gap-2 rounded-xl border-2 border-dashed border-[#eee3f2] px-4 py-7 text-center transition-colors hover:border-[#af47d2] sm:py-8"
-            >
-              <span className="grid h-12 w-12 place-items-center rounded-full bg-[#912fb1]/5">
-                <ImagePlus className="h-6 w-6 text-[#af47d2]" />
-              </span>
-              <span className="text-sm font-semibold text-[#130b16]">
-                Add a photo
-              </span>
-              <span className="text-xs text-gray-400">
-                Optional — JPG or PNG
-              </span>
-            </button>
-          ) : (
-            <div className="relative overflow-hidden rounded-xl border border-[#eee3f2]">
-              <img
-                src={previewUrl}
-                alt="Upload preview"
-                className="max-h-[320px] w-full bg-gray-50 object-cover"
-              />
+          {/* Photo preview */}
+          <input type="file" accept="image/*" className="hidden" ref={fileInputRef} onChange={handleImageChange} />
+          {previewUrl && (
+            <div className="relative mt-2 overflow-hidden rounded-[18px] bg-[#f5f5f7]">
+              <img src={previewUrl} alt="Upload preview" className="max-h-[320px] w-full object-cover" />
               {isUploadingImage && (
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-3">
+                <div className="absolute inset-x-0 bottom-0 bg-black/55 p-3">
                   <div className="mb-1.5 flex items-center justify-between text-xs font-medium text-white">
                     <span>Uploading…</span>
                     <span className="tabular-nums">{uploadProgress}%</span>
                   </div>
                   <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/25">
-                    <div
-                      className="h-full rounded-full bg-[#af47d2] transition-all duration-300"
-                      style={{ width: `${uploadProgress || 0}%` }}
-                    />
+                    <div className="h-full rounded-full bg-white transition-all duration-300" style={{ width: `${uploadProgress || 0}%` }} />
                   </div>
                 </div>
               )}
               {uploadStatus === 'success' && (
-                <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-[#912fb1] px-2.5 py-1 text-[11px] font-semibold text-white">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#af47d2]" />
-                  Uploaded
+                <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-[#120a16]/70 px-2.5 py-1 text-[11px] font-semibold text-white">
+                  <Check className="h-3 w-3" /> Uploaded
                 </span>
               )}
               <button
                 type="button"
                 onClick={handleClearImage}
                 aria-label="Remove photo"
-                className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-black/60 text-white backdrop-blur transition-colors hover:bg-black/80"
+                className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full bg-[#120a16]/60 text-white transition-colors hover:bg-[#120a16]/80"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
           )}
+
+          {/* Poll builder */}
+          {showPoll && (
+            <div className="mt-4 rounded-[18px] bg-[#f5f5f7] p-4">
+              <div className="mb-3 flex items-center gap-2">
+                <BarChart3 className="h-4 w-4 text-[#120a16]" />
+                <p className="flex-1 text-[14px] font-semibold text-[#120a16]">Poll options</p>
+                <span className="text-[12px] text-[#8e8496]">
+                  {pollOptions.length}/{MAX_POLL_OPTIONS}
+                </span>
+                <button type="button" onClick={handleTogglePoll} className="ml-2 text-[13px] font-medium text-[#5e5668] hover:text-[#120a16]">
+                  Remove poll
+                </button>
+              </div>
+              <div className="space-y-2.5">
+                {pollOptions.map((opt, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-center gap-2.5 rounded-xl border border-[#e9e9ec] bg-white px-3 focus-within:border-[#120a16]"
+                  >
+                    <span className="text-[12px] font-bold text-[#a8a1ae]">{OPTION_LETTERS[idx] ?? idx + 1}</span>
+                    <input
+                      type="text"
+                      value={opt}
+                      onChange={(e) => handlePollOptionChange(idx, e.target.value)}
+                      placeholder={`Option ${idx + 1}`}
+                      maxLength={280}
+                      aria-label={`Poll option ${idx + 1}`}
+                      className="h-12 min-w-0 flex-1 bg-transparent text-[15px] text-[#120a16] placeholder:text-[#8e8496] focus:outline-none"
+                    />
+                    {opt.length > 0 && <span className="text-[12px] tabular-nums text-[#8e8496]">{opt.length} / 280</span>}
+                    {pollOptions.length > MIN_POLL_OPTIONS && (
+                      <button
+                        type="button"
+                        onClick={() => handleRemovePollOption(idx)}
+                        aria-label={`Remove option ${idx + 1}`}
+                        className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[#8e8496] hover:bg-[#f5f5f7] hover:text-[#120a16]"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+              {pollOptions.length < MAX_POLL_OPTIONS && (
+                <button
+                  type="button"
+                  onClick={handleAddPollOption}
+                  className="mt-3 inline-flex items-center gap-2 text-[14px] font-semibold text-[#6e1fa3]"
+                >
+                  <Plus className="h-4 w-4" />
+                  Add option
+                </button>
+              )}
+            </div>
+          )}
+
+          {/* Toolbar */}
+          <div className="mt-4 flex items-center gap-2 border-t border-[#efeff1] pt-4">
+            <button type="button" onClick={handleImageClick} className={chipCls(!!previewUrl)}>
+              <ImagePlus className="h-[18px] w-[18px]" />
+              Photo
+            </button>
+            <button type="button" onClick={handleTogglePoll} aria-pressed={showPoll} className={chipCls(showPoll)}>
+              <BarChart3 className="h-[18px] w-[18px]" />
+              Poll
+            </button>
+            <span className={`ml-auto whitespace-nowrap text-[13px] tabular-nums ${countColor}`}>
+              {postTextValue.length} / {MAX_POST_LENGTH}
+            </span>
+            <span className="hidden lg:block">
+              <AppButton loading={iscreatePostLoading} size="md" disabled={isPublishDisabled} onClick={handleCreatePost}>
+                Publish
+              </AppButton>
+            </span>
+          </div>
         </section>
       </main>
     </div>

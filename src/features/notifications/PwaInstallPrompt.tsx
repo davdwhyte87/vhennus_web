@@ -200,16 +200,16 @@ const PwaInstallPrompt: React.FC = () => {
         <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-gray-200" />
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#912fb1] font-serif text-2xl font-bold text-[#e9d0f1]">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#6e1fa3] font-serif text-2xl font-bold text-[#f2f2f4]">
               V
             </span>
             <div>
-              <h2 className="font-serif text-lg leading-tight text-[#130b16]">
+              <h2 className="font-serif text-lg leading-tight text-[#120a16]">
                 {installed
                   ? 'Turn on notifications'
                   : 'Get the full Vhennus experience'}
               </h2>
-              <p className="mt-0.5 text-xs text-[#685a6d]">
+              <p className="mt-0.5 text-xs text-[#5e5668]">
                 {installed
                   ? 'Get alerts for likes, comments and votes — even when the app is closed.'
                   : 'Install the app and get alerts for likes, comments and votes.'}
@@ -227,14 +227,14 @@ const PwaInstallPrompt: React.FC = () => {
         </div>
 
         {/* Combined status */}
-        <div className="mt-4 space-y-2 rounded-2xl border border-[#eee3f2] p-3">
+        <div className="mt-4 space-y-2 rounded-2xl border border-[#e9e9ec] p-3">
           <StatusRow
-            icon={<Download className="h-4 w-4 text-[#af47d2]" />}
+            icon={<Download className="h-4 w-4 text-[#6e1fa3]" />}
             label="App installed"
             done={installed}
           />
           <StatusRow
-            icon={<BellRing className="h-4 w-4 text-[#af47d2]" />}
+            icon={<BellRing className="h-4 w-4 text-[#6e1fa3]" />}
             label={
               !isPushConfigured
                 ? 'Push alerts (coming soon)'
@@ -263,7 +263,7 @@ const PwaInstallPrompt: React.FC = () => {
         <button
           type="button"
           onClick={dismiss}
-          className="mt-1 w-full py-2 text-center text-sm font-medium text-[#685a6d] hover:text-[#130b16]"
+          className="mt-1 w-full py-2 text-center text-sm font-medium text-[#5e5668] hover:text-[#120a16]"
         >
           Not now
         </button>
@@ -279,13 +279,13 @@ const StatusRow: React.FC<{
   dimmed?: boolean
 }> = ({ icon, label, done, dimmed = false }) => (
   <div className="flex items-center gap-3">
-    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#912fb1]/5">
+    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#6e1fa3]/5">
       {icon}
     </span>
     <p
       className={[
         'min-w-0 flex-1 text-sm font-medium',
-        dimmed ? 'text-gray-400' : 'text-[#130b16]',
+        dimmed ? 'text-gray-400' : 'text-[#120a16]',
       ].join(' ')}
     >
       {label}

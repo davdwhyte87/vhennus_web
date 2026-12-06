@@ -3,23 +3,23 @@ import { useNavigate } from "react-router-dom"
 import type { ChatPair } from "../api"
 
 import { useAuthStore } from "../../auth/useAuthStore"
-import { CheckCheck } from "lucide-react"
-
-const profileImage = (await import("../../../assets/profile2.png")).default
+import Avatar from "../../../Shared/components/Avatar"
 
 export interface ChatPairItemProps {
     pair: ChatPair
     unreadCount?: number
+    active?: boolean
 }
 
-const ChatListItem: React.FC<ChatPairItemProps> = ({ pair, unreadCount = 0 }) => {
+const ChatListItem: React.FC<ChatPairItemProps> = ({ pair, unreadCount = 0, active = false }) => {
     const navigate = useNavigate()
     const authStore = useAuthStore()
 
     // Determine the other user
     const isUser1 = authStore.authUserName === pair.user1
     const otherUserName = isUser1 ? pair.user2 : pair.user1
-    const otherUserImage = isUser1 ? pair.user2_image || profileImage : pair.user1_image || profileImage
+    const otherUserImage = isUser1 ? pair.user2_image : pair.user1_image
+    const hasImage = !!otherUserImage
 
     // Real unread count from read receipts (all_read is legacy).
     const hasUnread = unreadCount > 0
@@ -50,74 +50,35 @@ const ChatListItem: React.FC<ChatPairItemProps> = ({ pair, unreadCount = 0 }) =>
     }
 
     return (
-        <div
+        <button
+            type="button"
             onClick={handleOpenChat}
-            className={`flex cursor-pointer items-center gap-4 rounded-2xl border p-4 transition-colors group ${
-                hasUnread
-                    ? 'border-[#eee3f2] bg-[#af47d2]/10 hover:border-[#af47d2]'
-                    : 'border-[#eee3f2] bg-white hover:border-[#eee3f2] hover:shadow-md'
+            className={`flex w-full items-center gap-3 rounded-2xl p-3 text-left transition-colors ${
+                active ? 'bg-[#f2f2f4]' : 'hover:bg-[#f5f5f7]'
             }`}
         >
-            {/* Avatar with Status Indicator */}
-            <div className="relative flex-shrink-0">
-                <div className="w-14 h-14 rounded-full border-2 border-white overflow-hidden shadow-sm">
-                    <img
-                        src={otherUserImage}
-                        className="w-full h-full object-cover"
-                        alt={otherUserName}
-                        onError={(e) => {
-                            const target = e.target as HTMLImageElement
-                            target.src = profileImage
-                        }}
-                    />
-                </div>
-                {/* Online Status Indicator (static for now) */}
-                <div className="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-green-500 rounded-full border-2 border-white shadow-sm"></div>
-            </div>
-
-            {/* Chat Info */}
-            <div className="flex-1 min-w-0">
-                <div className="flex items-center justify-between mb-1">
-                    <h3 className={`font-semibold truncate ${hasUnread ? 'text-gray-900' : 'text-gray-800'}`}>
+            <Avatar src={hasImage ? otherUserImage : null} name={otherUserName} size={48} />
+            <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2">
+                    <h3 className={`flex-1 truncate text-[15px] text-[#120a16] ${hasUnread ? 'font-bold' : 'font-semibold'}`}>
                         {otherUserName}
                     </h3>
-                    <span className={`ml-2 whitespace-nowrap text-xs font-medium ${
-                        hasUnread ? 'text-[#af47d2]' : 'text-gray-400'
-                    }`}>
+                    <span className={`whitespace-nowrap text-[12px] ${hasUnread ? 'font-semibold text-[#6e1fa3]' : 'text-[#8e8496]'}`}>
                         {formatDisplayTime(pair.updated_at)}
                     </span>
                 </div>
-                
-                <div className="flex items-center gap-2">
-                    <p className={`text-sm truncate ${
-                        hasUnread ? 'text-gray-900 font-medium' : 'text-gray-600'
-                    }`}>
-                        {truncateText(pair.last_message, 35)}
+                <div className="mt-0.5 flex items-center gap-1.5">
+                    <p className={`flex-1 truncate text-[14px] ${hasUnread ? 'font-medium text-[#120a16]' : 'text-[#5e5668]'}`}>
+                        {truncateText(pair.last_message, 60)}
                     </p>
-                    
-                    {/* Read Status Indicator */}
-                    {!hasUnread && (
-                        <CheckCheck className="w-3.5 h-3.5 text-[#e9d0f1] flex-shrink-0" />
+                    {hasUnread && (
+                        <span className="grid h-5 min-w-5 place-items-center rounded-full bg-[#6e1fa3] px-1.5 text-[11px] font-bold text-white">
+                            {unreadCount > 99 ? '99+' : unreadCount}
+                        </span>
                     )}
                 </div>
             </div>
-
-            {/* Unread Indicator */}
-            {hasUnread && (
-                <div className="flex-shrink-0">
-                    <div className="grid h-6 min-w-6 place-items-center rounded-full bg-[#af47d2] px-1.5 text-xs font-bold text-white">
-                        {unreadCount > 99 ? '99+' : unreadCount}
-                    </div>
-                </div>
-            )}
-
-            {/* Hover Effect Arrow */}
-            <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 ml-1">
-                <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-            </div>
-        </div>
+        </button>
     )
 }
 

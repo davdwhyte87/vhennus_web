@@ -1,12 +1,11 @@
 import { MessageSquare, Heart, Share2 } from "lucide-react";
 import { likePost, type PostFeed } from "../api";
 import RelativeTime from "../../../Shared/components/RelativeTime";
-import AppButton from "../../../Shared/components/Button";
 import { useLikedPosts } from "./LikedPostContext";
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
-import profileImage from "../../../assets/profile2.png";
+import Avatar from "../../../Shared/components/Avatar";
 import LinkifiedText from "../../../Shared/components/LinkifiedText";
 import LinkPreview from "../../../Shared/components/LinkPreview";
 import Poll from "./Poll";
@@ -83,60 +82,38 @@ const Post: React.FC<PostProps> = ({
         }
     };
 
+    const liked = isLiked(post.id);
+
     return (
-        <div className="mb-5 overflow-hidden rounded-[24px] border border-[#eee3f2] bg-white transition-shadow duration-300 hover:shadow-[0_30px_60px_-30px_rgba(115,37,141,.35)]">
+        <article className="mb-4 rounded-[24px] border border-[#e9e9ec] bg-white px-5 pb-3 pt-5">
             {/* Header */}
-            <div className="p-6 pb-4">
-                <div className="flex items-center justify-between">
-                    <div 
-                        className="flex items-center space-x-3 cursor-pointer group"
-                        onClick={openUserProfile}
-                    >
-                        <div className="relative">
-                            <img 
-                                className="w-12 h-12 rounded-full object-cover border-2 border-white shadow-md group-hover:border-primary transition-colors duration-300" 
-                                src={post?.profile_image || profileImage} 
-                                alt={post?.name}
-                            />
-                        </div>
-                        <div className="flex-1">
-                            <div className="flex items-center space-x-2">
-                                <h3 className="font-bold text-gray-900 group-hover:text-primary transition-colors">
-                                    {post?.name}
-                                </h3>
-                                <span className="rounded-full bg-[#af47d2]/20 px-2 py-0.5 text-xs font-medium text-[#130b16]">
-                                    @{post?.user_name}
-                                </span>
-                            </div>
-                            <div className="flex items-center space-x-2 mt-1">
-                                <span className="text-sm text-gray-500">
-                                    <RelativeTime date={post?.created_at} />
-                                </span>
-                                <span className="text-xs text-gray-400">•</span>
-                                <span className="text-xs text-primary font-medium">
-                                    {post.comment_count} comments
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div className="flex items-center gap-3">
+                <button type="button" onClick={openUserProfile} className="flex min-w-0 flex-1 items-center gap-3 text-left">
+                    <Avatar src={post?.profile_image} name={post?.name || post?.user_name} size={44} />
+                    <span className="min-w-0">
+                        <span className="block truncate text-[15px] font-bold text-[#120a16]">{post?.name || post?.user_name}</span>
+                        <span className="block truncate text-[13px] text-[#8e8496]">
+                            @{post?.user_name} · <RelativeTime date={post?.created_at} />
+                        </span>
+                    </span>
+                </button>
             </div>
 
             {/* Content */}
-            <div 
-                onClick={() => !isSingle && handlePostClick()} 
-                className={`px-6 pb-4 ${!isSingle ? 'cursor-pointer' : ''}`}
+            <div
+                onClick={() => !isSingle && handlePostClick()}
+                className={`mt-3.5 ${!isSingle ? 'cursor-pointer' : ''}`}
             >
-                <p className="text-start text-gray-800 leading-relaxed whitespace-pre-line mb-2">
+                <p className="whitespace-pre-line text-start text-[16px] leading-[1.55] text-[#120a16]">
                     <LinkifiedText text={post?.text} />
                 </p>
                 <LinkPreview text={post?.text} variant="post" />
-                
+
                 {post?.image && (
-                    <div className="rounded-xl overflow-hidden mt-3 mb-4 border border-gray-200 shadow-sm">
-                        <img 
-                            className="w-full h-auto max-h-96 object-cover bg-gray-50 hover:scale-[1.01] transition-transform duration-500" 
-                            src={post.image} 
+                    <div className="mt-3.5 overflow-hidden rounded-2xl bg-[#f5f5f7]">
+                        <img
+                            className="h-auto max-h-[480px] w-full object-cover"
+                            src={post.image}
                             alt="Post content"
                             loading="lazy"
                             onError={(e) => {
@@ -147,65 +124,49 @@ const Post: React.FC<PostProps> = ({
                 )}
 
                 {post?.poll && post.poll.has_poll !== false && post.poll.options?.length > 0 && (
-                    <Poll key={`${post.id}-${post.poll.user_voted_option_id ?? 'novote'}-${post.poll.total_votes}`} postId={post.id} initialPoll={post.poll} />
+                    <div onClick={(e) => e.stopPropagation()}>
+                        <Poll key={`${post.id}-${post.poll.user_voted_option_id ?? 'novote'}-${post.poll.total_votes}`} postId={post.id} initialPoll={post.poll} />
+                    </div>
                 )}
             </div>
 
-            {/* Stats and Actions */}
-            <div className="px-6 pb-4">
-                <div className="flex items-center justify-between border-t border-gray-100 pt-4">
-                    {/* Left side - Stats */}
-                    <div className="flex items-center space-x-6">
-                        <div className="flex items-center space-x-2">
-                            <div className="relative">
-                                <div className={`absolute -inset-2 bg-red-100 rounded-full ${isAnimating ? 'animate-ping' : ''}`}></div>
-                                <AppButton 
-                                    variant="ghost" 
-                                    size="sm"
-                                    className="relative z-10 hover:bg-red-50"
-                                    onClick={handleLikeClick}
-                                >
-                                    {isLiked(post.id) ? (
-                                        <Heart fill="#EE4B2B" className={`w-5 h-5 ${isAnimating ? 'scale-125' : ''} transition-transform duration-300`} />
-                                    ) : (
-                                        <Heart className="w-5 h-5" />
-                                    )}
-                                    <span className={`ml-2 font-semibold ${isLiked(post.id) ? 'text-red-500' : 'text-gray-700'}`}>
-                                        {likeCount}
-                                    </span>
-                                </AppButton>
-                            </div>
-                        </div>
-                        
-                        <div className="flex items-center space-x-2">
-                            <AppButton 
-                                variant="ghost" 
-                                size="sm"
-                                className="hover:bg-[#fbf5fc]"
-                                onClick={() => !isSingle && handlePostClick()}
-                            >
-                                <MessageSquare className="w-5 h-5" />
-                                <span className="ml-2 font-semibold text-gray-700">
-                                    {post?.comment_count}
-                                </span>
-                            </AppButton>
-                        </div>
-                    </div>
-
-                    {/* Right side - Actions */}
-                    <div className="flex items-center space-x-2">
-                        <button 
-                            onClick={handleShare}
-                            className="p-2 hover:bg-gray-100 rounded-full transition-colors group"
-                            title="Share"
-                            aria-label="Share post"
-                        >
-                            <Share2 className="w-5 h-5 text-gray-500 group-hover:text-primary transition-colors" />
-                        </button>
-                    </div>
-                </div>
+            {/* Actions */}
+            <div className="mt-3.5 flex items-center gap-1.5 border-t border-[#efeff1] pt-2.5">
+                <button
+                    type="button"
+                    onClick={handleLikeClick}
+                    aria-pressed={liked}
+                    className={[
+                        'inline-flex items-center gap-2 rounded-full px-3 py-2 text-[14px] font-medium transition-colors',
+                        liked ? 'bg-[#ffede6] text-[#ff5a36]' : 'text-[#5e5668] hover:bg-[#f5f5f7]',
+                    ].join(' ')}
+                >
+                    <Heart
+                        className={`h-5 w-5 transition-transform duration-300 ${isAnimating ? 'scale-125' : ''}`}
+                        fill={liked ? '#ff5a36' : 'none'}
+                        stroke={liked ? '#ff5a36' : 'currentColor'}
+                    />
+                    {likeCount}
+                </button>
+                <button
+                    type="button"
+                    onClick={() => !isSingle && handlePostClick()}
+                    className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-[14px] font-medium text-[#5e5668] transition-colors hover:bg-[#f5f5f7]"
+                >
+                    <MessageSquare className="h-5 w-5" />
+                    {post?.comment_count} {post?.comment_count === 1 ? 'comment' : 'comments'}
+                </button>
+                <button
+                    type="button"
+                    onClick={handleShare}
+                    className="ml-auto grid h-9 w-9 place-items-center rounded-full text-[#5e5668] transition-colors hover:bg-[#f5f5f7]"
+                    title="Share"
+                    aria-label="Share post"
+                >
+                    <Share2 className="h-5 w-5" />
+                </button>
             </div>
-        </div>
+        </article>
     );
 };
 

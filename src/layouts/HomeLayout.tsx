@@ -12,6 +12,7 @@ import { registerPushToken } from '../features/notifications/api.ts'
 let pushBootstrapped = false
 
 const FULL_BLEED_PATTERNS = [
+  /^\/home\/chats\/?$/,
   /\/home\/groups\/[^/]+\/call\/?$/,
   /\/chat\/single_chat\//,
   /\/home\/groups\/[^/]+\/?$/,
@@ -79,13 +80,13 @@ const HomeLayout: React.FC = () => {
   }, [])
 
   return (
-    <div className="min-h-screen bg-[#fbf5fc] text-[#130b16]">
+    <div className="min-h-screen bg-white text-[#120a16]">
       <div className="flex min-h-screen w-full">
         <AppSideNav />
 
         <div className="min-w-0 flex-1">
           {fullBleed ? (
-            <div className="w-full pb-8">
+            <div className="w-full">
               <div className="px-4 sm:px-6">
                 <GlobalCallBanner />
               </div>

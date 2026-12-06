@@ -183,18 +183,18 @@ const NotificationsPage: React.FC = () => {
 
       <main className="mx-auto w-full max-w-xl px-4 pb-10 pt-4 sm:px-2">
         {/* Push settings */}
-        <section className="rounded-2xl border border-[#eee3f2] bg-white p-4 shadow-[0_1px_2px_rgba(19,11,22,0.06)]">
+        <section className="rounded-2xl border border-[#e9e9ec] bg-white p-4 shadow-[0_1px_2px_rgba(19,11,22,0.06)]">
           <div className="flex items-center gap-3">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#912fb1]/5">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#6e1fa3]/5">
               {permission === 'granted' ? (
-                <Bell className="h-5 w-5 text-[#af47d2]" />
+                <Bell className="h-5 w-5 text-[#6e1fa3]" />
               ) : (
-                <BellOff className="h-5 w-5 text-[#685a6d]" />
+                <BellOff className="h-5 w-5 text-[#5e5668]" />
               )}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-bold text-[#130b16]">Push notifications</p>
-              <p className="truncate text-xs text-[#685a6d]">
+              <p className="text-sm font-bold text-[#120a16]">Push notifications</p>
+              <p className="truncate text-xs text-[#5e5668]">
                 {pushState === 'granted' && 'On — you get alerts even when the app is closed'}
                 {pushState === 'denied' && 'Blocked — allow them in browser site settings'}
                 {pushState === 'default' && 'Off — enable to get alerts on this device'}
@@ -217,7 +217,7 @@ const NotificationsPage: React.FC = () => {
           )}
 
           {/* On-device diagnostics: read these off the phone screen. */}
-          <div className="mt-3 rounded-xl bg-[#912fb1] p-3 font-medium text-[13px] leading-relaxed text-[#e9d0f1]">
+          <div className="mt-3 rounded-xl bg-[#6e1fa3] p-3 font-medium text-[13px] leading-relaxed text-[#f2f2f4]">
             {!diagnostic ? (
               <p>Reading device state…</p>
             ) : (
@@ -280,7 +280,7 @@ const NotificationsPage: React.FC = () => {
             type="button"
             disabled={enabling}
             onClick={handleResetPush}
-            className="mt-2 w-full py-1 text-center text-[11px] font-semibold text-[#685a6d] hover:text-[#af47d2] disabled:opacity-50"
+            className="mt-2 w-full py-1 text-center text-[11px] font-semibold text-[#5e5668] hover:text-[#6e1fa3] disabled:opacity-50"
           >
             {enabling ? 'Resetting…' : 'Reset push registration'}
           </button>
@@ -288,12 +288,12 @@ const NotificationsPage: React.FC = () => {
 
         {/* Inbox header */}
         <div className="mt-4 flex items-center justify-between">
-          <p className="text-sm font-bold text-[#130b16]">Inbox</p>
+          <p className="text-sm font-bold text-[#120a16]">Inbox</p>
           {items.some((n) => !n.is_read) && (
             <button
               type="button"
               onClick={handleMarkAllRead}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#af47d2] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#6e1fa3] hover:underline"
             >
               <CheckCheck className="h-3.5 w-3.5" />
               Mark all read
@@ -302,14 +302,14 @@ const NotificationsPage: React.FC = () => {
         </div>
 
         {/* List */}
-        <section className="mt-2 overflow-hidden rounded-2xl border border-[#eee3f2] bg-white shadow-[0_1px_2px_rgba(19,11,22,0.06)]">
+        <section className="mt-2 overflow-hidden rounded-2xl border border-[#e9e9ec] bg-white shadow-[0_1px_2px_rgba(19,11,22,0.06)]">
           {items.length === 0 && !loading ? (
             <div className="px-4 py-12 text-center">
-              <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[#912fb1]/5">
-                <Bell className="h-6 w-6 text-[#685a6d]" />
+              <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[#6e1fa3]/5">
+                <Bell className="h-6 w-6 text-[#5e5668]" />
               </span>
-              <p className="mt-3 text-sm font-semibold text-[#130b16]">No notifications yet</p>
-              <p className="mt-1 text-xs text-[#685a6d]">
+              <p className="mt-3 text-sm font-semibold text-[#120a16]">No notifications yet</p>
+              <p className="mt-1 text-xs text-[#5e5668]">
                 Likes, comments, poll votes and friend activity will show up here.
               </p>
             </div>
@@ -321,23 +321,23 @@ const NotificationsPage: React.FC = () => {
                   type="button"
                   onClick={() => handleOpenItem(item)}
                   className={[
-                    'flex w-full gap-3 px-4 py-3.5 text-left transition-colors hover:bg-[#fbf5fc]',
-                    !item.is_read ? 'bg-[#af47d2]/10' : '',
+                    'flex w-full gap-3 px-4 py-3.5 text-left transition-colors hover:bg-[#f5f5f7]',
+                    !item.is_read ? 'bg-[#6e1fa3]/10' : '',
                   ].join(' ')}
                 >
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#912fb1] text-[#e9d0f1]">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#6e1fa3] text-[#f2f2f4]">
                     {kindIcon(item.kind)}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-2">
-                      <span className="truncate text-sm font-semibold text-[#130b16]">
+                      <span className="truncate text-sm font-semibold text-[#120a16]">
                         {item.title}
                       </span>
                       {!item.is_read && (
-                        <span className="h-2 w-2 shrink-0 rounded-full bg-[#af47d2]" />
+                        <span className="h-2 w-2 shrink-0 rounded-full bg-[#6e1fa3]" />
                       )}
                     </span>
-                    <span className="mt-0.5 block text-sm leading-relaxed text-[#685a6d]">
+                    <span className="mt-0.5 block text-sm leading-relaxed text-[#5e5668]">
                       {item.body}
                     </span>
                     <span className="mt-1 block text-[11px] text-gray-400">

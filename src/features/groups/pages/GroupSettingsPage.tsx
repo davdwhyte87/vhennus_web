@@ -99,7 +99,7 @@ export default function GroupSettingsPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center gap-2 py-20 text-[#685a6d]">
+      <div className="flex items-center justify-center gap-2 py-20 text-[#5e5668]">
         <Loader2 className="h-5 w-5 animate-spin" /> Loading settings…
       </div>
     )
@@ -110,13 +110,13 @@ export default function GroupSettingsPage() {
   const inviteUrl = `${window.location.origin}/home/groups/join/${group.invite_code}`
 
   return (
-    <div className="min-h-screen pb-20">
-      <div className="mb-4 flex items-center gap-3">
+    <div className="mx-auto min-h-screen w-full max-w-[640px] px-4 pb-24 pt-5 lg:px-6 lg:pt-7">
+      <div className="mb-5 flex items-center gap-3">
         <button
           type="button"
           onClick={() => navigate(`/home/groups/${group.id}`)}
           aria-label="Back to group"
-          className="grid h-9 w-9 place-items-center rounded-full hover:bg-[#912fb1]/5"
+          className="grid h-10 w-10 place-items-center rounded-full border border-[#e9e9ec] hover:border-[#120a16]"
         >
           <ArrowLeft className="h-5 w-5" />
         </button>
@@ -124,10 +124,10 @@ export default function GroupSettingsPage() {
       </div>
 
       {/* Group image */}
-      <section className="mb-3 bg-white p-4">
-        <p className="mb-2 text-sm font-medium text-[#130b16]">Group image</p>
+      <section className="mb-3 rounded-[24px] border border-[#e9e9ec] bg-white p-5">
+        <p className="mb-2 text-[16px] font-bold text-[#120a16]">Group image</p>
         <div className="flex items-center gap-4">
-          <div className="grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-full bg-[#912fb1]/10 font-serif text-2xl">
+          <div className="grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-[20px] bg-[#f2f2f4] text-[22px] font-bold tracking-[-0.02em]">
             {imageUrl ? (
               <img src={imageUrl} alt={name || 'Group'} className="h-full w-full object-cover" />
             ) : (
@@ -141,7 +141,7 @@ export default function GroupSettingsPage() {
                 type="button"
                 onClick={() => fileRef.current?.click()}
                 disabled={uploading}
-                className="flex items-center gap-1.5 border border-[#912fb1]/25 px-3 py-2 text-sm text-[#130b16] disabled:opacity-50 rounded-full"
+                className="flex items-center gap-1.5 rounded-full border border-[#e9e9ec] px-3.5 py-2 text-sm font-semibold text-[#120a16] hover:border-[#120a16] disabled:opacity-50"
               >
                 <ImagePlus className="h-4 w-4" /> {imageUrl ? 'Change image' : 'Upload image'}
               </button>
@@ -150,26 +150,26 @@ export default function GroupSettingsPage() {
                   type="button"
                   onClick={() => setImageUrl(null)}
                   disabled={uploading}
-                  className="flex items-center gap-1 px-3 py-2 text-sm text-[#af47d2] hover:underline disabled:opacity-50"
+                  className="flex items-center gap-1 px-3 py-2 text-sm text-[#6e1fa3] hover:underline disabled:opacity-50"
                 >
                   <X className="h-4 w-4" /> Remove
                 </button>
               )}
             </div>
-            {uploading && <p className="mt-2 text-xs text-[#85758a]">Uploading… {progress}%</p>}
+            {uploading && <p className="mt-2 text-xs text-[#8e8496]">Uploading… {progress}%</p>}
           </div>
         </div>
       </section>
 
       {/* Group info */}
-      <section className="mb-3 space-y-2 bg-white p-4">
-        <p className="text-sm font-medium text-[#130b16]">Group info</p>
+      <section className="mb-3 space-y-2 rounded-[24px] border border-[#e9e9ec] bg-white p-5">
+        <p className="text-[16px] font-bold text-[#120a16]">Group info</p>
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Group name"
           maxLength={100}
-          className="w-full border border-[#912fb1]/25 px-3 py-2.5 text-sm outline-none focus:border-[#af47d2] rounded-full"
+          className="w-full rounded-[14px] border border-[#e9e9ec] px-4 py-3 text-[15px] outline-none focus:border-[#120a16]"
         />
         <textarea
           value={about}
@@ -177,9 +177,9 @@ export default function GroupSettingsPage() {
           placeholder="About this group..."
           rows={3}
           maxLength={500}
-          className="w-full border border-[#912fb1]/25 px-3 py-2.5 text-sm outline-none focus:border-[#af47d2] rounded-full"
+          className="w-full rounded-[14px] border border-[#e9e9ec] px-4 py-3 text-[15px] outline-none focus:border-[#120a16]"
         />
-        <label className="flex cursor-pointer items-center gap-2 text-sm text-[#130b16]">
+        <label className="flex cursor-pointer items-center gap-2 text-sm text-[#120a16]">
           <input type="checkbox" checked={isPrivate} onChange={(e) => setIsPrivate(e.target.checked)} />
           Private group (join by request, hidden from search)
         </label>
@@ -189,11 +189,11 @@ export default function GroupSettingsPage() {
       </section>
 
       {/* Group link */}
-      <section className="mb-3 bg-white p-4">
-        <p className="mb-2 text-sm font-medium text-[#130b16]">Group link</p>
-        <p className="mb-2 text-xs text-[#85758a]">Share this link so people can preview and join the group.</p>
+      <section className="mb-3 rounded-[24px] border border-[#e9e9ec] bg-white p-5">
+        <p className="mb-2 text-[16px] font-bold text-[#120a16]">Group link</p>
+        <p className="mb-2 text-xs text-[#8e8496]">Share this link so people can preview and join the group.</p>
         <div className="flex items-center gap-2">
-          <code className="min-w-0 flex-1 truncate bg-[#912fb1]/5 px-2 py-2 text-xs">{inviteUrl}</code>
+          <code className="min-w-0 flex-1 truncate rounded-[12px] bg-[#f5f5f7] px-3 py-2.5 text-xs">{inviteUrl}</code>
           <button
             type="button"
             onClick={() => {
@@ -202,7 +202,7 @@ export default function GroupSettingsPage() {
                 .then(() => toast.success('Invite link copied'))
                 .catch(() => toast.error('Copy failed'))
             }}
-            className="flex shrink-0 items-center gap-1 bg-[#912fb1] px-3 py-2 text-xs text-white rounded-full"
+            className="flex shrink-0 items-center gap-1.5 rounded-full bg-[#120a16] px-4 py-2.5 text-xs font-semibold text-white"
           >
             <Copy className="h-3.5 w-3.5" /> Copy
           </button>
@@ -210,15 +210,15 @@ export default function GroupSettingsPage() {
       </section>
 
       {/* Members + requests tabs */}
-      <section className="mb-3 bg-white p-4">
-        <div className="mb-3 flex gap-2">
+      <section className="mb-3 rounded-[24px] border border-[#e9e9ec] bg-white p-5">
+        <div className="mb-4 flex gap-1 rounded-full bg-[#f2f2f4] p-1">
           {(['members', 'requests'] as const).map((t) => (
             <button
               key={t}
               type="button"
               onClick={() => setPeopleTab(t)}
-              className={`flex-1 py-2 text-sm font-medium capitalize ${
-                peopleTab === t ? 'bg-[#912fb1] text-white' : 'bg-[#912fb1]/5 text-[#130b16] hover:bg-[#912fb1]/10'
+              className={`flex-1 rounded-full py-2 text-sm font-semibold capitalize ${
+                peopleTab === t ? 'bg-white text-[#120a16] shadow-[0_1px_3px_rgba(18,10,22,0.08)]' : 'text-[#5e5668]'
               }`}
             >
               {t}
@@ -231,12 +231,12 @@ export default function GroupSettingsPage() {
           <div className="max-h-72 space-y-1 overflow-y-auto">
             {members.map((m) => (
               <div key={m.user_name} className="flex items-center gap-2 py-1">
-                <button type="button" onClick={() => navigate(`/user_profile/${m.user_name}`)} className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-full bg-[#912fb1]/10 text-sm">
+                <button type="button" onClick={() => navigate(`/user_profile/${m.user_name}`)} className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-full bg-[#f2f2f4] text-sm">
                   {m.profile?.image ? <img src={m.profile.image} alt="" className="h-full w-full object-cover" /> : m.user_name.slice(0, 1).toUpperCase()}
                 </button>
                 <button type="button" onClick={() => navigate(`/user_profile/${m.user_name}`)} className="min-w-0 flex-1 text-left">
-                  <span className="block truncate text-sm text-[#130b16]">{m.profile?.name || m.user_name}</span>
-                  <span className="block text-xs text-[#85758a]">@{m.user_name} · {m.role}</span>
+                  <span className="block truncate text-[15px] font-semibold text-[#120a16]">{m.profile?.name || m.user_name}</span>
+                  <span className="block text-xs text-[#8e8496]">@{m.user_name} · {m.role}</span>
                 </button>
                 {amOwner && m.user_name !== group.owner && m.role !== 'owner' && (
                   <button
@@ -252,7 +252,7 @@ export default function GroupSettingsPage() {
                         toast.error('Failed to update role')
                       }
                     }}
-                    className="shrink-0 text-xs font-medium text-[#130b16] hover:underline"
+                    className="shrink-0 text-xs font-medium text-[#120a16] hover:underline"
                   >
                     {m.role === 'admin' ? 'Demote' : 'Make admin'}
                   </button>
@@ -270,24 +270,24 @@ export default function GroupSettingsPage() {
                         toast.error('Failed to remove member')
                       }
                     }}
-                    className="shrink-0 text-xs text-[#af47d2] hover:underline"
+                    className="shrink-0 text-xs text-[#6e1fa3] hover:underline"
                   >
                     Remove
                   </button>
                 )}
               </div>
             ))}
-            {members.length === 0 && <p className="text-sm text-[#85758a]">No members yet.</p>}
+            {members.length === 0 && <p className="text-sm text-[#8e8496]">No members yet.</p>}
           </div>
         ) : requests.length === 0 ? (
-          <p className="text-sm text-[#85758a]">No pending join requests.</p>
+          <p className="text-sm text-[#8e8496]">No pending join requests.</p>
         ) : (
           <div className="max-h-72 space-y-2 overflow-y-auto">
             {requests.map((r) => (
               <div key={r.id} className="flex items-center gap-2">
                 <button type="button" onClick={() => navigate(`/user_profile/${r.user_name}`)} className="min-w-0 flex-1 text-left">
-                  <span className="block truncate text-sm text-[#130b16]">{r.profile?.name || r.user_name}</span>
-                  <span className="block truncate text-xs text-[#85758a]">@{r.user_name} — view profile before deciding</span>
+                  <span className="block truncate text-[15px] font-semibold text-[#120a16]">{r.profile?.name || r.user_name}</span>
+                  <span className="block truncate text-xs text-[#8e8496]">@{r.user_name} — view profile before deciding</span>
                 </button>
                 <button
                   type="button"
@@ -301,7 +301,7 @@ export default function GroupSettingsPage() {
                       toast.error('Failed to accept')
                     }
                   }}
-                  className="shrink-0 bg-[#912fb1] px-3 py-1.5 text-xs text-white rounded-full"
+                  className="shrink-0 rounded-full bg-[#6e1fa3] px-3.5 py-1.5 text-xs font-semibold text-white"
                 >
                   Accept
                 </button>
@@ -315,7 +315,7 @@ export default function GroupSettingsPage() {
                       toast.error('Failed to reject')
                     }
                   }}
-                  className="shrink-0 border border-[#912fb1]/25 px-3 py-1.5 text-xs rounded-full"
+                  className="shrink-0 rounded-full border border-[#e9e9ec] px-3.5 py-1.5 text-xs font-semibold"
                 >
                   Reject
                 </button>

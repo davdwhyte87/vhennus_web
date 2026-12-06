@@ -58,18 +58,18 @@ const AdminNotificationsPage = lazy(() => import('./features/admin/pages/AdminNo
 function RouteFallback() {
   return (
     <div className="grid min-h-[40vh] place-items-center" role="status" aria-label="Loading page">
-      <Loader2 className="size-6 animate-spin text-[#130b16]" />
+      <Loader2 className="size-6 animate-spin text-[#120a16]" />
     </div>
   )
 }
 
 function NotFound() {
   return (
-    <div className="grid min-h-screen place-items-center bg-[#fbf5fc] px-6 text-center text-[#130b16]">
+    <div className="grid min-h-screen place-items-center bg-[#f5f5f7] px-6 text-center text-[#120a16]">
       <div>
-        <p className="font-medium text-[13px] text-[#685a6d]">404</p>
+        <p className="font-medium text-[13px] text-[#5e5668]">404</p>
         <h1 className="mt-3 font-serif text-4xl">Page not found.</h1>
-        <a href="/" className="mt-6 inline-block border border-[#912fb1] px-5 py-3 text-[13px] hover:bg-[#912fb1] hover:text-white rounded-full">Back home</a>
+        <a href="/" className="mt-6 inline-block border border-[#6e1fa3] px-5 py-3 text-[13px] hover:bg-[#6e1fa3] hover:text-white rounded-full">Back home</a>
       </div>
     </div>
   )

@@ -112,19 +112,19 @@ const ContactInfoModal: React.FC<ContactInfoModalProps> = ({
       title="Your details"
       closeOnOutsideClick={false}
     >
-      <p className="text-sm text-[#685a6d]">
+      <p className="text-sm text-[#5e5668]">
         We need a few details to complete your membership application.
       </p>
       <div className="mt-4 space-y-4">
         <div>
-          <label className="mb-2 block text-left text-sm font-medium text-[#130b16]">
+          <label className="mb-2 block text-left text-sm font-medium text-[#120a16]">
             Phone number
           </label>
           <div className="flex gap-2">
             <select
               value={dial}
               onChange={(event) => setDial(event.target.value)}
-              className="w-28 shrink-0 border border-[#912fb1]/25 bg-white px-2 py-2 text-[15px] text-[#130b16] focus:border-[#af47d2] focus:outline-none rounded-full"
+              className="w-28 shrink-0 border border-[#6e1fa3]/25 bg-white px-2 py-2 text-[15px] text-[#120a16] focus:border-[#6e1fa3] focus:outline-none rounded-full"
               aria-label="Country code"
             >
               {DIAL_CODES.map((d) => (
@@ -138,18 +138,18 @@ const ContactInfoModal: React.FC<ContactInfoModalProps> = ({
               onChange={(event) => setNumber(event.target.value)}
               placeholder="8012345678"
               inputMode="tel"
-              className="min-w-0 flex-1 border border-[#912fb1]/25 bg-white px-4 py-2 text-[15px] text-[#130b16] focus:border-[#af47d2] focus:outline-none rounded-full"
+              className="min-w-0 flex-1 border border-[#6e1fa3]/25 bg-white px-4 py-2 text-[15px] text-[#120a16] focus:border-[#6e1fa3] focus:outline-none rounded-full"
             />
           </div>
         </div>
         <div>
-          <label className="mb-2 block text-left text-sm font-medium text-[#130b16]">
+          <label className="mb-2 block text-left text-sm font-medium text-[#120a16]">
             Country of origin
           </label>
           <select
             value={country}
             onChange={(event) => setCountry(event.target.value)}
-            className="w-full border border-[#912fb1]/25 bg-white px-4 py-2 text-[15px] text-[#130b16] focus:border-[#af47d2] focus:outline-none rounded-full"
+            className="w-full border border-[#6e1fa3]/25 bg-white px-4 py-2 text-[15px] text-[#120a16] focus:border-[#6e1fa3] focus:outline-none rounded-full"
           >
             <option value="">Select country</option>
             {DIAL_CODES.map((d) => (
@@ -166,14 +166,14 @@ const ContactInfoModal: React.FC<ContactInfoModalProps> = ({
           placeholder="Your state of origin"
         />
         <div>
-          <label className="mb-2 block text-left text-sm font-medium text-[#130b16]">
+          <label className="mb-2 block text-left text-sm font-medium text-[#120a16]">
             Date of birth
           </label>
           <input
             type="date"
             value={dob}
             onChange={(event) => setDob(event.target.value)}
-            className="w-full border border-[#912fb1]/25 bg-white px-4 py-2 text-[15px] text-[#130b16] focus:border-[#af47d2] focus:outline-none rounded-full"
+            className="w-full border border-[#6e1fa3]/25 bg-white px-4 py-2 text-[15px] text-[#120a16] focus:border-[#6e1fa3] focus:outline-none rounded-full"
           />
         </div>
         <AppButton fullWidth loading={saving} onClick={handleSave}>

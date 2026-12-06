@@ -12,7 +12,7 @@ const TRAILING_PUNCT = /[.,;:!?)\]}"'`]+$/;
 // Inline style (not Tailwind classes) so the default link look renders even if
 // the CSS bundle is stale — color/decoration must always apply.
 const DEFAULT_LINK_STYLE: React.CSSProperties = {
-  color: '#912fb1',
+  color: '#6e1fa3',
   textDecorationLine: 'underline',
   textDecorationColor: 'rgba(175,71,210, 0.45)',
   textUnderlineOffset: '2px',

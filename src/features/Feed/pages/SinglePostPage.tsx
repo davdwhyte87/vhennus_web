@@ -4,27 +4,19 @@ import { toast } from "react-toastify";
 import { useEffect, useState, useRef } from "react";
 import { addComment, getSinglePost, type Comment, type PostFeed } from "../api.ts";
 import RelativeTime from "../../../Shared/components/RelativeTime.tsx";
-import AppButton from "../../../Shared/components/Button.tsx";
-import TextArea from "../../../Shared/components/TextArea.tsx";
 import BackNav from "../../../Shared/components/BackNav.tsx";
 import LinkifiedText from "../../../Shared/components/LinkifiedText.tsx";
 import LinkPreview from "../../../Shared/components/LinkPreview.tsx";
-import { 
-  Send, 
-  MessageCircle, 
-  Share2, 
-   
-  Heart, 
-  MoreVertical,
-  
-  Flag,
-  
-  Users
-} from "lucide-react";
+import { Send, MessageCircle, Share2, Flag, Users, Loader2 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import Avatar from "../../../Shared/components/Avatar.tsx";
+import { useMySummary } from "../../../Shared/useMySummary.ts";
 import { useAuthStore } from "../../auth/useAuthStore.ts";
 
 const SinglePostPage: React.FC = () => {
     const { id } = useParams<{ id: string }>();
+    const navigate = useNavigate();
+    const me = useMySummary();
     const [post, setPost] = useState<PostFeed | null>(null);
     const [comments, setComments] = useState<Comment[]>([]);
     const [newComment, setNewComment] = useState<string>("");
@@ -52,10 +44,6 @@ const SinglePostPage: React.FC = () => {
         }
     };
 
-    const handleTextChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-        setNewComment(e.target.value);
-    };
-
     const handleAddComment = async () => {
         if (newComment.trim() === "") {
             toast.error("Comment cannot be empty");
@@ -66,7 +54,7 @@ const SinglePostPage: React.FC = () => {
         try {
             let result = await addComment({ text: newComment }, id!);
             console.log("Comment added successfully", result);
-            toast.success("💬 Comment added!");
+            toast.success("Comment added");
             
             // Add new comment to the list immediately
             const newCommentObj: Comment = {
@@ -103,7 +91,7 @@ const SinglePostPage: React.FC = () => {
             });
         } else {
             navigator.clipboard.writeText(postUrl);
-            toast.success("📋 Link copied to clipboard!");
+            toast.success("Link copied to clipboard");
         }
     };
 
@@ -113,7 +101,7 @@ const SinglePostPage: React.FC = () => {
     // };
 
     const handleReport = () => {
-        toast.info("📢 Report submitted. Our team will review this post.");
+        toast.info("Report submitted. Our team will review this post.");
     };
 
     // const handleFollowUser = () => {
@@ -125,215 +113,140 @@ const SinglePostPage: React.FC = () => {
         getFeeds();
     }, []);
 
-    return (
-            <div className="min-h-screen">
-                <BackNav 
-                    title="Post Details" 
-                
+    const composer = (
+        <div className="flex items-center gap-2.5">
+            <Avatar src={me.image} name={me.name || authState.authUserName} size={40} />
+            <div className="flex flex-1 items-center gap-2 rounded-full border border-[#e9e9ec] bg-[#f5f5f7] py-1.5 pl-4 pr-1.5 focus-within:border-[#120a16]">
+                <input
+                    value={newComment}
+                    onChange={(e) => setNewComment(e.target.value)}
+                    onKeyDown={(e) => {
+                        if (e.key === "Enter" && !e.shiftKey) {
+                            e.preventDefault();
+                            if (!isCommentLoading) handleAddComment();
+                        }
+                    }}
+                    placeholder="Share your thoughts..."
+                    maxLength={500}
+                    aria-label="Write a comment"
+                    className="min-w-0 flex-1 bg-transparent py-1.5 text-[15px] text-[#120a16] placeholder:text-[#8e8496] focus:outline-none"
                 />
-                
-                <main className="mx-auto max-w-3xl py-2">
+                <button
+                    type="button"
+                    onClick={handleAddComment}
+                    disabled={isCommentLoading || newComment.trim() === ""}
+                    aria-label="Send comment"
+                    className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#6e1fa3] text-white transition-colors hover:bg-[#5b1a8a] disabled:opacity-50"
+                >
+                    {isCommentLoading ? <Loader2 className="h-[18px] w-[18px] animate-spin" /> : <Send className="h-[18px] w-[18px]" />}
+                </button>
+            </div>
+        </div>
+    );
 
-                    {/* Post Content */}
-                    <div className="mb-8">
-                        {post ? (
-                            <div className="relative">
-                                <Post key={post.id} mpost={post} isSingle={true} />
-                                <div className="absolute -top-4 -right-4">
-                                    <div className="relative">
-                                        <div className="absolute inset-0 bg-primary/20 rounded-full animate-ping"></div>
-                                        <div className="relative bg-white p-2 rounded-full shadow-lg">
-                                            <Heart className="w-6 h-6 text-primary" fill="#af47d2" />
-                                        </div>
-                                    </div>
+    return (
+        <div className="min-h-screen">
+            <div className="mx-auto flex max-w-[984px] items-start justify-center gap-8">
+                <main className="w-full min-w-0 max-w-[620px] pb-32 lg:pb-10">
+                    <BackNav
+                        title="Post details"
+                        right={
+                            <>
+                                <button onClick={handleShare} aria-label="Share post" className="grid h-10 w-10 place-items-center rounded-full border border-[#e9e9ec] bg-white text-[#5e5668] hover:border-[#120a16]">
+                                    <Share2 className="h-5 w-5" />
+                                </button>
+                                <button onClick={handleReport} aria-label="Report post" title="Report" className="hidden h-10 w-10 place-items-center rounded-full border border-[#e9e9ec] bg-white text-[#5e5668] hover:border-[#120a16] sm:grid">
+                                    <Flag className="h-5 w-5" />
+                                </button>
+                            </>
+                        }
+                    />
+
+                    {post ? (
+                        <Post key={post.id} mpost={post} isSingle={true} />
+                    ) : (
+                        <div className="rounded-[24px] border border-[#e9e9ec] bg-white p-8 text-center">
+                            <div className="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-full bg-[#f5f5f7]">
+                                <MessageCircle className="h-8 w-8 text-[#8e8496]" />
+                            </div>
+                            <h3 className="text-[18px] font-bold text-[#120a16]">Loading post...</h3>
+                            <p className="text-[#8e8496]">Fetching the latest content</p>
+                        </div>
+                    )}
+
+                    {/* Comments */}
+                    <section className="rounded-[24px] border border-[#e9e9ec] bg-white p-4 sm:p-5">
+                        <div className="flex items-center gap-2.5">
+                            <MessageCircle className="h-5 w-5 text-[#120a16]" />
+                            <h2 className="text-[19px] font-bold tracking-[-0.01em] text-[#120a16]">Comments</h2>
+                            <span className="rounded-full bg-[#f2f2f4] px-2.5 py-0.5 text-[12px] font-semibold text-[#120a16]">{comments.length}</span>
+                        </div>
+
+                        <div className="mt-4 hidden lg:block">{composer}</div>
+
+                        {comments.length === 0 ? (
+                            <div className="py-12 text-center">
+                                <div className="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-full bg-[#f5f5f7]">
+                                    <Users className="h-8 w-8 text-[#8e8496]" />
                                 </div>
+                                <h3 className="text-[17px] font-bold text-[#120a16]">No comments yet</h3>
+                                <p className="mt-1 text-[#8e8496]">Be the first to share your thoughts!</p>
                             </div>
                         ) : (
-                            <div className="border border-[#eee3f2] bg-white p-8 text-center rounded-2xl">
-                                <div className="mx-auto mb-4 grid h-20 w-20 place-items-center rounded-full bg-[#912fb1]/5">
-                                    <MessageCircle className="w-10 h-10 text-gray-400" />
-                                </div>
-                                <h3 className="text-xl font-semibold text-gray-700 mb-2">Loading post...</h3>
-                                <p className="text-gray-500">Fetching the latest content</p>
+                            <div className="mt-4 space-y-3.5">
+                                {comments.map((comment) => (
+                                    <Comment key={comment.id} comment={comment} />
+                                ))}
+                                <div ref={commentsEndRef} />
                             </div>
                         )}
-                    </div>
-
-                    {/* Comment Input */}
-                    <div className="mb-8 border border-[#eee3f2] bg-white p-6 rounded-2xl">
-                        <div className="flex items-center justify-between mb-4">
-                            <h2 className="text-xl font-bold text-gray-900 flex items-center space-x-2">
-                                <MessageCircle className="w-6 h-6 text-primary" />
-                                <span>Add a Comment</span>
-                            </h2>
-                            <span className="text-sm text-gray-500">{newComment.length}/500</span>
-                        </div>
-                        
-                        <div className="relative mb-4">
-                            <TextArea 
-                                rows={3} 
-                                value={newComment} 
-                                onChange={handleTextChange}
-                                placeholder="Share your thoughts..."
-                                maxLength={500}
-                                className="w-full border-2 border-gray-200 focus:border-primary rounded-xl p-4 pr-12"
-                            />
-                            <div className="absolute bottom-3 right-3">
-                                <div className="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
-                            </div>
-                        </div>
-                        
-                        <div className="flex justify-between items-center">
-                            <div className="flex items-center space-x-2">
-                                <button 
-                                    onClick={() => setNewComment('')}
-                                    className="px-4 py-2 text-gray-600 hover:text-gray-900 font-medium text-sm transition-colors"
-                                >
-                                    Clear
-                                </button>
-                            </div>
-                            
-                            <AppButton
-                                size="md"
-                                onClick={handleAddComment}
-                                loading={isCommentLoading}
-                            >
-                                <Send className="w-5 h-5 mr-2" />
-                                Post Comment
-                            </AppButton>
-                        </div>
-                    </div>
-
-                    {/* Comments Section */}
-                    <div className="overflow-hidden rounded-[24px] border border-[#eee3f2] bg-white">
-                        <div className="p-6 border-b border-gray-100">
-                            <div className="flex items-center justify-between">
-                                <h2 className="text-xl font-bold text-gray-900 flex items-center space-x-3">
-                                    <div className="relative">
-                                        <MessageCircle className="w-6 h-6 text-primary" />
-                                        <div className="absolute -top-1 -right-1 w-4 h-4 bg-primary text-white text-xs rounded-full flex items-center justify-center">
-                                            {comments.length}
-                                        </div>
-                                    </div>
-                                    <span>Comments</span>
-                                </h2>
-                                
-                                <div className="flex items-center space-x-2">
-                                    <button 
-                                        onClick={handleReport}
-                                        className="p-2 hover:bg-gray-100 rounded-full transition-colors"
-                                        title="Report"
-                                    >
-                                        <Flag className="w-5 h-5 text-gray-400 hover:text-red-500" />
-                                    </button>
-                                    
-                                    <button className="p-2 hover:bg-gray-100 rounded-full transition-colors">
-                                        <MoreVertical className="w-5 h-5 text-gray-400" />
-                                    </button>
-                                </div>
-                            </div>
-                            
-                            {comments.length === 0 ? (
-                                <div className="text-center py-12">
-                                    <div className="w-24 h-24 mx-auto mb-4 bg-gradient-to-r from-gray-100 to-gray-200 rounded-full flex items-center justify-center">
-                                        <Users className="w-12 h-12 text-gray-400" />
-                                    </div>
-                                    <h3 className="text-lg font-semibold text-gray-700 mb-2">No comments yet</h3>
-                                    <p className="text-gray-500 mb-6">Be the first to share your thoughts!</p>
-                                </div>
-                            ) : (
-                                <div className="mt-6 space-y-6">
-                                    {comments.map((comment, index) => (
-                                        <div
-                                            key={comment.id}
-                                        >
-                                            <Comment key={comment.id} comment={comment} isLatest={index === 0} />
-                                        </div>
-                                    ))}
-                                    <div ref={commentsEndRef} />
-                                </div>
-                            )}
-                        </div>
-                    </div>
-
-                    {/* Floating Actions */}
-                    <div className="fixed bottom-28 right-5 z-30 flex flex-col gap-3 sm:right-8 lg:bottom-8">
-                        <button 
-                            onClick={handleShare}
-                            className="bg-white p-4 shadow-xl transition-all duration-300 hover:shadow-2xl group"
-                        >
-                            <Share2 className="w-6 h-6 text-gray-600 group-hover:text-primary transition-colors" />
-                        </button>
-                        
-                     
-                    </div>
+                    </section>
                 </main>
+
+                {/* Right rail: author */}
+                {post && (
+                    <aside className="sticky top-6 hidden w-[300px] shrink-0 xl:block">
+                        <div className="flex flex-col items-center rounded-[24px] border border-[#e9e9ec] bg-white p-6 text-center">
+                            <Avatar src={post.profile_image} name={post.name || post.user_name} size={72} />
+                            <p className="mt-3 text-[18px] font-bold tracking-[-0.01em]">{post.name || post.user_name}</p>
+                            <p className="text-[14px] text-[#8e8496]">@{post.user_name}</p>
+                            <button
+                                type="button"
+                                onClick={() => navigate(`/user_profile/${post.user_name}`)}
+                                className="mt-4 w-full rounded-full border border-[#120a16] py-3 text-[15px] font-semibold transition-colors hover:bg-[#f5f5f7]"
+                            >
+                                View profile
+                            </button>
+                        </div>
+                    </aside>
+                )}
             </div>
+
+            {/* Mobile sticky composer (sits above the bottom tab bar) */}
+            <div className="fixed inset-x-0 bottom-[72px] z-30 border-t border-[#e9e9ec] bg-white px-3 py-3 lg:hidden">{composer}</div>
+        </div>
     );
 };
 
 interface CommentProps {
     comment: Comment;
-    isLatest?: boolean;
 }
 
-const Comment: React.FC<CommentProps> = ({ comment, isLatest = false }) => {
-    // const [isLiked, setIsLiked] = useState<boolean>(false);
-    // const [likeCount, setLikeCount] = useState<number>(0);
-
+const Comment: React.FC<CommentProps> = ({ comment }) => {
     return (
-        <div className={`bg-[#fbf5fc] p-5 transition-colors hover:bg-[#af47d2]/15 ${isLatest ? 'border-l-4 border-primary' : ''}`}>
-            <div className="flex items-start justify-between mb-3">
-                <div className="flex items-center space-x-3">
-                    <div className="relative">
-                        <div className="w-10 h-10 rounded-full bg-[#912fb1] flex items-center justify-center text-[#e9d0f1] font-bold">
-                            {comment.user_name.charAt(0).toUpperCase()}
-                        </div>
-                        {isLatest && (
-                            <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white"></div>
-                        )}
-                    </div>
-                    <div>
-                        <div className="flex items-center space-x-2">
-                            <h4 className="font-bold text-gray-900">@{comment.user_name}</h4>
-                            {isLatest && (
-                                <span className="px-2 py-0.5 bg-gradient-to-r from-green-100 to-emerald-100 text-green-700 text-xs font-semibold rounded-full">
-                                    Latest
-                                </span>
-                            )}
-                        </div>
-                        <div className="flex items-center space-x-2 text-sm text-gray-500">
-                            <RelativeTime date={comment.created_at} />
-                            <span>•</span>
-                            <span>Just now</span>
-                        </div>
-                    </div>
+        <div className="flex items-start gap-3">
+            <Avatar name={comment.user_name} size={36} />
+            <div className="min-w-0 flex-1 rounded-[18px] rounded-tl-md bg-[#f5f5f7] px-4 py-3">
+                <div className="flex items-center gap-2">
+                    <h4 className="truncate text-[14px] font-bold text-[#120a16]">@{comment.user_name}</h4>
+                    <span className="shrink-0 text-[13px] text-[#8e8496]">
+                        · <RelativeTime date={comment.created_at} />
+                    </span>
                 </div>
-                
-                <div className="flex items-center space-x-2">
-                  
-                    
-                    <button className="p-2 hover:bg-gray-200 rounded-full transition-colors">
-                        <MoreVertical className="w-5 h-5 text-gray-400" />
-                    </button>
-                </div>
-            </div>
-            
-            <div className="pl-12">
-                <p className="text-gray-800 leading-relaxed whitespace-pre-line">
+                <p className="mt-1 whitespace-pre-line text-[15px] leading-[1.5] text-[#120a16]">
                     <LinkifiedText text={comment.text} />
                 </p>
                 <LinkPreview text={comment.text} variant="comment" />
-                
-                <div className="flex items-center space-x-4 mt-4 pt-4 border-t border-gray-200">
-            
-                    <button className="text-sm text-gray-500 hover:text-gray-700 font-medium transition-colors">
-                        Share
-                    </button>
-                    <button className="text-sm text-gray-500 hover:text-gray-700 font-medium transition-colors">
-                        Report
-                    </button>
-                </div>
             </div>
         </div>
     );

@@ -3,6 +3,7 @@ import {
   Home,
   MessageSquareText,
   MessagesSquare,
+  Plus,
   ShieldCheck,
   User,
   Wallet,
@@ -12,7 +13,9 @@ import { useAuthStore } from '../../features/auth/useAuthStore.ts'
 import { isAdminToken } from '../../features/membership/membershipUtils.ts'
 import { useChatStore } from '../../features/chats/useChatStore.ts'
 import { useGroupStore } from '../../features/groups/useGroupStore.ts'
-import vhennusLogo from '../../assets/vlogosm.png'
+import Logo from './Logo.tsx'
+import Avatar from './Avatar.tsx'
+import { useMySummary } from '../useMySummary.ts'
 
 const NAV_ITEMS = [
   { route: '/home/feeds', label: 'Feed', icon: Home },
@@ -23,6 +26,7 @@ const NAV_ITEMS = [
   { route: '/home/menu', label: 'Menu', icon: AlignJustify },
 ]
 
+/** Desktop sidebar. Sticky at full viewport height: only the page content scrolls. */
 export default function AppSideNav() {
   const location = useLocation()
   const navigate = useNavigate()
@@ -30,87 +34,102 @@ export default function AppSideNav() {
   const isAdmin = isAdminToken(token)
   const unreadTotal = useChatStore((s) => s.unreadTotal)
   const groupUnread = useGroupStore((s) => s.unreadTotal)
-  const shellClassName = [
-    'sticky top-0 hidden h-screen w-64 shrink-0 flex-col',
-    'border-r border-[#eee3f2] bg-white text-[#130b16] lg:flex',
-  ].join(' ')
+  const me = useMySummary()
+
+  const isActive = (route: string) =>
+    location.pathname === route ||
+    location.pathname.startsWith(`${route}/`) ||
+    (route === '/home/chats' && location.pathname.startsWith('/chat/')) ||
+    (route === '/myprofile' &&
+      ['/editprofile', '/my_friends', '/my_friend_requests', '/find_friends'].some((p) =>
+        location.pathname.startsWith(p),
+      ))
 
   return (
-    <aside className={shellClassName}>
-      <button
-        type="button"
-        onClick={() => navigate('/home/feeds')}
-        className="flex items-center gap-3 px-7 pb-8 pt-8 text-left"
-        aria-label="Vhennus feed"
-      >
-        <img src={vhennusLogo} alt="" className="h-[22px] w-auto" />
-        <span className="text-[20px] font-medium tracking-[-0.02em]">Vhennus</span>
-      </button>
+    <aside className="sticky top-0 hidden h-screen w-[264px] shrink-0 flex-col justify-between border-r border-[#e9e9ec] bg-white px-6 py-7 text-[#120a16] lg:flex">
+      <div className="flex flex-col gap-7">
+        <button
+          type="button"
+          onClick={() => navigate('/home/feeds')}
+          className="flex items-center text-left"
+          aria-label="Vhennus feed"
+        >
+          <Logo />
+        </button>
 
-      <nav className="flex-1 space-y-1 px-4">
-        {NAV_ITEMS.map(({ route, label, icon: Icon, disabled }) => {
-          const isActive =
-            location.pathname === route ||
-            location.pathname.startsWith(`${route}/`)
-          const showBadge =
-            (route === '/home/chats' && unreadTotal > 0) ||
-            (route === '/home/groups' && groupUnread > 0)
-          const badgeCount = route === '/home/chats' ? unreadTotal : groupUnread
-          return (
-            <button
-              key={route}
-              type="button"
-              onClick={() => {
-                if (!disabled) navigate(route)
-              }}
-              disabled={disabled}
-              title={disabled ? 'Coming soon' : label}
-              className={[
-                'flex w-full items-center gap-3 rounded-full px-4 py-3 text-left text-[15px] transition-colors',
-                disabled
-                  ? 'cursor-not-allowed opacity-50'
-                  : isActive
-                    ? 'bg-[#fbf5fc] font-medium text-[#912fb1]'
-                    : 'text-[#685a6d] hover:bg-[#fbf5fc] hover:text-[#130b16]',
-              ].join(' ')}
-            >
-              <span className="relative">
-                <Icon className="h-5 w-5" strokeWidth={isActive ? 2 : 1.6} />
-                {showBadge && (
-                  <span className="absolute -right-2 -top-2 grid h-5 min-w-5 place-items-center rounded-full bg-[#af47d2] px-1 text-[11px] font-semibold text-white">
+        <nav className="flex flex-col gap-1">
+          {NAV_ITEMS.map(({ route, label, icon: Icon, disabled }) => {
+            const active = isActive(route)
+            const badgeCount = route === '/home/chats' ? unreadTotal : route === '/home/groups' ? groupUnread : 0
+            return (
+              <button
+                key={route}
+                type="button"
+                onClick={() => {
+                  if (!disabled) navigate(route)
+                }}
+                disabled={disabled}
+                title={disabled ? 'Coming soon' : label}
+                className={[
+                  'flex w-full items-center gap-3.5 rounded-[14px] px-3.5 py-3 text-left text-[16px] transition-colors',
+                  disabled
+                    ? 'cursor-not-allowed text-[#b5adbc]'
+                    : active
+                      ? 'bg-[#f2f2f4] font-bold text-[#120a16]'
+                      : 'font-medium text-[#120a16] hover:bg-[#f5f5f7]',
+                ].join(' ')}
+              >
+                <Icon
+                  className={['h-[22px] w-[22px]', active ? 'text-[#6e1fa3]' : disabled ? '' : 'text-[#5e5668]'].join(' ')}
+                  strokeWidth={2}
+                />
+                <span className="flex-1">{label}</span>
+                {badgeCount > 0 && (
+                  <span className="grid h-5 min-w-5 place-items-center rounded-full bg-[#6e1fa3] px-1.5 text-[11px] font-bold text-white">
                     {badgeCount > 99 ? '99+' : badgeCount}
                   </span>
                 )}
-              </span>
-              {label}
-              {disabled && (
-                <span className="ml-auto rounded-full bg-[#fbf5fc] px-2.5 py-0.5 text-[11px] font-medium text-[#af47d2]">
-                  Soon
-                </span>
-              )}
-            </button>
-          )
-        })}
-      </nav>
+                {disabled && (
+                  <span className="rounded-full bg-[#f2f2f4] px-2 py-0.5 text-[11px] font-semibold text-[#120a16]">
+                    Soon
+                  </span>
+                )}
+              </button>
+            )
+          })}
+        </nav>
 
-      {isAdmin && (
-        <div className="px-4 pb-2">
+        <button
+          type="button"
+          onClick={() => navigate('/home/feeds/create-post')}
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#6e1fa3] px-5 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-[#5b1a8a]"
+        >
+          Create post <Plus className="h-4 w-4" />
+        </button>
+
+        {isAdmin && (
           <button
             type="button"
             onClick={() => window.open('/admin', '_blank', 'noopener')}
-            className="flex w-full items-center gap-3 rounded-full border border-[#eee3f2] px-4 py-3 text-left text-[15px] text-[#912fb1] transition-colors hover:border-[#912fb1]"
+            className="flex w-full items-center gap-3 rounded-[14px] border border-[#e9e9ec] px-3.5 py-3 text-left text-[15px] font-medium text-[#120a16] transition-colors hover:border-[#120a16]"
           >
-            <ShieldCheck className="h-5 w-5" strokeWidth={1.6} />
+            <ShieldCheck className="h-5 w-5 text-[#5e5668]" strokeWidth={2} />
             Admin
           </button>
-        </div>
-      )}
+        )}
+      </div>
 
-      <p className="px-7 py-7 text-[13px] leading-[1.5] text-[#85758a]">
-        One digital planet.
-        <br />
-        Endless possibilities.
-      </p>
+      <button
+        type="button"
+        onClick={() => navigate('/myprofile')}
+        className="flex items-center gap-3 rounded-2xl bg-[#f5f5f7] p-3 text-left transition-colors hover:bg-[#eeeef1]"
+      >
+        <Avatar src={me.image} name={me.name || me.userName} size={40} />
+        <span className="min-w-0">
+          <span className="block truncate text-[14px] font-bold">{me.name || me.userName}</span>
+          <span className="block truncate text-[13px] text-[#8e8496]">@{me.userName}</span>
+        </span>
+      </button>
     </aside>
   )
 }

@@ -169,12 +169,12 @@ const AdminQuestionsPage: React.FC = () => {
       </AppButton>
 
       {loading ? (
-        <div className="flex items-center justify-center gap-2 py-16 text-[#685a6d]">
+        <div className="flex items-center justify-center gap-2 py-16 text-[#5e5668]">
           <Loader2 className="h-5 w-5 animate-spin" />
           Loading questions…
         </div>
       ) : questions.length === 0 ? (
-        <AppCard className="mt-4 p-6 text-center text-[#685a6d]">
+        <AppCard className="mt-4 p-6 text-center text-[#5e5668]">
           No questions yet. Add the first one.
         </AppCard>
       ) : (
@@ -182,8 +182,8 @@ const AdminQuestionsPage: React.FC = () => {
           {questions.map((question, qi) => (
             <AppCard key={question.id} className="p-4">
               <div className="flex items-start justify-between gap-3">
-                <p className="whitespace-pre-wrap break-words text-left font-medium text-[#130b16]">
-                  <span className="mr-2 font-medium text-xs text-[#af47d2]">
+                <p className="whitespace-pre-wrap break-words text-left font-medium text-[#120a16]">
+                  <span className="mr-2 font-medium text-xs text-[#6e1fa3]">
                     {qi + 1}
                   </span>
                   {question.question}
@@ -192,10 +192,10 @@ const AdminQuestionsPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => openEdit(question)}
-                    className="rounded-md p-1.5 hover:bg-[#912fb1]/5"
+                    className="rounded-md p-1.5 hover:bg-[#6e1fa3]/5"
                     aria-label="Edit question"
                   >
-                    <Pencil className="h-4 w-4 text-[#130b16]" />
+                    <Pencil className="h-4 w-4 text-[#120a16]" />
                   </button>
                   <button
                     type="button"
@@ -205,9 +205,9 @@ const AdminQuestionsPage: React.FC = () => {
                     aria-label="Delete question"
                   >
                     {deletingId === question.id ? (
-                      <Loader2 className="h-4 w-4 animate-spin text-[#af47d2]" />
+                      <Loader2 className="h-4 w-4 animate-spin text-[#6e1fa3]" />
                     ) : (
-                      <Trash2 className="h-4 w-4 text-[#af47d2]" />
+                      <Trash2 className="h-4 w-4 text-[#6e1fa3]" />
                     )}
                   </button>
                 </div>
@@ -216,12 +216,12 @@ const AdminQuestionsPage: React.FC = () => {
                 {question.options.map((option) => (
                   <p
                     key={option.id}
-                    className="flex items-start gap-2 text-left text-sm text-[#685a6d]"
+                    className="flex items-start gap-2 text-left text-sm text-[#5e5668]"
                   >
                     {option.is_correct ? (
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-green-600" />
                     ) : (
-                      <span className="mt-0.5 h-4 w-4 shrink-0 rounded-full border border-[#685a6d]/40" />
+                      <span className="mt-0.5 h-4 w-4 shrink-0 rounded-full border border-[#5e5668]/40" />
                     )}
                     <span className="whitespace-pre-wrap break-words text-left">
                       {option.option_text}
@@ -247,7 +247,7 @@ const AdminQuestionsPage: React.FC = () => {
       >
         <div className="space-y-4">
           <div>
-            <label className="mb-2 block text-left text-sm font-medium text-[#130b16]">
+            <label className="mb-2 block text-left text-sm font-medium text-[#120a16]">
               Question
             </label>
             <textarea
@@ -257,11 +257,11 @@ const AdminQuestionsPage: React.FC = () => {
               }
               placeholder="Enter the full question text"
               rows={4}
-              className="block min-h-[7rem] w-full rounded-xl border border-[#eee3f2] bg-white px-3 py-2 text-[15px] leading-[1.7] text-[#130b16] focus:border-[#af47d2] focus:outline-none"
+              className="block min-h-[7rem] w-full rounded-xl border border-[#e9e9ec] bg-white px-3 py-2 text-[15px] leading-[1.7] text-[#120a16] focus:border-[#6e1fa3] focus:outline-none"
             />
           </div>
           <div>
-            <p className="mb-2 text-left text-sm font-medium text-[#130b16]">
+            <p className="mb-2 text-left text-sm font-medium text-[#120a16]">
               Options (select the correct one)
             </p>
             <div className="space-y-2">
@@ -276,7 +276,7 @@ const AdminQuestionsPage: React.FC = () => {
                     {option.is_correct ? (
                       <CheckCircle2 className="h-5 w-5 text-green-600" />
                     ) : (
-                      <span className="block h-5 w-5 rounded-full border border-[#685a6d]/40" />
+                      <span className="block h-5 w-5 rounded-full border border-[#5e5668]/40" />
                     )}
                   </button>
                   <textarea
@@ -286,7 +286,7 @@ const AdminQuestionsPage: React.FC = () => {
                     }
                     placeholder={`Option ${i + 1}`}
                     rows={2}
-                    className="block min-h-[3rem] w-full min-w-0 flex-1 rounded-xl border border-[#eee3f2] bg-white px-3 py-2 text-[15px] leading-[1.6] text-[#130b16] focus:border-[#af47d2] focus:outline-none"
+                    className="block min-h-[3rem] w-full min-w-0 flex-1 rounded-xl border border-[#e9e9ec] bg-white px-3 py-2 text-[15px] leading-[1.6] text-[#120a16] focus:border-[#6e1fa3] focus:outline-none"
                   />
                   {form.options.length > 1 && (
                     <button
@@ -295,7 +295,7 @@ const AdminQuestionsPage: React.FC = () => {
                       className="shrink-0 rounded-md p-1.5 pt-2.5 hover:bg-red-50"
                       aria-label={`Remove option ${i + 1}`}
                     >
-                      <Trash2 className="h-4 w-4 text-[#af47d2]" />
+                      <Trash2 className="h-4 w-4 text-[#6e1fa3]" />
                     </button>
                   )}
                 </div>
@@ -304,7 +304,7 @@ const AdminQuestionsPage: React.FC = () => {
             <button
               type="button"
               onClick={addOption}
-              className="mt-2 text-sm font-medium text-[#af47d2] hover:text-[#130b16]"
+              className="mt-2 text-sm font-medium text-[#6e1fa3] hover:text-[#120a16]"
             >
               + Add option
             </button>

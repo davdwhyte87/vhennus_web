@@ -20,8 +20,8 @@ import type React from 'react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
-import AppCard from '../../../Shared/components/AppCard.tsx'
-import PageHeader from '../../../Shared/components/PageHeader.tsx'
+import Avatar from '../../../Shared/components/Avatar.tsx'
+import { useMySummary } from '../../../Shared/useMySummary.ts'
 import {
   isPwaInstalled,
   notificationPermission,
@@ -32,151 +32,86 @@ import {
 import { ensurePushToken } from '../../../Shared/firebase.ts'
 import { registerPushToken } from '../../notifications/api.ts'
 
+type IconType = React.ForwardRefExoticComponent<Omit<React.SVGProps<SVGSVGElement>, 'ref'>>
+
 const MenuPage: React.FC = () => {
   const navigate = useNavigate()
-  const logoutClassName = [
-    'mt-6 flex w-full items-center justify-center gap-3',
-    'border border-red-300 bg-white p-4 font-medium text-red-600 rounded-2xl',
-    'transition-colors hover:bg-red-50',
-  ].join(' ')
+  const me = useMySummary()
 
   return (
-    <div className="min-h-screen">
-      <div className="mx-5 mt-2 rounded-[28px] bg-[radial-gradient(120%_120%_at_100%_0%,#c578de_0%,transparent_55%),radial-gradient(120%_120%_at_0%_100%,#af47d2_0%,transparent_55%),linear-gradient(135deg,#912fb1,#3e164b)] px-6 pb-10 pt-10 text-left text-[#ffffff] sm:mx-8 sm:px-10">
-        <h1 className="mt-2 font-serif text-[clamp(30px,5vw,44px)] tracking-tight">
-          Menu
-        </h1>
-      </div>
+    <div className="mx-auto min-h-screen w-full max-w-[760px] px-4 pb-28 pt-5 lg:px-6 lg:pb-10 lg:pt-7">
+      <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#8e8496]">Account &amp; app</p>
+      <h1 className="text-[26px] font-bold tracking-[-0.03em] lg:text-[30px]">Menu</h1>
 
-      <main className="px-5 py-6 sm:px-8">
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <MenuItem
-            text="Wallet"
-            icon={Wallet}
-            page="/wallet"
-            description="Manage your balance"
-            disabled
-            disabledReason="Coming soon"
-          />
-          <MenuItem
-            text="Profile"
-            icon={User}
-            page="/myprofile"
-            description="Edit your profile"
-          />
-          <MenuItem
-            text="Membership"
-            icon={Medal}
-            page="/home/membership"
-            description="Become a member"
-          />
-          <MenuItem
-            text="Earnings"
-            icon={Bitcoin}
-            page="/earnings"
-            description="View your income"
-            disabled
-            disabledReason="Coming to web soon"
-          />
-          <MenuItem
-            text="Friends"
-            icon={Users}
-            page="/friends"
-            description="Manage connections"
-            disabled
-          />
-        </div>
+      {/* profile summary */}
+      <button
+        type="button"
+        onClick={() => navigate('/myprofile')}
+        className="mt-5 flex w-full items-center gap-4 rounded-[24px] border border-[#e9e9ec] bg-white p-4 text-left transition-colors hover:border-[#120a16] sm:p-5"
+      >
+        <Avatar src={me?.image} name={me?.name || me?.userName || 'You'} size={56} />
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[17px] font-bold">{me?.name || me?.userName || 'Your profile'}</span>
+          <span className="block truncate text-[14px] text-[#8e8496]">{me?.userName ? `@${me.userName} · ` : ''}View and edit profile</span>
+        </span>
+        <ChevronRight className="h-5 w-5 text-[#8e8496]" />
+      </button>
 
-        <div className="mt-6">
-          <PageHeader title="Preferences" />
-          <AppCard className="mt-3 p-0">
-            <div className="divide-y divide-[#eee3f2]/40">
-              <InstallAppMenuLink />
-              <MenuLink
-                text="Notifications"
-                icon={Bell}
-                page="/home/notifications"
-              />
-              <MenuLink
-                text="Privacy & Security"
-                icon={Shield}
-                page="/privacy"
-                disabled
-              />
-              <MenuLink
-                text="Payment Methods"
-                icon={CreditCard}
-                page="/payments"
-                disabled
-              />
-              <MenuLink
-                text="Statistics"
-                icon={BarChart}
-                page="/stats"
-                disabled
-              />
-            </div>
-          </AppCard>
-        </div>
+      <Section title="Your account">
+        <Tile text="Wallet" icon={Wallet} page="/wallet" description="Manage your balance" disabled disabledReason="Coming soon" />
+        <Tile text="Profile" icon={User} page="/myprofile" description="Edit your profile" />
+        <Tile text="Membership" icon={Medal} page="/home/membership" description="Become a member" />
+        <Tile text="Earnings" icon={Bitcoin} page="/earnings" description="View your income" disabled disabledReason="Coming to web soon" />
+        <Tile text="Friends" icon={Users} page="/friends" description="Manage connections" disabled disabledReason="Coming soon" />
+      </Section>
 
-        <div className="mt-6">
-          <PageHeader title="Support" />
-          <AppCard className="mt-3 p-0">
-            <div className="divide-y divide-[#eee3f2]/40">
-              <MenuLink
-                text="Help Center"
-                icon={HelpCircle}
-                page="#"
-                disabled
-              />
-              <MenuLink
-                text="Settings"
-                icon={Settings}
-                page="#"
-                disabled
-              />
-            </div>
-          </AppCard>
-        </div>
+      <Section title="Preferences">
+        <InstallAppMenuLink />
+        <Tile text="Notifications" icon={Bell} page="/home/notifications" description="Alerts and activity" />
+        <Tile text="Privacy & Security" icon={Shield} page="/privacy" description="Control your data" disabled disabledReason="Coming soon" />
+        <Tile text="Payment Methods" icon={CreditCard} page="/payments" description="Cards and accounts" disabled disabledReason="Coming soon" />
+        <Tile text="Statistics" icon={BarChart} page="/stats" description="Your activity" disabled disabledReason="Coming soon" />
+      </Section>
 
-        <button
-          type="button"
-          onClick={() => navigate('/logout')}
-          className={logoutClassName}
-        >
-          <LogOut className="h-5 w-5" />
-          Logout
-        </button>
+      <Section title="Support">
+        <Tile text="Help Center" icon={HelpCircle} page="#" description="FAQs and contact" disabled disabledReason="Coming soon" />
+        <Tile text="Settings" icon={Settings} page="#" description="App preferences" disabled disabledReason="Coming soon" />
+      </Section>
 
-        <p className="py-6 text-center text-sm text-[#685a6d]">
-          Version 2.4.1 • © 2025
-        </p>
-      </main>
+      <button
+        type="button"
+        onClick={() => navigate('/logout')}
+        className="mt-8 flex w-full items-center justify-center gap-2.5 rounded-full border border-[#f3c9c5] bg-white py-3.5 text-[15px] font-semibold text-[#d0342a] transition-colors hover:bg-[#fdf1f0]"
+      >
+        <LogOut className="h-5 w-5" />
+        Log out
+      </button>
+
+      <p className="pt-6 text-center text-[13px] text-[#8e8496]">Vhennus · Version 2.4.1 · © {new Date().getFullYear()}</p>
     </div>
   )
 }
 
-interface MenuItemProps {
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="mt-8">
+      <h2 className="mb-3 text-[13px] font-bold uppercase tracking-[0.06em] text-[#8e8496]">{title}</h2>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{children}</div>
+    </section>
+  )
+}
+
+interface TileProps {
   text: string
-  icon: React.ForwardRefExoticComponent<
-    Omit<React.SVGProps<SVGSVGElement>, 'ref'>
-  >
+  icon: IconType
   page: string
   description?: string
   disabled?: boolean
   disabledReason?: string
 }
 
-const MenuItem: React.FC<MenuItemProps> = ({
-  text,
-  icon: Icon,
-  page,
-  description,
-  disabled = false,
-  disabledReason,
-}) => {
+const Tile: React.FC<TileProps> = ({ text, icon: Icon, page, description, disabled = false, disabledReason }) => {
   const navigate = useNavigate()
-
   return (
     <button
       type="button"
@@ -185,34 +120,21 @@ const MenuItem: React.FC<MenuItemProps> = ({
       }}
       disabled={disabled}
       className={[
-        'flex flex-col items-center gap-3 border border-[#eee3f2] bg-white p-5 text-center transition-all rounded-2xl',
-        disabled
-          ? 'cursor-not-allowed opacity-60'
-          : 'hover:border-[#af47d2] active:scale-[0.98]',
+        'relative flex min-h-[148px] flex-col items-start gap-3 rounded-[20px] border bg-white p-4 text-left transition-all',
+        disabled ? 'cursor-not-allowed border-[#e9e9ec]' : 'border-[#e9e9ec] hover:border-[#120a16] active:scale-[0.98]',
       ].join(' ')}
     >
-      <span
-        className={[
-          'grid h-14 w-14 place-items-center rounded-2xl',
-          disabled ? 'bg-[#912fb1]/20 text-white' : 'bg-[#912fb1] text-[#e9d0f1]',
-        ].join(' ')}
-      >
-        <Icon className="h-7 w-7" />
+      <span className={`grid h-11 w-11 place-items-center rounded-[14px] ${disabled ? 'bg-[#f5f5f7] text-[#8e8496]' : 'bg-[#f4eefb] text-[#6e1fa3]'}`}>
+        <Icon className="h-[22px] w-[22px]" />
       </span>
-      <span>
-        <span className="block font-medium text-[#130b16]">{text}</span>
-        {description && (
-          <span className="mt-1 block text-sm text-[#685a6d]">
-            {description}
-          </span>
-        )}
+      {disabled && <Lock className="absolute right-4 top-4 h-4 w-4 text-[#8e8496]" />}
+      <span className="mt-auto">
+        <span className={`block text-[15px] font-bold ${disabled ? 'text-[#5e5668]' : 'text-[#120a16]'}`}>{text}</span>
+        {description && <span className="mt-0.5 block text-[13px] leading-snug text-[#8e8496]">{description}</span>}
         {disabled && disabledReason && (
-          <span className="mt-2 inline-block rounded-full bg-[#af47d2]/15 px-2.5 py-1 text-xs font-medium text-[#af47d2]">
-            {disabledReason}
-          </span>
+          <span className="mt-2 inline-block rounded-full bg-[#f2f2f4] px-2.5 py-0.5 text-[11px] font-semibold text-[#5e5668]">{disabledReason}</span>
         )}
       </span>
-      {disabled && <Lock className="h-4 w-4 text-[#685a6d]" />}
     </button>
   )
 }
@@ -290,100 +212,20 @@ const InstallAppMenuLink: React.FC = () => {
       type="button"
       onClick={handleClick}
       disabled={busy}
-      className="flex w-full items-center justify-between p-4 transition-colors hover:bg-[#fbf5fc] disabled:opacity-60"
+      className="flex w-full items-center gap-4 rounded-[20px] bg-[#f4eefb] bg-[radial-gradient(#d9c8ef_1px,transparent_1px)] p-4 text-left transition-colors [background-size:16px_16px] hover:bg-[#efe6f9] disabled:opacity-60 col-span-2 sm:col-span-3 sm:p-5"
     >
-      <span className="flex items-center gap-3">
-        <span className="grid h-9 w-9 place-items-center bg-[#912fb1] text-[#e9d0f1] rounded-2xl">
-          <Smartphone className="h-5 w-5" />
-        </span>
-        <span className="text-left">
-          <span className="block font-medium text-[#130b16]">Install App</span>
-          <span className="block text-xs font-medium text-[#af47d2]">{subtitle}</span>
-        </span>
+      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#6e1fa3] text-white">
+        <Smartphone className="h-6 w-6" />
       </span>
-      <span className="flex items-center gap-2">
-        {fullyDone ? (
-          <Check className="h-4 w-4 text-green-600" />
-        ) : (
-          <ChevronRight className="h-4 w-4 text-[#685a6d]" />
-        )}
+      <span className="min-w-0 flex-1">
+        <span className="block text-[16px] font-bold text-[#120a16]">Install the Vhennus app</span>
+        <span className="block text-[13px] text-[#5e5668]">{subtitle}</span>
       </span>
-    </button>
-  )
-}
-
-interface MenuLinkProps {  text: string
-  icon: React.ForwardRefExoticComponent<
-    Omit<React.SVGProps<SVGSVGElement>, 'ref'>
-  >
-  page: string
-  badge?: string
-  disabled?: boolean
-  disabledReason?: string
-}
-
-const MenuLink: React.FC<MenuLinkProps> = ({
-  text,
-  icon: Icon,
-  page,
-  badge,
-  disabled = false,
-  disabledReason,
-}) => {
-  const navigate = useNavigate()
-
-  return (
-    <button
-      type="button"
-      onClick={() => {
-        if (!disabled) navigate(page)
-      }}
-      disabled={disabled}
-      className={[
-        'flex w-full items-center justify-between p-4 transition-colors',
-        disabled ? 'cursor-not-allowed' : 'hover:bg-[#fbf5fc]',
-      ].join(' ')}
-    >
-      <span className="flex items-center gap-3">
-        <span
-          className={[
-            'grid h-9 w-9 place-items-center',
-            disabled
-              ? 'bg-[#912fb1]/5 text-[#685a6d]'
-              : 'bg-[#912fb1] text-[#e9d0f1]',
-          ].join(' ')}
-        >
-          <Icon className="h-5 w-5" />
-        </span>
-        <span className="text-left">
-          <span
-            className={[
-              'block font-medium',
-              disabled ? 'text-[#685a6d]' : 'text-[#130b16]',
-            ].join(' ')}
-          >
-            {text}
-          </span>
-          {disabled && disabledReason && (
-            <span className="block text-xs font-medium text-[#af47d2]">
-              {disabledReason}
-            </span>
-          )}
-        </span>
-      </span>
-
-      <span className="flex items-center gap-2">
-        {badge && !disabled && (
-          <span className="bg-[#af47d2] px-2 py-0.5 text-xs font-medium text-white">
-            {badge}
-          </span>
-        )}
-        {disabled ? (
-          <Lock className="h-4 w-4 text-[#685a6d]" />
-        ) : (
-          <ChevronRight className="h-4 w-4 text-[#685a6d]" />
-        )}
-      </span>
+      {fullyDone ? (
+        <span className="grid h-9 w-9 place-items-center rounded-full bg-[#e8f6ef]"><Check className="h-4 w-4 text-[#1f8a5b]" /></span>
+      ) : (
+        <span className="hidden rounded-full bg-[#120a16] px-4 py-2 text-[13px] font-semibold text-white sm:inline">{installed ? 'Enable' : 'Install'}</span>
+      )}
     </button>
   )
 }

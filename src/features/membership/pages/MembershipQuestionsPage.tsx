@@ -217,7 +217,7 @@ const MembershipQuestionsPage: React.FC = () => {
   if (loading) {
     return (
       <div className="min-h-screen">
-        <div className="flex items-center justify-center gap-2 py-16 text-[#685a6d]">
+        <div className="flex items-center justify-center gap-2 py-16 text-[#5e5668]">
           <Loader2 className="h-5 w-5 animate-spin" />
           Loading questions…
         </div>
@@ -230,10 +230,10 @@ const MembershipQuestionsPage: React.FC = () => {
       <div className="min-h-screen">
         <main className="px-5 py-6 sm:px-8">
           <AppCard className="p-6 text-center">
-            <h2 className="font-serif text-2xl text-[#130b16]">
+            <h2 className="font-serif text-2xl text-[#120a16]">
               Applications paused
             </h2>
-            <p className="mt-2 text-[15px] text-[#685a6d]">
+            <p className="mt-2 text-[15px] text-[#5e5668]">
               Membership applications are currently paused. Please check back
               later.
             </p>
@@ -247,7 +247,7 @@ const MembershipQuestionsPage: React.FC = () => {
     return (
       <div className="min-h-screen">
         <main className="px-5 py-6 sm:px-8">
-          <AppCard className="p-6 text-center text-[#685a6d]">
+          <AppCard className="p-6 text-center text-[#5e5668]">
             No membership questions are available right now.
           </AppCard>
         </main>
@@ -266,18 +266,18 @@ const MembershipQuestionsPage: React.FC = () => {
   return (
     <div className="min-h-screen">
       <main className="px-5 py-6 sm:px-8">
-        <p className="font-medium text-[13px] text-[#af47d2]">
+        <p className="font-medium text-[13px] text-[#6e1fa3]">
           Question {index + 1} of {questions.length}
         </p>
-        <div className="mt-2 h-2 w-full bg-[#912fb1]/10">
+        <div className="mt-2 h-2 w-full bg-[#6e1fa3]/10">
           <div
-            className="h-full bg-[#af47d2] transition-all"
+            className="h-full bg-[#6e1fa3] transition-all"
             style={{ width: `${((index + 1) / questions.length) * 100}%` }}
           />
         </div>
 
         <AppCard className="mt-4 p-6">
-          <h2 className="whitespace-pre-wrap break-words text-left text-[17px] font-medium leading-[1.7] text-[#130b16]">
+          <h2 className="whitespace-pre-wrap break-words text-left text-[17px] font-medium leading-[1.7] text-[#120a16]">
             {current.question}
           </h2>
           <div className="mt-4 space-y-2">
@@ -291,21 +291,21 @@ const MembershipQuestionsPage: React.FC = () => {
                   className={[
                     'flex w-full items-start gap-3 rounded-2xl border p-4 text-left transition-colors',
                     active
-                      ? 'border-[#af47d2] bg-[#af47d2]/5'
-                      : 'border-[#eee3f2] bg-white hover:border-[#af47d2]',
+                      ? 'border-[#6e1fa3] bg-[#6e1fa3]/5'
+                      : 'border-[#e9e9ec] bg-white hover:border-[#6e1fa3]',
                   ].join(' ')}
                 >
                   <span
                     className={[
                       'mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border',
                       active
-                        ? 'border-[#af47d2] text-[#af47d2]'
-                        : 'border-[#685a6d] text-transparent',
+                        ? 'border-[#6e1fa3] text-[#6e1fa3]'
+                        : 'border-[#5e5668] text-transparent',
                     ].join(' ')}
                   >
                     <CheckCircle2 className="h-4 w-4" />
                   </span>
-                  <span className="whitespace-pre-wrap break-words text-left text-[15px] text-[#130b16]">
+                  <span className="whitespace-pre-wrap break-words text-left text-[15px] text-[#120a16]">
                     {option.option_text}
                   </span>
                 </button>
@@ -344,7 +344,7 @@ const MembershipQuestionsPage: React.FC = () => {
           )}
         </div>
         {requiredUnanswered > 0 && (
-          <p className="mt-3 text-center text-sm text-[#af47d2]">
+          <p className="mt-3 text-center text-sm text-[#6e1fa3]">
             {requiredUnanswered} required question
             {requiredUnanswered === 1 ? '' : 's'} still unanswered.
           </p>

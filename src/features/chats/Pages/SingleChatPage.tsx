@@ -7,14 +7,13 @@ import { type Chat, type ChatReplyPreview } from "../socket"
 import { useChatStore } from "../useChatStore"
 import axios from "axios"
 import { toast } from "react-toastify"
-import TextArea from "../../../Shared/components/TextArea"
+import Avatar from "../../../Shared/components/Avatar"
+import ChatListPane from "../Components/ChatListPane"
 import LinkifiedText from "../../../Shared/components/LinkifiedText"
 import LinkPreview from "../../../Shared/components/LinkPreview"
-import AppButton from "../../../Shared/components/Button"
 import formatISOTime from "../../../Shared/formatISOString"
 import { useAuthStore } from "../../auth/useAuthStore"
 
-const profileImage = (await import("../../../assets/profile2.png")).default
 
 const SingleChatPage: React.FC = () => {
     const [message, setMessage] = useState<string>("")
@@ -177,207 +176,164 @@ const SingleChatPage: React.FC = () => {
     }, {})
 
     const otherUserName = chatPair ? (authStore.authUserName === chatPair.user1 ? chatPair.user2 : chatPair.user1) : id || ""
-    const otherUserImage = chatPair ? (authStore.authUserName === chatPair.user1 ? chatPair.user2_image || profileImage : chatPair.user1_image || profileImage) : profileImage
+    const otherUserImage = chatPair ? (authStore.authUserName === chatPair.user1 ? chatPair.user2_image : chatPair.user1_image) || null : null
 
     return (
-        <div className="flex h-[100dvh] flex-col bg-gray-50 pb-20 lg:pb-0">
-            <style>{`
-                @keyframes fadeIn {
-                    from { opacity: 0; transform: translateY(10px); }
-                    to { opacity: 1; transform: translateY(0); }
-                }
-                .animate-fade-in { animation: fadeIn 0.2s ease-out forwards; }
-            `}</style>
+        <div className="flex h-[100dvh]">
+            {/* Desktop: conversation list stays visible on the left */}
+            <ChatListPane activeUserName={otherUserName} className="hidden w-[380px] shrink-0 border-r border-[#e9e9ec] lg:flex" />
 
-            {/* Clean Header */}
-            <header className="sticky top-0 z-10 bg-white border-b border-gray-200 px-4 py-3">
-                <div className="mx-auto flex w-full max-w-4xl items-center justify-between">
-                    <div className="flex items-center space-x-3">
-                        <button 
-                            onClick={() => navigate(-1)}
-                            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
-                        >
-                            <ArrowLeft className="w-5 h-5 text-gray-600" />
-                        </button>
-                        <div className="flex items-center space-x-3">
-                            <div className="relative">
-                                <img
-                                    src={otherUserImage}
-                                    className="w-10 h-10 rounded-full border border-gray-200 object-cover"
-                                    alt={otherUserName}
-                                />
-                                <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></div>
-                            </div>
-                            <div>
-                                <h2 className="font-semibold text-gray-900">{otherUserName}</h2>
-                                <p className="text-xs text-gray-500">Active recently</p>
-                            </div>
-                        </div>
-                    </div>
-                    <button className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
-                        <MoreVertical className="w-5 h-5 text-gray-600" />
-                    </button>
-                </div>
-            </header>
-
-            {/* Chat Messages Area */}
-            <main className="flex-1 overflow-hidden">
-                <div
-                    ref={scrollableContainerRef}
-                    className="mx-auto h-full w-full max-w-4xl overflow-y-auto scroll-smooth px-4 py-4"
-                >
-                    {/* Simple Welcome Message */}
-                    <div className="text-center mb-8 animate-fade-in">
-                        <div className="w-14 h-14 mx-auto mb-3 rounded-full border-2 border-gray-200 overflow-hidden">
-                            <img
-                                src={otherUserImage}
-                                className="w-full h-full object-cover"
-                                alt={otherUserName}
-                            />
-                        </div>
-                        <h3 className="font-semibold text-gray-900">{otherUserName}</h3>
-                        <p className="text-sm text-gray-500">
-                            Start your conversation here
-                        </p>
-                    </div>
-
-                    {/* Chat Messages */}
-                    {Object.entries(groupedMessages).map(([date, messages]) => (
-                        <div key={date} className="mb-6">
-                            {/* Date Separator */}
-                            <div className="flex items-center justify-center my-6">
-                                <div className="px-4 py-1 bg-gray-200 rounded-full">
-                                    <span className="text-xs font-medium text-gray-600">{date}</span>
-                                </div>
-                            </div>
-
-                            {/* Messages for this date */}
-                            {messages.map((chat, index) => {
-                                const isSender = authStore.authUserName == chat.sender
-                                const showTime = index === messages.length - 1 || 
-                                    messages[index + 1].sender !== chat.sender
-
-                                return (
-                                    <div
-                                        key={chat.id}
-                                        id={`chat-msg-${chat.id}`}
-                                        className={`flex mb-3 scroll-mt-24 ${isSender ? 'justify-end' : 'justify-start'}`}
-                                    >
-                                        <div className={`max-w-[85%] ${isSender ? 'ml-4' : 'mr-4'}`}>
-                                            <div
-                                                className={`px-4 py-3 transition-shadow ${isSender
-                                                        ? 'bg-[#912fb1] text-white'
-                                                        : 'bg-white text-gray-900 border border-[#eee3f2]'
-                                                    } ${flashId === chat.id ? 'ring-2 ring-[#af47d2]' : ''}`}
-                                            >
-                                                {chat.reply_to && (
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => scrollToChat(chat.reply_to!.id)}
-                                                        title="Jump to original message"
-                                                        className={`block w-full text-left border-l-2 px-2 py-1 mb-1 hover:opacity-80 ${isSender ? 'border-[#eee3f2] bg-white/10' : 'border-[#af47d2]/60 bg-black/5'}`}
-                                                    >
-                                                        <p className={`truncate text-[11px] font-medium ${isSender ? 'text-[#e9d0f1]' : 'text-gray-600'}`}>
-                                                            {chat.reply_to.sender === authStore.authUserName ? 'You' : chat.reply_to.sender}
-                                                        </p>
-                                                        <p className={`truncate text-xs ${isSender ? 'text-white/80' : 'text-gray-500'}`}>
-                                                            {chat.reply_to.message}
-                                                        </p>
-                                                    </button>
-                                                )}
-                                                <p className="text-sm leading-relaxed whitespace-pre-wrap break-words">
-                                                    <LinkifiedText
-                                                        text={chat.message}
-                                                        linkClassName={isSender ? "text-[#e9d0f1] underline decoration-[#af47d2]/50 underline-offset-2 break-all hover:text-white" : undefined}
-                                                    />
-                                                </p>
-                                                <LinkPreview text={chat.message} variant="chat" />
-                                            </div>
-
-                                            {showTime && (
-                                                <div className={`flex items-center mt-1 space-x-1 text-xs ${
-                                                    isSender ? 'justify-end text-gray-500' : 'text-gray-400'
-                                                }`}>
-                                                    <span>{formatISOTime(chat.updated_at)}</span>
-                                                    {isSender && (
-                                                        <CheckCheck className="w-3 h-3 ml-1 text-[#e9d0f1]" />
-                                                    )}
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => setReplyTarget(chat)}
-                                                        aria-label="Reply to this message"
-                                                        className="p-1 rounded-full hover:bg-gray-200 transition-colors"
-                                                    >
-                                                        <Reply className="w-3.5 h-3.5" />
-                                                    </button>
-                                                </div>
-                                            )}
-                                        </div>
-                                    </div>
-                                )
-                            })}
-                        </div>
-                    ))}
-                </div>
-            </main>
-
-            {/* Clean Message Input */}
-            <footer className="sticky bottom-0 bg-white border-t border-gray-200 p-4 safe-area-inset-bottom rounded-2xl">
-                <div className="mx-auto w-full max-w-4xl">
-                {replyTarget && (
-                    <div className="mb-2 flex items-center gap-2 border-l-2 border-[#af47d2] bg-gray-50 px-2 py-1.5">
-                        <div className="min-w-0 flex-1">
-                            <p className="truncate text-[11px] font-medium text-[#af47d2]">
-                                Replying to {replyTarget.sender === authStore.authUserName ? 'yourself' : replyTarget.sender}
-                            </p>
-                            <p className="truncate text-xs text-gray-500">{replyTarget.message}</p>
-                        </div>
-                        <button
-                            type="button"
-                            onClick={() => setReplyTarget(null)}
-                            aria-label="Cancel reply"
-                            className="p-1.5 hover:bg-gray-200 rounded-lg transition-colors flex-shrink-0"
-                        >
-                            <X className="w-4 h-4 text-gray-500" />
-                        </button>
-                    </div>
-                )}
-                <div className="flex items-center space-x-3">
-                    {/* Attachment Button */}
-                    <button className="p-2 hover:bg-gray-100 rounded-lg transition-colors flex-shrink-0">
-                        <Paperclip className="w-5 h-5 text-gray-500" />
-                    </button>
-
-                    {/* Image Button */}
-                    <button className="p-2 hover:bg-gray-100 rounded-lg transition-colors flex-shrink-0">
-                        <ImageIcon className="w-5 h-5 text-gray-500" />
-                    </button>
-
-                    {/* Message Input */}
-                    <div className="flex-1 rounded-3xl bg-[#fbf5fc] border border-[#eee3f2] px-1 focus-within:border-[#af47d2] transition-colors">
-                        <TextArea
-                            name="message"
-                            value={message}
-                            onChange={handleMessageChange}
-                            onKeyDown={handleKeyPress}
-                            rows={1}
-                            placeholder="Type a message..."
-                            className="w-full bg-transparent border-0 focus:ring-0 resize-none min-h-[46px] max-h-32 py-3 px-4 text-gray-900 placeholder-gray-500"
-                        />
-                    </div>
-
-                    {/* Send Button */}
-                    <AppButton
-                        onClick={handleSend}
-                        size="sm"
-                        disabled={!message.trim()}
-                        className="w-11 h-11"
+            <div className="flex min-w-0 flex-1 flex-col bg-white pb-[72px] lg:pb-0">
+                {/* Header */}
+                <header className="flex items-center gap-3 border-b border-[#e9e9ec] bg-white px-3 py-3 sm:px-6">
+                    <button
+                        onClick={() => navigate(-1)}
+                        aria-label="Back"
+                        className="grid h-10 w-10 place-items-center rounded-full text-[#120a16] hover:bg-[#f5f5f7] lg:hidden"
                     >
-                        <Send className="w-5 h-5 text-white" />
-                    </AppButton>
-                </div>
-                </div>
-            </footer>
+                        <ArrowLeft className="h-[22px] w-[22px]" />
+                    </button>
+                    <button type="button" onClick={() => navigate(`/user_profile/${otherUserName}`)} className="flex min-w-0 flex-1 items-center gap-3 text-left">
+                        <span className="relative">
+                            <Avatar src={otherUserImage} name={otherUserName} size={44} />
+                            <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-[#22c55e]" />
+                        </span>
+                        <span className="min-w-0">
+                            <span className="block truncate text-[16px] font-bold text-[#120a16]">{otherUserName}</span>
+                            <span className="block text-[13px] text-[#8e8496]">Active recently</span>
+                        </span>
+                    </button>
+                    <button aria-label="More" className="grid h-10 w-10 place-items-center rounded-full text-[#5e5668] hover:bg-[#f5f5f7]">
+                        <MoreVertical className="h-5 w-5" />
+                    </button>
+                </header>
+
+                {/* Messages */}
+                <main className="min-h-0 flex-1">
+                    <div ref={scrollableContainerRef} className="h-full overflow-y-auto scroll-smooth px-3.5 py-5 sm:px-8">
+                        <div className="mx-auto flex max-w-3xl flex-col">
+                            <div className="mb-6 flex flex-col items-center text-center">
+                                <Avatar src={otherUserImage} name={otherUserName} size={56} />
+                                <h3 className="mt-2 text-[16px] font-bold text-[#120a16]">{otherUserName}</h3>
+                                <p className="text-[13px] text-[#8e8496]">Start your conversation here</p>
+                            </div>
+
+                            {Object.entries(groupedMessages).map(([date, messages]) => (
+                                <div key={date} className="mb-4">
+                                    <div className="my-4 flex justify-center">
+                                        <span className="rounded-full bg-[#f2f2f4] px-3 py-1 text-[12px] font-semibold text-[#5e5668]">{date}</span>
+                                    </div>
+
+                                    {messages.map((chat, index) => {
+                                        const isSender = authStore.authUserName == chat.sender
+                                        const showTime = index === messages.length - 1 || messages[index + 1].sender !== chat.sender
+
+                                        return (
+                                            <div
+                                                key={chat.id}
+                                                id={`chat-msg-${chat.id}`}
+                                                className={`group mb-2.5 flex scroll-mt-24 items-end gap-2 ${isSender ? 'flex-row-reverse' : ''}`}
+                                            >
+                                                <div className={`flex min-w-0 max-w-[calc(100%-44px)] flex-col sm:max-w-[70%] ${isSender ? 'items-end' : 'items-start'}`}>
+                                                    <div
+                                                        className={[
+                                                            'rounded-[20px] px-3.5 py-2.5 transition-shadow',
+                                                            isSender ? 'rounded-br-md bg-[#6e1fa3] text-white' : 'rounded-bl-md bg-[#f2f2f4] text-[#120a16]',
+                                                            flashId === chat.id ? 'ring-2 ring-[#120a16]/40' : '',
+                                                        ].join(' ')}
+                                                    >
+                                                        {chat.reply_to && (
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => scrollToChat(chat.reply_to!.id)}
+                                                                title="Jump to original message"
+                                                                className={`mb-1.5 block w-full rounded-[10px] border-l-[3px] px-2.5 py-1.5 text-left hover:opacity-90 ${isSender ? 'border-white bg-white/15' : 'border-[#6e1fa3] bg-white'}`}
+                                                            >
+                                                                <p className={`truncate text-[12px] font-semibold ${isSender ? 'text-white' : 'text-[#6e1fa3]'}`}>
+                                                                    {chat.reply_to.sender === authStore.authUserName ? 'You' : chat.reply_to.sender}
+                                                                </p>
+                                                                <p className={`truncate text-[13px] ${isSender ? 'text-white/85' : 'text-[#5e5668]'}`}>{chat.reply_to.message}</p>
+                                                            </button>
+                                                        )}
+                                                        <p className="whitespace-pre-wrap break-words text-[15px] leading-[1.45]">
+                                                            <LinkifiedText
+                                                                text={chat.message}
+                                                                linkClassName={isSender ? 'text-white underline underline-offset-2 break-all' : undefined}
+                                                            />
+                                                        </p>
+                                                        <LinkPreview text={chat.message} variant="chat" />
+                                                    </div>
+                                                    {showTime && (
+                                                        <div className={`mt-1 flex items-center gap-1 text-[11px] text-[#8e8496] ${isSender ? 'justify-end' : ''}`}>
+                                                            <span>{formatISOTime(chat.updated_at)}</span>
+                                                            {isSender && <CheckCheck className="h-3.5 w-3.5 text-[#6e1fa3]" />}
+                                                        </div>
+                                                    )}
+                                                </div>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setReplyTarget(chat)}
+                                                    aria-label="Reply to this message"
+                                                    className="mb-5 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-[#e9e9ec] bg-white text-[#5e5668] opacity-0 transition-opacity focus:opacity-100 group-hover:opacity-100 max-lg:opacity-60"
+                                                >
+                                                    <Reply className="h-3.5 w-3.5" />
+                                                </button>
+                                            </div>
+                                        )
+                                    })}
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </main>
+
+                {/* Composer */}
+                <footer className="border-t border-[#e9e9ec] bg-white px-3 pb-3 pt-3 sm:px-6 sm:pb-4">
+                    <div className="mx-auto max-w-3xl">
+                        {replyTarget && (
+                            <div className="mb-2.5 flex items-center gap-2.5 rounded-xl border-l-[3px] border-[#6e1fa3] bg-[#f5f5f7] px-3 py-2">
+                                <Reply className="h-4 w-4 shrink-0 text-[#6e1fa3]" />
+                                <div className="min-w-0 flex-1">
+                                    <p className="truncate text-[12px] font-semibold text-[#6e1fa3]">
+                                        Replying to {replyTarget.sender === authStore.authUserName ? 'yourself' : replyTarget.sender}
+                                    </p>
+                                    <p className="truncate text-[13px] text-[#5e5668]">{replyTarget.message}</p>
+                                </div>
+                                <button type="button" onClick={() => setReplyTarget(null)} aria-label="Cancel reply" className="grid h-8 w-8 place-items-center rounded-full text-[#8e8496] hover:bg-white">
+                                    <X className="h-4 w-4" />
+                                </button>
+                            </div>
+                        )}
+                        <div className="flex items-end gap-2">
+                            <button aria-label="Add photo" className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-[#5e5668] hover:bg-[#f5f5f7]">
+                                <ImageIcon className="h-5 w-5" />
+                            </button>
+                            <button aria-label="Attach file" className="hidden h-11 w-11 shrink-0 place-items-center rounded-full text-[#5e5668] hover:bg-[#f5f5f7] sm:grid">
+                                <Paperclip className="h-5 w-5" />
+                            </button>
+                            <div className="flex-1 rounded-[24px] bg-[#f5f5f7] px-1">
+                                <textarea
+                                    name="message"
+                                    value={message}
+                                    onChange={handleMessageChange}
+                                    onKeyDown={handleKeyPress}
+                                    rows={1}
+                                    placeholder="Type a message..."
+                                    className="block max-h-32 min-h-[46px] w-full resize-none bg-transparent px-4 py-3 text-[15px] text-[#120a16] outline-none placeholder:text-[#8e8496]"
+                                />
+                            </div>
+                            <button
+                                onClick={handleSend}
+                                disabled={!message.trim()}
+                                aria-label="Send"
+                                className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#6e1fa3] text-white transition-colors hover:bg-[#5b1a8a] disabled:opacity-50"
+                            >
+                                <Send className="h-5 w-5" />
+                            </button>
+                        </div>
+                    </div>
+                </footer>
+            </div>
         </div>
     )
 }

@@ -1,20 +1,13 @@
-import vhennusLogo from '../../assets/vlogosm.png'
+import Logo from './Logo'
 import NotificationBell from '../../features/notifications/NotificationBell'
 
+/** Top bar on mobile (logo + notifications). On desktop the sidebar carries the logo. */
 const HomeNav: React.FC = () => {
   return (
-    <nav className="sticky top-0 z-40 border-b border-[#eee3f2] bg-white/90 backdrop-blur-xl">
-      <div className="mx-auto">
-        <div className="flex h-16 items-center justify-between">
-          <div className="flex items-center gap-3">
-            <img src={vhennusLogo} alt="" className="h-[22px] w-auto" />
-            <div>
-              <h1 className="text-xl font-medium tracking-[-0.02em] text-[#130b16]">Vhennus</h1>
-              <p className="text-xs text-[#685a6d]">One digital planet</p>
-            </div>
-          </div>
-          <NotificationBell />
-        </div>
+    <nav className="sticky top-0 z-40 -mx-4 bg-white/95 px-4 backdrop-blur-xl sm:-mx-6 sm:px-6 lg:hidden">
+      <div className="flex h-16 items-center justify-between">
+        <Logo />
+        <NotificationBell />
       </div>
     </nav>
   )
