@@ -34,6 +34,10 @@ import {
 
 const PAGE_SIZE = 20
 
+// Developer-only push diagnostics (device state, FCM token copy, reset).
+// Hidden for users; set to true locally when debugging push delivery.
+const SHOW_PUSH_DEBUG = false
+
 function kindIcon(kind: string) {
   const cls = 'h-4 w-4'
   switch (kind) {
@@ -90,9 +94,11 @@ const NotificationsPage: React.FC = () => {
 
   useEffect(() => {
     loadMore(true)
-    getPushDiagnostic()
-      .then(setDiagnostic)
-      .catch(() => {})
+    if (SHOW_PUSH_DEBUG) {
+      getPushDiagnostic()
+        .then(setDiagnostic)
+        .catch(() => {})
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -216,74 +222,78 @@ const NotificationsPage: React.FC = () => {
             </AppButton>
           )}
 
-          {/* On-device diagnostics: read these off the phone screen. */}
-          <div className="mt-3 rounded-xl bg-[#6e1fa3] p-3 font-medium text-[13px] leading-relaxed text-[#f2f2f4]">
-            {!diagnostic ? (
-              <p>Reading device state…</p>
-            ) : (
-              <>
-                <p>config: {diagnostic.configured ? 'baked ✓' : 'MISSING'}</p>
-                <p>
-                  project: {diagnostic.projectId ?? '(none)'}
-                  {import.meta.env.PROD && diagnostic.projectId !== 'vhennus-916a0' && (
-                    <> ⚠️ expected vhennus-916a0</>
-                  )}
-                </p>
-                <p>permission: {diagnostic.permission}</p>
-                {diagnostic.workers.length === 0 && <p>workers: none!</p>}
-                {diagnostic.workers.map((w) => (
-                  <p key={w.scriptURL + w.scope}>
-                    worker: {w.scriptURL.split('/').pop()} [{w.state}]
-                  </p>
-                ))}
-                <p>
-                  token:{' '}
-                  {diagnostic.tokenPreview
-                    ? `${diagnostic.tokenPreview} (${diagnostic.tokenLength} chars)`
-                    : 'none'}
-                </p>
-              </>
-            )}
-          </div>
-          <div className="mt-2 flex gap-2">
-            <AppButton
-              variant="outline"
-              size="sm"
-              fullWidth
-              onClick={() => {
-                getPushDiagnostic()
-                  .then(setDiagnostic)
-                  .catch(() => {})
-              }}
-            >
-              Refresh status
-            </AppButton>
-            <AppButton
-              variant="outline"
-              size="sm"
-              fullWidth
-              onClick={async () => {
-                const ok = await copyPushToken()
-                if (ok) {
-                  setCopied(true)
-                  toast.success('Token copied — paste into Firebase console test.')
-                  setTimeout(() => setCopied(false), 2000)
-                } else {
-                  toast.error('No token to copy — enable push first.')
-                }
-              }}
-            >
-              {copied ? 'Copied!' : 'Copy FCM token'}
-            </AppButton>
-          </div>
-          <button
-            type="button"
-            disabled={enabling}
-            onClick={handleResetPush}
-            className="mt-2 w-full py-1 text-center text-[11px] font-semibold text-[#5e5668] hover:text-[#6e1fa3] disabled:opacity-50"
-          >
-            {enabling ? 'Resetting…' : 'Reset push registration'}
-          </button>
+          {SHOW_PUSH_DEBUG && (
+            <>
+              {/* On-device diagnostics: read these off the phone screen. */}
+              <div className="mt-3 rounded-xl bg-[#6e1fa3] p-3 font-medium text-[13px] leading-relaxed text-[#f2f2f4]">
+                {!diagnostic ? (
+                  <p>Reading device state…</p>
+                ) : (
+                  <>
+                    <p>config: {diagnostic.configured ? 'baked ✓' : 'MISSING'}</p>
+                    <p>
+                      project: {diagnostic.projectId ?? '(none)'}
+                      {import.meta.env.PROD && diagnostic.projectId !== 'vhennus-916a0' && (
+                        <> ⚠️ expected vhennus-916a0</>
+                      )}
+                    </p>
+                    <p>permission: {diagnostic.permission}</p>
+                    {diagnostic.workers.length === 0 && <p>workers: none!</p>}
+                    {diagnostic.workers.map((w) => (
+                      <p key={w.scriptURL + w.scope}>
+                        worker: {w.scriptURL.split('/').pop()} [{w.state}]
+                      </p>
+                    ))}
+                    <p>
+                      token:{' '}
+                      {diagnostic.tokenPreview
+                        ? `${diagnostic.tokenPreview} (${diagnostic.tokenLength} chars)`
+                        : 'none'}
+                    </p>
+                  </>
+                )}
+              </div>
+              <div className="mt-2 flex gap-2">
+                <AppButton
+                  variant="outline"
+                  size="sm"
+                  fullWidth
+                  onClick={() => {
+                    getPushDiagnostic()
+                      .then(setDiagnostic)
+                      .catch(() => {})
+                  }}
+                >
+                  Refresh status
+                </AppButton>
+                <AppButton
+                  variant="outline"
+                  size="sm"
+                  fullWidth
+                  onClick={async () => {
+                    const ok = await copyPushToken()
+                    if (ok) {
+                      setCopied(true)
+                      toast.success('Token copied — paste into Firebase console test.')
+                      setTimeout(() => setCopied(false), 2000)
+                    } else {
+                      toast.error('No token to copy — enable push first.')
+                    }
+                  }}
+                >
+                  {copied ? 'Copied!' : 'Copy FCM token'}
+                </AppButton>
+              </div>
+              <button
+                type="button"
+                disabled={enabling}
+                onClick={handleResetPush}
+                className="mt-2 w-full py-1 text-center text-[11px] font-semibold text-[#5e5668] hover:text-[#6e1fa3] disabled:opacity-50"
+              >
+                {enabling ? 'Resetting…' : 'Reset push registration'}
+              </button>
+            </>
+          )}
         </section>
 
         {/* Inbox header */}
