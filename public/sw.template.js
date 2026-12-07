@@ -38,6 +38,11 @@ self.addEventListener('fetch', (event) => {
   // Never let the SW serve install/manifest plumbing from cache weirdness.
   if (url.pathname === '/sw.js' || url.pathname === '/manifest.webmanifest') return
 
+  // Games are large, versioned builds loaded in an iframe. Leave them to the browser's
+  // own HTTP cache: caching them here would serve stale builds, and an iframe navigation
+  // would otherwise overwrite the cached app shell below.
+  if (url.pathname.startsWith('/games/')) return
+
   // App navigations: network first, fall back to cached shell, then offline.
   if (request.mode === 'navigate') {
     event.respondWith(

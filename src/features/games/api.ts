@@ -1,0 +1,185 @@
+import { api, type GenericResponse } from '../../Shared/api'
+
+export type TournamentStatus = 'UPCOMING' | 'LIVE' | 'ENDED' | 'CANCELLED'
+
+export interface Game {
+  id: string
+  slug: string
+  title: string
+  genre: string
+  description: string
+  cover_url: string
+  banner_url: string
+  build_url: string
+  is_active: boolean
+  position: number
+}
+
+export interface GameMedia {
+  id: string
+  url: string
+  position: number
+}
+
+export interface Tournament {
+  id: string
+  game_id: string
+  title: string
+  description: string
+  banner_url: string
+  starts_at: string
+  ends_at: string
+  max_attempts: number
+  max_players: number
+  is_cancelled: boolean
+  created_by: string
+  created_at: string
+  player_count: number
+  status: TournamentStatus
+}
+
+export interface GameListItem extends Game {
+  live_tournament: Tournament | null
+}
+
+export interface GameDetail {
+  game: Game
+  media: GameMedia[]
+  tournaments: Tournament[]
+  my_best_practice: number
+}
+
+export interface TournamentEntry {
+  tournament_id: string
+  user_name: string
+  best_score: number
+  best_at: string | null
+  attempts_used: number
+  joined_at: string
+}
+
+export interface LeaderboardRow {
+  rank: number
+  user_name: string
+  name: string | null
+  image: string | null
+  best_score: number
+  attempts_used: number
+  best_at: string | null
+}
+
+export interface TournamentDetail {
+  tournament: Tournament
+  game: Game
+  my_entry: TournamentEntry | null
+  my_rank: number | null
+  attempts_left: number | null
+  podium: LeaderboardRow[]
+}
+
+export interface StartRunResp {
+  run_id: string
+  run_token: string
+  build_url: string
+  expires_at: string
+  tournament_id: string | null
+}
+
+export interface SubmitRunResp {
+  score: number
+  best_score: number
+  is_new_best: boolean
+  rank: number | null
+  counted: boolean
+  message: string
+}
+
+export interface ActivityItem {
+  tournament_id: string
+  title: string
+  game_slug: string
+  game_title: string
+  cover_url: string
+  starts_at: string
+  ends_at: string
+  is_cancelled: boolean
+  best_score: number
+  attempts_used: number
+  rank: number | null
+  player_count: number
+  status: TournamentStatus
+}
+
+export interface ActivityResp {
+  tournaments_played: number
+  podiums: number
+  wins: number
+  best_score: number
+  items: ActivityItem[]
+}
+
+export interface UpsertTournamentReq {
+  game_slug: string
+  title: string
+  description?: string
+  banner_url?: string
+  starts_at: string
+  ends_at: string
+  max_attempts?: number
+  max_players?: number
+  is_cancelled?: boolean
+}
+
+const BASE = '/api/v1/auth/games'
+
+export const listGamesAPI = async (): Promise<GenericResponse<GameListItem[]>> =>
+  (await api.get(`${BASE}/list`)).data
+
+export const getGameAPI = async (slug: string): Promise<GenericResponse<GameDetail>> =>
+  (await api.get(`${BASE}/detail/${encodeURIComponent(slug)}`)).data
+
+export const getTournamentAPI = async (id: string): Promise<GenericResponse<TournamentDetail>> =>
+  (await api.get(`${BASE}/tournament/${encodeURIComponent(id)}`)).data
+
+export const joinTournamentAPI = async (id: string): Promise<GenericResponse<TournamentEntry>> =>
+  (await api.post(`${BASE}/tournament/${encodeURIComponent(id)}/join`)).data
+
+export const getLeaderboardAPI = async (
+  id: string,
+  limit = 100,
+): Promise<GenericResponse<LeaderboardRow[]>> =>
+  (await api.get(`${BASE}/tournament/${encodeURIComponent(id)}/leaderboard`, { params: { limit } })).data
+
+export const startRunAPI = async (
+  slug: string,
+  tournamentId?: string | null,
+): Promise<GenericResponse<StartRunResp>> =>
+  (await api.post(`${BASE}/run/start`, { slug, tournament_id: tournamentId ?? null })).data
+
+export const submitRunAPI = async (
+  runId: string,
+  body: { run_token: string; score: number; duration_ms?: number },
+): Promise<GenericResponse<SubmitRunResp>> =>
+  (await api.post(`${BASE}/run/${encodeURIComponent(runId)}/submit`, body)).data
+
+export const getActivityAPI = async (): Promise<GenericResponse<ActivityResp>> =>
+  (await api.get(`${BASE}/activity`)).data
+
+export const adminListTournamentsAPI = async (): Promise<GenericResponse<Tournament[]>> =>
+  (await api.get(`${BASE}/admin/tournaments`)).data
+
+export const adminCreateTournamentAPI = async (
+  body: UpsertTournamentReq,
+): Promise<GenericResponse<Tournament>> => (await api.post(`${BASE}/admin/tournaments`, body)).data
+
+export const adminUpdateTournamentAPI = async (
+  id: string,
+  body: UpsertTournamentReq,
+): Promise<GenericResponse<Tournament>> =>
+  (await api.patch(`${BASE}/admin/tournaments/${encodeURIComponent(id)}`, body)).data
+
+/** Pulls the server's message out of an axios error, or falls back. */
+export function apiError(err: unknown, fallback = 'Something went wrong'): string {
+  const e = err as { response?: { data?: { message?: string } } }
+  return e?.response?.data?.message || fallback
+}

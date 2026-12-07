@@ -54,6 +54,12 @@ const JoinGroupPage = lazy(() => import('./features/groups/pages/JoinGroupPage.t
 const AdminGroupsPage = lazy(() => import('./features/admin/pages/AdminGroupsPage.tsx'))
 const AdminGroupCategoriesPage = lazy(() => import('./features/admin/pages/AdminGroupCategoriesPage.tsx'))
 const AdminNotificationsPage = lazy(() => import('./features/admin/pages/AdminNotificationsPage.tsx'))
+const AdminTournamentsPage = lazy(() => import('./features/admin/pages/AdminTournamentsPage.tsx'))
+const GamesPage = lazy(() => import('./features/games/pages/GamesPage.tsx'))
+const GameDetailsPage = lazy(() => import('./features/games/pages/GameDetailsPage.tsx'))
+const TournamentPage = lazy(() => import('./features/games/pages/TournamentPage.tsx'))
+const GameActivityPage = lazy(() => import('./features/games/pages/GameActivityPage.tsx'))
+const PlayPage = lazy(() => import('./features/games/pages/PlayPage.tsx'))
 
 function RouteFallback() {
   return (
@@ -109,6 +115,10 @@ const App: React.FC = () => {
               <Route path="home/post/:id" element={<SinglePostPage />} />
               <Route path="home/notifications" element={<NotificationsPage />} />
               <Route path="home/menu" element={<MenuPage />} />
+              <Route path="home/games" element={<GamesPage />} />
+              <Route path="home/games/activity" element={<GameActivityPage />} />
+              <Route path="home/games/tournament/:id" element={<TournamentPage />} />
+              <Route path="home/games/:slug" element={<GameDetailsPage />} />
               <Route path="home/membership" element={<MembershipPage />} />
               <Route
                 path="home/membership/badges"
@@ -151,6 +161,9 @@ const App: React.FC = () => {
               <Route path="groups" element={<GroupsListPage />} />
             </Route>
 
+            {/* Full-screen game player, outside the app chrome */}
+            <Route path="play/:slug" element={<PlayPage />} />
+
             <Route element={<AdminLayout />}>
               <Route path="admin" element={<AdminHomePage />} />
               <Route path="admin/requests" element={<AdminRequestsPage />} />
@@ -164,6 +177,7 @@ const App: React.FC = () => {
               <Route path="admin/groups" element={<AdminGroupsPage />} />
               <Route path="admin/groups/categories" element={<AdminGroupCategoriesPage />} />
               <Route path="admin/notifications" element={<AdminNotificationsPage />} />
+              <Route path="admin/tournaments" element={<AdminTournamentsPage />} />
             </Route>
           </Route>
 

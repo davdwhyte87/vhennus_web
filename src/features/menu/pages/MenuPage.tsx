@@ -5,6 +5,7 @@ import {
   Check,
   ChevronRight,
   CreditCard,
+  Gamepad2,
   HelpCircle,
   Lock,
   LogOut,
@@ -61,6 +62,7 @@ const MenuPage: React.FC = () => {
         <Tile text="Wallet" icon={Wallet} page="/wallet" description="Manage your balance" disabled disabledReason="Coming soon" />
         <Tile text="Profile" icon={User} page="/myprofile" description="Edit your profile" />
         <Tile text="Membership" icon={Medal} page="/home/membership" description="Become a member" />
+        <Tile text="Games" icon={Gamepad2} page="/home/games" description="Play and join tournaments" />
         <Tile text="Earnings" icon={Bitcoin} page="/earnings" description="View your income" disabled disabledReason="Coming to web soon" />
         <Tile text="Friends" icon={Users} page="/friends" description="Manage connections" disabled disabledReason="Coming soon" />
       </Section>

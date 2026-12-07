@@ -1,0 +1,320 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { AlertCircle, Loader2, Play, Sparkles, Trophy, X } from 'lucide-react'
+import {
+  apiError,
+  getGameAPI,
+  getTournamentAPI,
+  startRunAPI,
+  submitRunAPI,
+  type Game,
+  type SubmitRunResp,
+  type TournamentDetail,
+} from '../api'
+import { fmtScore, ordinal } from '../components/gameUi'
+
+/**
+ * Hosts a game build in a full-screen iframe and relays its runs to the server.
+ *
+ * Game → page messages (window.parent.postMessage):
+ *   { type: 'vhennus:ready' }
+ *   { type: 'vhennus:run_started' }
+ *   { type: 'vhennus:run_ended', score: number, durationMs?: number }
+ *
+ * Each run gets a single-use token from the server when it starts (a tournament attempt is
+ * used at that moment), and the score is sent with that token when it ends.
+ */
+type ActiveRun = { runId: string; token: string; startedAt: number }
+type Blocker = { title: string; body: string }
+
+export default function PlayPage() {
+  const { slug = '' } = useParams()
+  const [params] = useSearchParams()
+  const tournamentId = params.get('t')
+  const navigate = useNavigate()
+
+  const [game, setGame] = useState<Game | null>(null)
+  const [tour, setTour] = useState<TournamentDetail | null>(null)
+  const [loadError, setLoadError] = useState<string | null>(null)
+  const [frameReady, setFrameReady] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const [result, setResult] = useState<SubmitRunResp | null>(null)
+  const [blocker, setBlocker] = useState<Blocker | null>(null)
+  const [attemptsLeft, setAttemptsLeft] = useState<number | null>(null)
+
+  const frameRef = useRef<HTMLIFrameElement>(null)
+  const runRef = useRef<ActiveRun | null>(null)
+  const startingRef = useRef<Promise<ActiveRun | null> | null>(null)
+
+  useEffect(() => {
+    getGameAPI(slug)
+      .then((r) => setGame(r.data?.game ?? null))
+      .catch((e) => setLoadError(apiError(e, 'Could not load the game')))
+    if (tournamentId) {
+      getTournamentAPI(tournamentId)
+        .then((r) => {
+          setTour(r.data ?? null)
+          setAttemptsLeft(r.data?.attempts_left ?? null)
+        })
+        .catch(() => {})
+    }
+  }, [slug, tournamentId])
+
+  /** Hands keyboard/touch focus back to the game, so its next tap isn't spent focusing the frame. */
+  const focusGame = useCallback(() => {
+    requestAnimationFrame(() => {
+      const frame = frameRef.current
+      if (!frame) return
+      frame.focus()
+      try {
+        frame.contentWindow?.focus()
+        ;(frame.contentWindow?.document.querySelector('#unity-canvas') as HTMLElement | null)?.focus()
+      } catch {
+        // Cross-origin build: focusing the frame itself is the best we can do.
+      }
+    })
+  }, [])
+
+  const exit = useCallback(() => {
+    navigate(tournamentId ? `/home/games/tournament/${tournamentId}` : `/home/games/${slug}`, { replace: true })
+  }, [navigate, slug, tournamentId])
+
+  const beginRun = useCallback(async (): Promise<ActiveRun | null> => {
+    try {
+      const r = await startRunAPI(slug, tournamentId)
+      if (!r.data) return null
+      const run = { runId: r.data.run_id, token: r.data.run_token, startedAt: Date.now() }
+      runRef.current = run
+      setAttemptsLeft((a) => (a === null ? a : Math.max(0, a - 1)))
+      return run
+    } catch (e) {
+      setBlocker({ title: "This run won't count", body: apiError(e, 'Could not start the run') })
+      return null
+    }
+  }, [slug, tournamentId])
+
+  const finishRun = useCallback(
+    async (score: number, durationMs?: number) => {
+      // The run may still be starting, or the game may not have told us it started.
+      let run = runRef.current ?? (startingRef.current ? await startingRef.current : null)
+      const hadStart = !!run
+      if (!run) run = await beginRun()
+      runRef.current = null
+      startingRef.current = null
+      if (!run) return
+      setSaving(true)
+      try {
+        const measured = Date.now() - run.startedAt
+        const r = await submitRunAPI(run.runId, {
+          run_token: run.token,
+          score: Math.max(0, Math.round(score)),
+          duration_ms: hadStart ? Math.round(durationMs ?? measured) : undefined,
+        })
+        setResult(r.data ?? null)
+      } catch (e) {
+        setBlocker({ title: 'Score not saved', body: apiError(e, 'Could not save your score') })
+      } finally {
+        setSaving(false)
+      }
+    },
+    [beginRun],
+  )
+
+  // Listen to the game.
+  useEffect(() => {
+    if (!game) return
+    const gameOrigin = new URL(game.build_url, window.location.href).origin
+    const onMessage = (ev: MessageEvent) => {
+      if (ev.source !== frameRef.current?.contentWindow) return
+      if (ev.origin !== gameOrigin) return
+      const msg = ev.data as { type?: string; score?: number; durationMs?: number }
+      if (!msg || typeof msg.type !== 'string') return
+      if (msg.type === 'vhennus:ready') setFrameReady(true)
+      if (msg.type === 'vhennus:run_started') {
+        setResult(null)
+        if (!runRef.current && !startingRef.current) startingRef.current = beginRun()
+      }
+      if (msg.type === 'vhennus:run_ended' && typeof msg.score === 'number') {
+        finishRun(msg.score, typeof msg.durationMs === 'number' ? msg.durationMs : undefined)
+      }
+    }
+    window.addEventListener('message', onMessage)
+    return () => window.removeEventListener('message', onMessage)
+  }, [game, beginRun, finishRun])
+
+  if (loadError) {
+    return (
+      <div className="grid min-h-[100dvh] place-items-center bg-[#1a0e05] px-6 text-center text-white">
+        <div>
+          <p className="text-[16px]">{loadError}</p>
+          <button type="button" onClick={exit} className="mt-4 rounded-full bg-white px-5 py-2.5 font-semibold text-[#120a16]">
+            Go back
+          </button>
+        </div>
+      </div>
+    )
+  }
+
+  const t = tour?.tournament
+  return (
+    <div className="fixed inset-0 bg-[#1a0e05]">
+      {game ? (
+        <iframe
+          ref={frameRef}
+          src={game.build_url}
+          title={game.title}
+          allow="autoplay; fullscreen"
+          className="h-full w-full border-0"
+          onLoad={() => setFrameReady(true)}
+        />
+      ) : null}
+
+      {!frameReady && (
+        <div className="pointer-events-none absolute inset-0 grid place-items-center">
+          <Loader2 className="h-8 w-8 animate-spin text-white/70" />
+        </div>
+      )}
+
+      {/* Top bar */}
+      <div className="pointer-events-none absolute left-0 right-0 top-0 flex items-center gap-2 p-3 pt-[max(12px,env(safe-area-inset-top))]">
+        <button
+          type="button"
+          onClick={exit}
+          aria-label="Close game"
+          className="pointer-events-auto grid h-10 w-10 place-items-center rounded-full bg-[#120a16]/60 text-white backdrop-blur hover:bg-[#120a16]/80"
+        >
+          <X className="h-5 w-5" />
+        </button>
+        {t && (
+          <span className="pointer-events-auto inline-flex max-w-[70vw] items-center gap-1.5 truncate rounded-full bg-[#120a16]/60 px-3 py-2 text-[12px] font-semibold text-white backdrop-blur">
+            <Trophy className="h-3.5 w-3.5 shrink-0 text-[#f5b52a]" />
+            <span className="truncate">{t.title}</span>
+            {attemptsLeft !== null && <span className="shrink-0 text-white/70">· {attemptsLeft} left</span>}
+          </span>
+        )}
+      </div>
+
+      {/* Saving */}
+      {saving && (
+        <div className="absolute inset-x-0 bottom-6 flex justify-center">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-[14px] font-semibold text-[#120a16] shadow-lg">
+            <Loader2 className="h-4 w-4 animate-spin" /> Saving your score...
+          </span>
+        </div>
+      )}
+
+      {/* Result sheet */}
+      {result && !saving && (
+        <div className="absolute inset-0 flex items-end justify-center bg-[#120a16]/40 p-3 sm:items-center">
+          <div className="w-full max-w-[400px] rounded-[28px] bg-white p-6 text-center text-[#120a16]">
+            {result.counted ? (
+              result.is_new_best ? (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e8f6ef] px-3 py-1 text-[12px] font-bold text-[#1f8a5b]">
+                  <Sparkles className="h-3.5 w-3.5" /> New best!
+                </span>
+              ) : (
+                <span className="inline-flex rounded-full bg-[#f2f2f4] px-3 py-1 text-[12px] font-bold text-[#5e5668]">Run complete</span>
+              )
+            ) : (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fdecea] px-3 py-1 text-[12px] font-bold text-[#d0342a]">
+                <AlertCircle className="h-3.5 w-3.5" /> Not counted
+              </span>
+            )}
+            <p className="mt-3 text-[13px] font-medium text-[#8e8496]">Score</p>
+            <p className="text-[44px] font-bold leading-none tracking-[-0.03em] tabular-nums">{fmtScore(result.score)}</p>
+            {!result.counted && <p className="mt-2 text-[14px] text-[#5e5668]">{result.message}</p>}
+            {result.counted && (
+              <div className="mt-5 grid grid-cols-2 gap-2.5">
+                <div className="rounded-2xl bg-[#f5f5f7] px-3 py-3">
+                  <p className="text-[12px] text-[#8e8496]">Your best</p>
+                  <p className="text-[18px] font-bold tabular-nums">{fmtScore(result.best_score)}</p>
+                </div>
+                <div className="rounded-2xl bg-[#f5f5f7] px-3 py-3">
+                  <p className="text-[12px] text-[#8e8496]">{tournamentId ? 'Your rank' : 'Mode'}</p>
+                  <p className="text-[18px] font-bold">{tournamentId ? (result.rank ? ordinal(result.rank) : '–') : 'Practice'}</p>
+                </div>
+              </div>
+            )}
+            <div className="mt-5 flex flex-col gap-2">
+              {(!tournamentId || attemptsLeft === null || attemptsLeft > 0) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setResult(null)
+                    focusGame()
+                  }}
+                  className="flex items-center justify-center gap-2 rounded-full bg-[#6e1fa3] py-3.5 text-[15px] font-semibold text-white hover:bg-[#5b1a8a]"
+                >
+                  <Play className="h-4 w-4" /> Play again
+                  {tournamentId && attemptsLeft !== null && <span className="font-normal text-white/80">({attemptsLeft} left)</span>}
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={exit}
+                className="rounded-full border border-[#e9e9ec] py-3.5 text-[15px] font-semibold hover:border-[#120a16]"
+              >
+                {tournamentId ? 'See leaderboard' : 'Done'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Blocker: run can't start or save */}
+      {blocker && (
+        <div className="absolute inset-0 grid place-items-center bg-[#120a16]/70 p-4">
+          <div className="w-full max-w-[380px] rounded-[28px] bg-white p-6 text-center text-[#120a16]">
+            <div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-[#fdecea]">
+              <AlertCircle className="h-6 w-6 text-[#d0342a]" />
+            </div>
+            <p className="mt-3 text-[18px] font-bold">{blocker.title}</p>
+            <p className="mt-1 text-[14px] text-[#5e5668]">{blocker.body}</p>
+            <div className="mt-5 flex flex-col gap-2">
+              <button type="button" onClick={exit} className="rounded-full bg-[#6e1fa3] py-3.5 font-semibold text-white">
+                {tournamentId ? 'Back to tournament' : 'Back to game'}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setBlocker(null)
+                  focusGame()
+                }}
+                className="rounded-full border border-[#e9e9ec] py-3.5 font-semibold"
+              >
+                Keep playing for fun
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {import.meta.env.DEV && <DevRunTester frameRef={frameRef} />}
+    </div>
+  )
+}
+
+/** Local development only: fakes the game's messages so the flow can be tested without a build. */
+function DevRunTester({ frameRef }: { frameRef: React.RefObject<HTMLIFrameElement | null> }) {
+  const send = (data: unknown) => {
+    const w = frameRef.current?.contentWindow
+    if (!w) return
+    // Post from inside the frame so source and origin match a real game message.
+    ;(w as Window & { eval: (s: string) => void }).eval(`window.parent.postMessage(${JSON.stringify(data)}, '*')`)
+  }
+  return (
+    <div className="absolute bottom-3 right-3 flex gap-1.5 rounded-full bg-white/90 p-1.5 text-[11px] font-semibold text-[#120a16] shadow">
+      <span className="px-1.5 py-1 text-[#8e8496]">DEV</span>
+      <button type="button" className="rounded-full bg-[#f2f2f4] px-2.5 py-1" onClick={() => send({ type: 'vhennus:run_started' })}>
+        start
+      </button>
+      <button
+        type="button"
+        className="rounded-full bg-[#f2f2f4] px-2.5 py-1"
+        onClick={() => send({ type: 'vhennus:run_ended', score: Math.floor(500 + Math.random() * 3000) })}
+      >
+        end
+      </button>
+    </div>
+  )
+}

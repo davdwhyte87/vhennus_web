@@ -10,8 +10,7 @@ import {
   Menu,
   MessagesSquare,
   Users,
-  X,
-} from 'lucide-react'
+  X, Trophy } from 'lucide-react'
 import { useAuthStore } from '../features/auth/useAuthStore.ts'
 import { isAdminToken } from '../features/membership/membershipUtils.ts'
 
@@ -32,6 +31,7 @@ const NAV_ITEMS: NavEntry[] = [
   { route: '/admin/notifications', label: 'Notifications', icon: Bell },
   { route: '/admin/requests', label: 'Membership Requests', icon: ClipboardList },
   { route: '/admin/questions', label: 'Questions', icon: HelpCircle },
+  { route: '/admin/tournaments', label: 'Tournaments', icon: Trophy },
   {
     route: '/admin/groups',
     label: 'Groups',

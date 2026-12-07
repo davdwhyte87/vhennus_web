@@ -6,8 +6,7 @@ import {
   Plus,
   ShieldCheck,
   User,
-  Wallet,
-} from 'lucide-react'
+  Wallet, Gamepad2 } from 'lucide-react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '../../features/auth/useAuthStore.ts'
 import { isAdminToken } from '../../features/membership/membershipUtils.ts'
@@ -21,6 +20,7 @@ const NAV_ITEMS = [
   { route: '/home/feeds', label: 'Feed', icon: Home },
   { route: '/home/chats', label: 'Chat', icon: MessageSquareText },
   { route: '/home/groups', label: 'Groups', icon: MessagesSquare },
+  { route: '/home/games', label: 'Games', icon: Gamepad2 },
   { route: '/wallet', label: 'Wallet', icon: Wallet, disabled: true },
   { route: '/myprofile', label: 'Profile', icon: User },
   { route: '/home/menu', label: 'Menu', icon: AlignJustify },
