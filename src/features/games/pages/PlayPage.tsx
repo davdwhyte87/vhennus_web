@@ -18,11 +18,17 @@ import { fmtScore, ordinal } from '../components/gameUi'
  *
  * Game → page messages (window.parent.postMessage):
  *   { type: 'vhennus:ready' }
+ *   { type: 'vhennus:menu' }          (main menu showing; a run in progress was abandoned)
  *   { type: 'vhennus:run_started' }
  *   { type: 'vhennus:run_ended', score: number, durationMs?: number }
  *
  * Each run gets a single-use token from the server when it starts (a tournament attempt is
- * used at that moment), and the score is sent with that token when it ends.
+ * used at that moment), and the score is sent with that token when it ends. A run that is
+ * restarted or abandoned (pause → Restart / Home) is dropped: the next run needs a new token,
+ * so restarting can't be used to retry for free.
+ *
+ * While a run is in progress the page's own controls are hidden, so they never sit on top of
+ * the game's pause button; they come back on the menu and Game Over screens.
  */
 type ActiveRun = { runId: string; token: string; startedAt: number }
 type Blocker = { title: string; body: string }
@@ -41,10 +47,13 @@ export default function PlayPage() {
   const [result, setResult] = useState<SubmitRunResp | null>(null)
   const [blocker, setBlocker] = useState<Blocker | null>(null)
   const [attemptsLeft, setAttemptsLeft] = useState<number | null>(null)
+  const [inRun, setInRun] = useState(false)
 
   const frameRef = useRef<HTMLIFrameElement>(null)
   const runRef = useRef<ActiveRun | null>(null)
   const startingRef = useRef<Promise<ActiveRun | null> | null>(null)
+  /** Bumped whenever a run is dropped, so a late token for an old run is ignored. */
+  const runGenRef = useRef(0)
 
   useEffect(() => {
     getGameAPI(slug)
@@ -80,11 +89,12 @@ export default function PlayPage() {
   }, [navigate, slug, tournamentId])
 
   const beginRun = useCallback(async (): Promise<ActiveRun | null> => {
+    const gen = runGenRef.current
     try {
       const r = await startRunAPI(slug, tournamentId)
       if (!r.data) return null
       const run = { runId: r.data.run_id, token: r.data.run_token, startedAt: Date.now() }
-      runRef.current = run
+      if (gen === runGenRef.current) runRef.current = run
       setAttemptsLeft((a) => (a === null ? a : Math.max(0, a - 1)))
       return run
     } catch (e) {
@@ -92,6 +102,12 @@ export default function PlayPage() {
       return null
     }
   }, [slug, tournamentId])
+
+  const dropRun = useCallback(() => {
+    runGenRef.current += 1
+    runRef.current = null
+    startingRef.current = null
+  }, [])
 
   const finishRun = useCallback(
     async (score: number, durationMs?: number) => {
@@ -130,17 +146,26 @@ export default function PlayPage() {
       const msg = ev.data as { type?: string; score?: number; durationMs?: number }
       if (!msg || typeof msg.type !== 'string') return
       if (msg.type === 'vhennus:ready') setFrameReady(true)
+      if (msg.type === 'vhennus:menu') {
+        // Back on the main menu: any run in progress was abandoned and won't be submitted.
+        dropRun()
+        setInRun(false)
+      }
       if (msg.type === 'vhennus:run_started') {
         setResult(null)
-        if (!runRef.current && !startingRef.current) startingRef.current = beginRun()
+        setInRun(true)
+        // A run that started while another was still open (pause → Restart) is a new attempt.
+        if (runRef.current || startingRef.current) dropRun()
+        startingRef.current = beginRun()
       }
       if (msg.type === 'vhennus:run_ended' && typeof msg.score === 'number') {
+        setInRun(false)
         finishRun(msg.score, typeof msg.durationMs === 'number' ? msg.durationMs : undefined)
       }
     }
     window.addEventListener('message', onMessage)
     return () => window.removeEventListener('message', onMessage)
-  }, [game, beginRun, finishRun])
+  }, [game, beginRun, finishRun, dropRun])
 
   if (loadError) {
     return (
@@ -175,8 +200,12 @@ export default function PlayPage() {
         </div>
       )}
 
-      {/* Top bar */}
-      <div className="pointer-events-none absolute left-0 right-0 top-0 flex items-center gap-2 p-3 pt-[max(12px,env(safe-area-inset-top))]">
+      {/* Top bar: hidden during a run so it never covers the game's own pause button */}
+      <div
+        className={`pointer-events-none absolute left-0 right-0 top-0 flex items-center gap-2 p-3 pt-[max(12px,env(safe-area-inset-top))] transition-opacity duration-200 ${
+          inRun ? 'invisible opacity-0' : 'opacity-100'
+        }`}
+      >
         <button
           type="button"
           onClick={exit}
