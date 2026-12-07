@@ -28,6 +28,8 @@ import communityArt from '../../../assets/illustrations/community.svg'
 ------------------------------------------------------------------- */
 const CONTACT_EMAIL = 'team@vhennus.org'
 const SOCIAL_LINKS = [
+  { label: 'WhatsApp group', href: '/community/whatsapp' },
+  { label: 'Facebook group', href: '/community/facebook' },
   { label: 'X', href: '#' },
   { label: 'Instagram', href: '#' },
   { label: 'LinkedIn', href: '#' },

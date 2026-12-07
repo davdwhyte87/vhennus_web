@@ -60,6 +60,8 @@ const GameDetailsPage = lazy(() => import('./features/games/pages/GameDetailsPag
 const TournamentPage = lazy(() => import('./features/games/pages/TournamentPage.tsx'))
 const GameActivityPage = lazy(() => import('./features/games/pages/GameActivityPage.tsx'))
 const PlayPage = lazy(() => import('./features/games/pages/PlayPage.tsx'))
+const CommunityPage = lazy(() => import('./features/community/pages/CommunityPage.tsx'))
+const CommunityGroupPage = lazy(() => import('./features/community/pages/CommunityGroupPage.tsx'))
 
 function RouteFallback() {
   return (
@@ -104,6 +106,10 @@ const App: React.FC = () => {
           <Route path="confirm_email" element={<ConfirmEmailPage />} />
           <Route path="forgot_password" element={<ForgotPasswordPage />} />
           <Route path="logout" element={<LogoutPage />} />
+          {/* Public community pages (no login needed) */}
+          <Route path="community" element={<CommunityPage />} />
+          <Route path="community/whatsapp" element={<CommunityGroupPage platform="whatsapp" />} />
+          <Route path="community/facebook" element={<CommunityGroupPage platform="facebook" />} />
 
           <Route element={<ProtectedLayout />}>
             <Route element={<HomeLayout />}>
