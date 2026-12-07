@@ -1,6 +1,6 @@
 import axios from 'axios'
 import { ArrowRight } from 'lucide-react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import { isAllLowercase, isValidEmailStrict } from '../../../Shared/utils'
 import { signup, type SignupData } from '../api'
@@ -8,10 +8,12 @@ import { useAuthStore } from '../useAuthStore'
 import AppButton from '../../../Shared/components/Button'
 import AppInput from '../../../Shared/components/AppInput'
 import AuthLayout from '../components/AuthLayout'
+import { saveRedirect, safeNext, withNext } from '../redirect'
 
 export default function SignupPage() {
   const authStore = useAuthStore()
   const navigate = useNavigate()
+  const location = useLocation()
 
   const valid = () => {
     if (!authStore.userName || !authStore.password || !authStore.email) {
@@ -47,7 +49,9 @@ export default function SignupPage() {
       await signup(data)
       authStore.setState({ emailToBeVerified: authStore.email })
       toast.success('Account created. Check your email for a verification code.')
-      navigate('/confirm_email')
+      // Keep the destination through email confirmation.
+      saveRedirect(safeNext(new URLSearchParams(location.search).get('next')))
+      navigate(withNext('/confirm_email', location.search))
     } catch (error) {
       toast.error(
         axios.isAxiosError(error)
@@ -129,7 +133,7 @@ export default function SignupPage() {
       <p className="mt-7 border-t border-[#e9e9ec] pt-6 text-center text-[15px] text-[#5e5668]">
         Already a member?{' '}
         <Link
-          to="/login"
+          to={withNext('/login', location.search)}
           className="font-medium text-[#6e1fa3] hover:text-[#120a16]"
         >
           Sign in

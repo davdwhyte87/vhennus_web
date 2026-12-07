@@ -1,15 +1,17 @@
 import axios from 'axios'
 import { ArrowRight } from 'lucide-react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import { login, type LoginData } from '../api'
 import { useAuthStore } from '../useAuthStore'
 import AppButton from '../../../Shared/components/Button'
 import AppInput from '../../../Shared/components/AppInput'
 import AuthLayout from '../components/AuthLayout'
+import { saveRedirect, safeNext, takeRedirect, withNext } from '../redirect'
 
 export default function LoginPage() {
   const navigate = useNavigate()
+  const location = useLocation()
   const authStore = useAuthStore()
 
   const handleLogin = async () => {
@@ -25,10 +27,12 @@ export default function LoginPage() {
         authUserName: authStore.userName,
       })
       if (result.email_confirmed) {
-        navigate('/home/feeds')
+        navigate(takeRedirect(location.search), { replace: true })
       } else {
+        // Keep the destination for after the email is confirmed.
+        saveRedirect(safeNext(new URLSearchParams(location.search).get('next')))
         authStore.setState({ emailToBeVerified: result.email })
-        navigate('/confirm_email')
+        navigate(withNext('/confirm_email', location.search))
       }
     } catch (error) {
       toast.error(
@@ -91,7 +95,7 @@ export default function LoginPage() {
       <p className="mt-7 border-t border-[#e9e9ec] pt-6 text-center text-[15px] text-[#5e5668]">
         New to Vhennus?{' '}
         <Link
-          to="/signup"
+          to={withNext('/signup', location.search)}
           className="font-medium text-[#6e1fa3] hover:text-[#120a16]"
         >
           Create your account

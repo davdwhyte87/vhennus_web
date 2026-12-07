@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { useAuthStore } from '../useAuthStore'
 import AppButton from '../../../Shared/components/Button'
 import AuthLayout from '../components/AuthLayout'
+import { clearRedirect } from '../redirect'
 
 export function LogoutPage() {
   const navigate = useNavigate()
@@ -13,6 +14,7 @@ export function LogoutPage() {
   const logout = () => {
     setIsLoggingOut(true)
     authStore.setState({ token: '', authUserName: '' })
+    clearRedirect()
     navigate('/login')
   }
 

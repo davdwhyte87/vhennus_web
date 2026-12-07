@@ -1,6 +1,6 @@
 import axios from 'axios'
 import { Check, Mail } from 'lucide-react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import { isValidEmailStrict } from '../../../Shared/utils'
 import { getCodeAPI, verifyEmailAPI } from '../api'
@@ -8,10 +8,12 @@ import { useAuthStore } from '../useAuthStore'
 import AppButton from '../../../Shared/components/Button'
 import AppInput from '../../../Shared/components/AppInput'
 import AuthLayout from '../components/AuthLayout'
+import { takeRedirect, withNext } from '../redirect'
 
 export default function ConfirmEmailPage() {
   const authStore = useAuthStore()
   const navigate = useNavigate()
+  const location = useLocation()
 
   const resend = async () => {
     if (!isValidEmailStrict(authStore.emailToBeVerified)) {
@@ -48,7 +50,9 @@ export default function ConfirmEmailPage() {
         code: authStore.confirmationCode,
       })
       toast.success('Email verified. Welcome to Vhennus.')
-      navigate('/home/feeds')
+      // Signed in already (came from Login): go straight there. Otherwise the protected
+      // page sends them to Login, which keeps the destination.
+      navigate(takeRedirect(location.search), { replace: true })
     } catch (error) {
       toast.error(
         axios.isAxiosError(error)
@@ -117,7 +121,7 @@ export default function ConfirmEmailPage() {
       <p className="mt-7 text-center text-[15px] text-[#5e5668]">
         Already confirmed?{' '}
         <Link
-          to="/login"
+          to={withNext('/login', location.search)}
           className="font-medium text-[#6e1fa3] hover:text-[#120a16]"
         >
           Sign in
