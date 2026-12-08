@@ -11,16 +11,45 @@
     <meta name="apple-mobile-web-app-title" content="Vhennus" />
     <link href="/src/index.css" rel="stylesheet">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#912fb1" />
+    <meta name="theme-color" content="#6e1fa3" />
     <meta name="description" content="Vhennus is a Web3 ecosystem — one digital planet where social networking, business and product discovery, and mobile gaming come together." />
     <meta property="og:title" content="Vhennus — One Digital Planet. Endless Possibilities." />
     <meta property="og:description" content="Connect. Discover. Play. Explore. One digital planet where everything connects." />
     <meta property="og:type" content="website" />
     <title>Vhennus — One Digital Planet. Endless Possibilities.</title>
+    <!-- X conversion tracking base code -->
+    <script>
+    !function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+    },s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+    a=t.getElementsByTagName(n)[0],a.parentNode.insertBefore(u,a))}(window,document,'script');
+    twq('config','rmjk8');
+    </script>
+    <!-- End X conversion tracking base code -->
   </head>
   <body>
     <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
-    <div id="root"></div>
+    <!--
+      Plain-text version of the homepage, shown until the app loads (React replaces it).
+      It gives search engines and link previews the current description of Vhennus straight away.
+      Keep it in step with src/features/home/pages/HomePage.tsx.
+    -->
+    <div id="root">
+      <main style="max-width:760px;margin:0 auto;padding:64px 20px;font-family:'Inter Tight','Helvetica Neue',Arial,sans-serif;color:#120a16;line-height:1.55">
+        <p style="font-weight:700;color:#6e1fa3;margin:0">Vhennus</p>
+        <h1 style="font-size:40px;line-height:1.05;letter-spacing:-0.04em;margin:16px 0">One digital planet. Endless possibilities.</h1>
+        <p style="color:#5e5668;font-size:18px">Vhennus brings people, businesses, products and play into one connected world, so every connection can lead somewhere new.</p>
+        <h2 style="font-size:22px;margin-top:40px">Not another app. An entire world.</h2>
+        <p style="color:#5e5668">Most of the internet keeps social life, shopping and games apart. On Vhennus the people you meet, the businesses you find and the games you play are all part of one connected place.</p>
+        <ul style="color:#5e5668;padding-left:20px">
+          <li><strong style="color:#120a16">Social:</strong> your profile is your place on the planet. Make friends, chat and join groups.</li>
+          <li><strong style="color:#120a16">Business:</strong> show what you make to the people most likely to love it.</li>
+          <li><strong style="color:#120a16">Games:</strong> play free tournaments and compete with players around the world.</li>
+        </ul>
+        <h2 style="font-size:22px;margin-top:40px">Join the community</h2>
+        <p style="color:#5e5668">Follow tournament news and chat with other players in the <a href="/community/whatsapp" style="color:#6e1fa3">Vhennus Games WhatsApp group</a> and the <a href="/community/facebook" style="color:#6e1fa3">Vhennus Games Facebook group</a>.</p>
+        <p style="margin-top:32px"><a href="/signup" style="color:#6e1fa3;font-weight:700">Create a free account</a> &middot; <a href="/login" style="color:#6e1fa3">Log in</a> &middot; <a href="/community" style="color:#6e1fa3">Community</a></p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

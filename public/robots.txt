@@ -1,0 +1,20 @@
+# Public pages are open to search engines; the signed-in app is not.
+User-agent: *
+Allow: /
+Disallow: /home/
+Disallow: /admin
+Disallow: /play/
+Disallow: /chat/
+Disallow: /wallet
+Disallow: /groups
+Disallow: /myprofile
+Disallow: /editprofile
+Disallow: /user_profile/
+Disallow: /find_friends
+Disallow: /my_friends
+Disallow: /my_friend_requests
+Disallow: /confirm_email
+Disallow: /forgot_password
+Disallow: /logout
+
+Sitemap: https://vhennus.org/sitemap.xml

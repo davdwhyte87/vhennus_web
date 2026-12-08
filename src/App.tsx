@@ -72,6 +72,15 @@ function RouteFallback() {
 }
 
 function NotFound() {
+  // The server answers every path with the app, so tell search engines this page doesn't exist;
+  // otherwise old addresses Google remembers stay listed.
+  useEffect(() => {
+    const meta = document.createElement('meta')
+    meta.name = 'robots'
+    meta.content = 'noindex'
+    document.head.appendChild(meta)
+    return () => meta.remove()
+  }, [])
   return (
     <div className="grid min-h-screen place-items-center bg-[#f5f5f7] px-6 text-center text-[#120a16]">
       <div>

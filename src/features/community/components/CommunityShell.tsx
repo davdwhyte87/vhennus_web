@@ -5,6 +5,24 @@ import Logo from '../../../Shared/components/Logo'
 import { useAuthStore } from '../../auth/useAuthStore'
 import type { CommunityGroup } from '../communityGroups'
 
+declare global {
+  interface Window {
+    /** X (Twitter) pixel, loaded in index.html. Missing if an ad blocker stopped it. */
+    twq?: (...args: unknown[]) => void
+  }
+}
+
+/** X Ads conversion event "Tapped Join group" (from X Ads Manager > Events Manager). */
+const X_JOIN_GROUP_EVENT = 'tw-rmjk8-rmjs9'
+
+function trackJoinGroup() {
+  try {
+    window.twq?.('event', X_JOIN_GROUP_EVENT, {})
+  } catch {
+    /* tracking must never stop the group from opening */
+  }
+}
+
 /** Public page frame: top bar, content, footer. Works signed in or signed out. */
 export default function CommunityShell({ children }: { children: ReactNode }) {
   const isLoggedIn = useAuthStore((state) => state.isLoggedIn())
@@ -90,6 +108,7 @@ export function JoinButton({
       href={group.url}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={trackJoinGroup}
       style={style}
       className={`inline-flex items-center justify-center gap-2 rounded-full bg-[var(--btn)] px-7 py-4 text-[16px] font-semibold text-white transition-colors hover:bg-[var(--btn-hover)] ${className}`}
     >
