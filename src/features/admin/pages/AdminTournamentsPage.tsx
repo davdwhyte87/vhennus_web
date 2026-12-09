@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { toast } from 'react-toastify'
-import { ExternalLink, Loader2, Pencil, Plus } from 'lucide-react'
+import { ExternalLink, Loader2, Pencil, Plus, ShieldAlert } from 'lucide-react'
 import AppCard from '../../../Shared/components/AppCard.tsx'
 import PageHeader from '../../../Shared/components/PageHeader.tsx'
 import {
@@ -13,6 +13,7 @@ import {
   type Tournament,
 } from '../../games/api.ts'
 import { StatusPill, fmtDate } from '../../games/components/gameUi.tsx'
+import TournamentReviewPanel from './TournamentReviewPanel.tsx'
 
 /** `<input type="datetime-local">` works in local time; the API wants UTC ISO. */
 const toLocalInput = (iso: string) => {
@@ -62,6 +63,7 @@ export default function AdminTournamentsPage() {
   const [loading, setLoading] = useState(true)
   const [form, setForm] = useState<Form | null>(null)
   const [saving, setSaving] = useState(false)
+  const [reviewing, setReviewing] = useState<string | null>(null)
 
   const load = async () => {
     try {
@@ -220,7 +222,8 @@ export default function AdminTournamentsPage() {
             <p className="p-5 text-[14px] text-[#5e5668]">No tournaments yet.</p>
           ) : (
             items.map((t, i) => (
-              <div key={t.id} className={`flex flex-wrap items-center gap-3 px-4 py-3.5 ${i > 0 ? 'border-t border-[#e9e9ec]' : ''}`}>
+              <div key={t.id} className={i > 0 ? 'border-t border-[#e9e9ec]' : ''}>
+              <div className="flex flex-wrap items-center gap-3 px-4 py-3.5">
                 <div className="min-w-0 basis-full sm:flex-1 sm:basis-auto">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="truncate text-[15px] font-semibold">{t.title}</p>
@@ -239,9 +242,20 @@ export default function AdminTournamentsPage() {
                 >
                   <ExternalLink className="h-3.5 w-3.5" /> Leaderboard
                 </a>
+                <button
+                  type="button"
+                  onClick={() => setReviewing(reviewing === t.id ? null : t.id)}
+                  className={`flex items-center gap-1 rounded-full border px-3 py-1.5 text-[13px] font-semibold ${
+                    reviewing === t.id ? 'border-[#120a16] bg-[#120a16] text-white' : 'border-[#e9e9ec]'
+                  }`}
+                >
+                  <ShieldAlert className="h-3.5 w-3.5" /> Review
+                </button>
                 <button type="button" onClick={() => edit(t)} className="flex items-center gap-1 rounded-full border border-[#e9e9ec] px-3 py-1.5 text-[13px] font-semibold">
                   <Pencil className="h-3.5 w-3.5" /> Edit
                 </button>
+              </div>
+              {reviewing === t.id && <TournamentReviewPanel tournamentId={t.id} />}
               </div>
             ))
           )}

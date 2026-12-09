@@ -88,9 +88,9 @@
       var buildUrl = "Build";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/VhennusWeb.data.unityweb",
-        frameworkUrl: buildUrl + "/VhennusWeb.framework.js.unityweb",
-        codeUrl: buildUrl + "/VhennusWeb.wasm.unityweb",
+        dataUrl: buildUrl + "/GoldenRush-20261210.data.unityweb",
+        frameworkUrl: buildUrl + "/GoldenRush-20261210.framework.js.unityweb",
+        codeUrl: buildUrl + "/GoldenRush-20261210.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "Golden Rush",
@@ -102,7 +102,7 @@
 
       var fill = document.querySelector("#fill"), label = document.querySelector("#label");
       var script = document.createElement("script");
-      script.src = buildUrl + "/VhennusWeb.loader.js";
+      script.src = buildUrl + "/GoldenRush-20261210.loader.js";
       script.onload = function () {
         createUnityInstance(canvas, config, function (progress) {
           var pct = Math.round(progress * 100);

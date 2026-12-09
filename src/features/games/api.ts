@@ -162,8 +162,65 @@ export const submitRunAPI = async (
 ): Promise<GenericResponse<SubmitRunResp>> =>
   (await api.post(`${BASE}/run/${encodeURIComponent(runId)}/submit`, body)).data
 
+/** Progress report sent every ~15 s while a run is in play (anti-cheat). */
+export const checkpointRunAPI = async (
+  runId: string,
+  body: { run_token: string; seq: number; distance: number; coins: number; state: string },
+): Promise<GenericResponse<boolean>> =>
+  (await api.post(`${BASE}/run/${encodeURIComponent(runId)}/checkpoint`, body)).data
+
 export const getActivityAPI = async (): Promise<GenericResponse<ActivityResp>> =>
   (await api.get(`${BASE}/activity`)).data
+
+/** Admin anti-cheat review: a leaderboard place with its best run's details. */
+export interface ReviewRow {
+  rank: number
+  user_name: string
+  name?: string | null
+  best_score: number
+  attempts_used: number
+  run_id?: string | null
+  took_ms?: number | null
+  /** Run time reported by the game; should match took_ms within seconds. */
+  game_ms?: number | null
+  fastest_possible_ms: number
+  too_fast: boolean
+  checkpoints?: number | null
+  review_flag?: string | null
+  flagged_runs: number
+}
+
+export interface RunLogEntry {
+  seq: number
+  at_ms: number
+  distance: number
+  coins: number
+  state: string
+  note?: string
+}
+
+export interface RunDetail {
+  id: string
+  user_name: string
+  tournament_id?: string | null
+  status: string
+  score?: number | null
+  duration_ms?: number | null
+  issued_at: string
+  submitted_at?: string | null
+  took_ms?: number | null
+  fastest_possible_ms: number
+  too_fast: boolean
+  checkpoints: number
+  review_flag?: string | null
+  log: RunLogEntry[]
+}
+
+export const adminTournamentReviewAPI = async (id: string, limit = 10): Promise<GenericResponse<ReviewRow[]>> =>
+  (await api.get(`${BASE}/admin/tournaments/${encodeURIComponent(id)}/review`, { params: { limit } })).data
+
+export const adminRunDetailAPI = async (runId: string): Promise<GenericResponse<RunDetail>> =>
+  (await api.get(`${BASE}/admin/runs/${encodeURIComponent(runId)}`)).data
 
 export const adminListTournamentsAPI = async (): Promise<GenericResponse<Tournament[]>> =>
   (await api.get(`${BASE}/admin/tournaments`)).data

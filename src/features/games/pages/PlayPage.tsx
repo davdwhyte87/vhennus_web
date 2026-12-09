@@ -7,6 +7,7 @@ import {
   getTournamentAPI,
   startRunAPI,
   submitRunAPI,
+  checkpointRunAPI,
   type Game,
   type SubmitRunResp,
   type TournamentDetail,
@@ -21,6 +22,8 @@ import { fmtScore, ordinal } from '../components/gameUi'
  *   { type: 'vhennus:menu' }          (main menu showing; a run in progress was abandoned)
  *   { type: 'vhennus:run_started' }
  *   { type: 'vhennus:run_ended', score: number, durationMs?: number }
+ *   { type: 'vhennus:checkpoint', seq: number, distance: number, coins: number, state: string }
+ *                                    (every ~15 s while playing; forwarded to the server for anti-cheat)
  *
  * Each run gets a single-use token from the server when it starts (a tournament attempt is
  * used at that moment), and the score is sent with that token when it ends. A run that is
@@ -143,7 +146,15 @@ export default function PlayPage() {
     const onMessage = (ev: MessageEvent) => {
       if (ev.source !== frameRef.current?.contentWindow) return
       if (ev.origin !== gameOrigin) return
-      const msg = ev.data as { type?: string; score?: number; durationMs?: number }
+      const msg = ev.data as {
+        type?: string
+        score?: number
+        durationMs?: number
+        seq?: number
+        distance?: number
+        coins?: number
+        state?: string
+      }
       if (!msg || typeof msg.type !== 'string') return
       if (msg.type === 'vhennus:ready') setFrameReady(true)
       if (msg.type === 'vhennus:menu') {
@@ -157,6 +168,19 @@ export default function PlayPage() {
         // A run that started while another was still open (pause → Restart) is a new attempt.
         if (runRef.current || startingRef.current) dropRun()
         startingRef.current = beginRun()
+      }
+      if (msg.type === 'vhennus:checkpoint' && typeof msg.seq === 'number' && typeof msg.distance === 'number') {
+        const run = runRef.current
+        if (run) {
+          // Fire and forget: a missed checkpoint is fine, the server allows for gaps.
+          checkpointRunAPI(run.runId, {
+            run_token: run.token,
+            seq: msg.seq,
+            distance: msg.distance,
+            coins: typeof msg.coins === 'number' ? msg.coins : 0,
+            state: typeof msg.state === 'string' ? msg.state : 'running',
+          }).catch(() => {})
+        }
       }
       if (msg.type === 'vhennus:run_ended' && typeof msg.score === 'number') {
         setInRun(false)
