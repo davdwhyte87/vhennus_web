@@ -141,8 +141,9 @@ export const getGameAPI = async (slug: string): Promise<GenericResponse<GameDeta
 export const getTournamentAPI = async (id: string): Promise<GenericResponse<TournamentDetail>> =>
   (await api.get(`${BASE}/tournament/${encodeURIComponent(id)}`)).data
 
-export const joinTournamentAPI = async (id: string): Promise<GenericResponse<TournamentEntry>> =>
-  (await api.post(`${BASE}/tournament/${encodeURIComponent(id)}/join`)).data
+/** `ref`: username from the invite link the player came from (the server checks it). */
+export const joinTournamentAPI = async (id: string, ref?: string | null): Promise<GenericResponse<TournamentEntry>> =>
+  (await api.post(`${BASE}/tournament/${encodeURIComponent(id)}/join`, ref ? { ref } : {})).data
 
 export const getLeaderboardAPI = async (
   id: string,
@@ -215,6 +216,42 @@ export interface RunDetail {
   review_flag?: string | null
   log: RunLogEntry[]
 }
+
+/** Admin referrals: one friend who joined through an invite link. */
+export interface ReferredFriend {
+  user_name: string
+  name?: string | null
+  image?: string | null
+  joined_at: string
+  runs: number
+  best_score?: number | null
+  /** Account created within 3 days before joining. */
+  is_new: boolean
+  /** Played at least one run. */
+  counts: boolean
+}
+
+export interface Referrer {
+  user_name: string
+  name?: string | null
+  image?: string | null
+  rank?: number | null
+  best_score?: number | null
+  joined: number
+  played: number
+  new_accounts: number
+  existing_accounts: number
+  latest_invite_at: string
+  friends: ReferredFriend[]
+}
+
+export interface ReferralsResp {
+  summary: { referrers: number; joined: number; played: number; new_accounts: number }
+  referrers: Referrer[]
+}
+
+export const adminTournamentReferralsAPI = async (id: string): Promise<GenericResponse<ReferralsResp>> =>
+  (await api.get(`${BASE}/admin/tournaments/${encodeURIComponent(id)}/referrals`)).data
 
 export const adminTournamentReviewAPI = async (id: string, limit = 10): Promise<GenericResponse<ReviewRow[]>> =>
   (await api.get(`${BASE}/admin/tournaments/${encodeURIComponent(id)}/review`, { params: { limit } })).data

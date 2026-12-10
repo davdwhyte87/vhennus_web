@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { toast } from 'react-toastify'
-import { ArrowLeft, CalendarClock, Check, Play, RefreshCw, Repeat, Trophy, Users } from 'lucide-react'
+import { ArrowLeft, CalendarClock, Check, Play, RefreshCw, Repeat, Share2, Trophy, UserPlus, Users } from 'lucide-react'
 import Avatar from '../../../Shared/components/Avatar'
 import { useAuthStore } from '../../auth/useAuthStore'
 import {
@@ -14,6 +14,8 @@ import {
   type TournamentDetail,
 } from '../api'
 import { RankBadge, Spinner, StatusPill, fmtDate, fmtScore, medalColor, ordinal, timeUntil } from '../components/gameUi'
+import InviteSheet from '../components/InviteSheet'
+import { clearInvite, getInvite, inviteLink } from '../referral'
 
 export default function TournamentPage() {
   const { id = '' } = useParams()
@@ -24,6 +26,10 @@ export default function TournamentPage() {
   const [error, setError] = useState<string | null>(null)
   const [joining, setJoining] = useState(false)
   const [refreshing, setRefreshing] = useState(false)
+  const [inviteOpen, setInviteOpen] = useState(false)
+  // Who invited this player here (remembered from an invite link for a few days).
+  const storedInvite = useMemo(() => getInvite(id), [id])
+  const invitedBy = storedInvite && storedInvite !== me ? storedInvite : null
 
   const load = useCallback(async () => {
     try {
@@ -51,13 +57,15 @@ export default function TournamentPage() {
 
   const { tournament: t, game, my_entry, my_rank, attempts_left, podium } = data
   const joined = !!my_entry
+  const open = t.status === 'LIVE' || t.status === 'UPCOMING'
   const banner = t.banner_url || game.banner_url || game.cover_url
   const outOfAttempts = attempts_left !== null && attempts_left <= 0
 
   const join = async () => {
     setJoining(true)
     try {
-      await joinTournamentAPI(t.id)
+      await joinTournamentAPI(t.id, invitedBy)
+      clearInvite(t.id)
       toast.success("You're in!")
       await load()
     } catch (e) {
@@ -88,6 +96,17 @@ export default function TournamentPage() {
         </button>
         <p className="text-[18px] font-bold">Tournament</p>
       </div>
+
+      {!joined && open && invitedBy && (
+        <div className="mb-4 flex items-center gap-3 rounded-[18px] bg-[#f4eefb] px-3.5 py-3">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#6e1fa3] text-[16px] font-bold uppercase text-white">
+            {invitedBy.charAt(0)}
+          </span>
+          <p className="text-[14px] leading-[1.4] text-[#2d2435]">
+            <b className="text-[#120a16]">@{invitedBy}</b> invited you to play in this tournament.
+          </p>
+        </div>
+      )}
 
       {/* Banner */}
       <div className="relative h-[190px] overflow-hidden rounded-[24px] bg-[#2e180a] sm:h-[240px]">
@@ -254,9 +273,45 @@ export default function TournamentPage() {
             )}
           </section>
 
+          {open && joined && me && (
+            <section className="flex flex-col gap-3.5 rounded-[22px] bg-[#f4eefb] p-[18px]">
+              <div className="flex items-start gap-3">
+                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-[14px] bg-white text-[#6e1fa3]">
+                  <UserPlus className="h-[22px] w-[22px]" />
+                </div>
+                <div>
+                  <p className="text-[16px] font-bold">Invite friends</p>
+                  <p className="mt-1 text-[14px] leading-[1.45] text-[#4f4659]">
+                    Share your link. Friends count once they join this tournament and play a run.
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setInviteOpen(true)}
+                className="flex h-12 items-center justify-center gap-2 rounded-full border border-[#d9c7ee] bg-white text-[15px] font-semibold text-[#6e1fa3] hover:border-[#6e1fa3]"
+              >
+                <Share2 className="h-4 w-4" /> Share invite link
+              </button>
+            </section>
+          )}
+          {open && !joined && (
+            <section className="flex items-start gap-3 rounded-[22px] border border-dashed border-[#d9c7ee] px-[18px] py-4">
+              <div className="grid h-9 w-9 shrink-0 place-items-center rounded-[12px] bg-[#f4eefb] text-[#6e1fa3]">
+                <UserPlus className="h-[18px] w-[18px]" />
+              </div>
+              <div>
+                <p className="text-[15px] font-bold">Invite friends</p>
+                <p className="mt-0.5 text-[13px] leading-[1.45] text-[#4f4659]">Join this tournament to get your own invite link.</p>
+              </div>
+            </section>
+          )}
           <HowItWorks t={t} className="hidden lg:block" />
         </div>
       </div>
+      {inviteOpen && me && (
+        <InviteSheet link={inviteLink(t.id, me)} tournamentTitle={t.title} onClose={() => setInviteOpen(false)} />
+      )}
     </div>
   )
 }

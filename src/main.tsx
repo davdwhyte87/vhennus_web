@@ -7,7 +7,10 @@ import { LikedPostsProvider } from './features/Feed/Components/LikedPostContext.
 import { WSChatProvider } from './features/chats/socket.tsx';
 import { WSGroupProvider } from './features/groups/socket.tsx';
 import { initPwaInstallCapture, registerServiceWorker } from './Shared/pwaInstall.ts';
+import { captureInviteFromUrl } from './features/games/referral.ts';
 
+// Before routing: a login redirect would drop a tournament invite's ?ref=
+captureInviteFromUrl();
 initPwaInstallCapture();
 registerServiceWorker();
 

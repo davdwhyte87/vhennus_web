@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { toast } from 'react-toastify'
-import { ExternalLink, Loader2, Pencil, Plus, ShieldAlert } from 'lucide-react'
+import { ExternalLink, Loader2, Pencil, Plus, ShieldAlert, UserPlus } from 'lucide-react'
 import AppCard from '../../../Shared/components/AppCard.tsx'
 import PageHeader from '../../../Shared/components/PageHeader.tsx'
 import {
@@ -14,6 +14,7 @@ import {
 } from '../../games/api.ts'
 import { StatusPill, fmtDate } from '../../games/components/gameUi.tsx'
 import TournamentReviewPanel from './TournamentReviewPanel.tsx'
+import TournamentReferralsPanel from './TournamentReferralsPanel.tsx'
 
 /** `<input type="datetime-local">` works in local time; the API wants UTC ISO. */
 const toLocalInput = (iso: string) => {
@@ -63,7 +64,10 @@ export default function AdminTournamentsPage() {
   const [loading, setLoading] = useState(true)
   const [form, setForm] = useState<Form | null>(null)
   const [saving, setSaving] = useState(false)
-  const [reviewing, setReviewing] = useState<string | null>(null)
+  // One panel open at a time under a tournament: its anti-cheat review or its referrals.
+  const [panel, setPanel] = useState<{ id: string; kind: 'review' | 'referrals' } | null>(null)
+  const togglePanel = (id: string, kind: 'review' | 'referrals') =>
+    setPanel((p) => (p && p.id === id && p.kind === kind ? null : { id, kind }))
 
   const load = async () => {
     try {
@@ -244,18 +248,28 @@ export default function AdminTournamentsPage() {
                 </a>
                 <button
                   type="button"
-                  onClick={() => setReviewing(reviewing === t.id ? null : t.id)}
+                  onClick={() => togglePanel(t.id, 'review')}
                   className={`flex items-center gap-1 rounded-full border px-3 py-1.5 text-[13px] font-semibold ${
-                    reviewing === t.id ? 'border-[#120a16] bg-[#120a16] text-white' : 'border-[#e9e9ec]'
+                    panel?.id === t.id && panel.kind === 'review' ? 'border-[#120a16] bg-[#120a16] text-white' : 'border-[#e9e9ec]'
                   }`}
                 >
                   <ShieldAlert className="h-3.5 w-3.5" /> Review
+                </button>
+                <button
+                  type="button"
+                  onClick={() => togglePanel(t.id, 'referrals')}
+                  className={`flex items-center gap-1 rounded-full border px-3 py-1.5 text-[13px] font-semibold ${
+                    panel?.id === t.id && panel.kind === 'referrals' ? 'border-[#120a16] bg-[#120a16] text-white' : 'border-[#e9e9ec]'
+                  }`}
+                >
+                  <UserPlus className="h-3.5 w-3.5" /> Referrals
                 </button>
                 <button type="button" onClick={() => edit(t)} className="flex items-center gap-1 rounded-full border border-[#e9e9ec] px-3 py-1.5 text-[13px] font-semibold">
                   <Pencil className="h-3.5 w-3.5" /> Edit
                 </button>
               </div>
-              {reviewing === t.id && <TournamentReviewPanel tournamentId={t.id} />}
+              {panel?.id === t.id && panel.kind === 'review' && <TournamentReviewPanel tournamentId={t.id} />}
+              {panel?.id === t.id && panel.kind === 'referrals' && <TournamentReferralsPanel tournamentId={t.id} title={t.title} />}
               </div>
             ))
           )}
