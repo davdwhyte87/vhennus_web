@@ -140,6 +140,10 @@ export const listGamesAPI = async (): Promise<GenericResponse<GameListItem[]>> =
 export const getGameAPI = async (slug: string): Promise<GenericResponse<GameDetail>> =>
   (await api.get(`${BASE}/detail/${encodeURIComponent(slug)}`)).data
 
+/** Same game page data for signed-out visitors (no login; my_best_practice is always 0). */
+export const getPublicGameAPI = async (slug: string): Promise<GenericResponse<GameDetail>> =>
+  (await api.get(`/api/v1/games/detail/${encodeURIComponent(slug)}`)).data
+
 export const getTournamentAPI = async (id: string): Promise<GenericResponse<TournamentDetail>> =>
   (await api.get(`${BASE}/tournament/${encodeURIComponent(id)}`)).data
 

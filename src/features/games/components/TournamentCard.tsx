@@ -3,13 +3,23 @@ import { useNavigate } from 'react-router-dom'
 import type { Tournament } from '../api'
 import { StatusPill, whenLine } from './gameUi'
 
-export default function TournamentCard({ t, cover }: { t: Tournament; cover?: string }) {
+export default function TournamentCard({
+  t,
+  cover,
+  onOpen,
+}: {
+  t: Tournament
+  cover?: string
+  /** Opens the tournament; defaults to navigating there. The public game page sends signed-out visitors to sign up first. */
+  onOpen?: (path: string) => void
+}) {
   const navigate = useNavigate()
+  const open = onOpen ?? ((path: string) => navigate(path))
   const img = t.banner_url || cover
   return (
     <button
       type="button"
-      onClick={() => navigate(`/home/games/tournament/${t.id}`)}
+      onClick={() => open(`/home/games/tournament/${t.id}`)}
       className="flex w-full items-center gap-3.5 rounded-[20px] border border-[#e9e9ec] bg-white p-3 text-left transition-colors hover:border-[#120a16]"
     >
       <div className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-[#2e180a]">

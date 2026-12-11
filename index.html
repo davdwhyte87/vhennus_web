@@ -38,12 +38,13 @@
     fbq('init', '596613931235517');
     fbq('track', 'PageView');
     </script>
-    <noscript><img height="1" width="1" style="display:none" alt=""
-    src="https://www.facebook.com/tr?id=596613931235517&ev=PageView&noscript=1"
-    /></noscript>
     <!-- End Meta Pixel Code -->
   </head>
   <body>
+    <!-- Meta Pixel fallback for visitors without JavaScript (must sit in body: Vite rejects <img> inside <noscript> in head) -->
+    <noscript><img height="1" width="1" style="display:none" alt=""
+    src="https://www.facebook.com/tr?id=596613931235517&ev=PageView&noscript=1"
+    /></noscript>
     <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
     <!--
       Plain-text version of the homepage, shown until the app loads (React replaces it).

@@ -1,14 +1,27 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, ChevronRight, Play, Trophy } from 'lucide-react'
-import { getGameAPI, apiError, type GameDetail } from '../api'
+import { getGameAPI, getPublicGameAPI, apiError, type GameDetail } from '../api'
 import { Spinner, fmtScore } from '../components/gameUi'
 import TournamentCard from '../components/TournamentCard'
 import { trackMeta } from '../../../Shared/metaPixel'
+import { useAuthStore } from '../../auth/useAuthStore'
+import { saveRedirect } from '../../auth/redirect'
 
+/**
+ * Public game page: anyone can see the game and its tournaments (it's where the ads land).
+ * Playing and joining a tournament need an account, so signed-out visitors go to sign up
+ * first and come back to what they tapped.
+ */
 export default function GameDetailsPage() {
   const { slug = '' } = useParams()
   const navigate = useNavigate()
+  const isLoggedIn = useAuthStore((s) => s.isLoggedIn())
+  const goSignedIn = (path: string) => {
+    if (isLoggedIn) return navigate(path)
+    saveRedirect(path)
+    navigate(`/signup?next=${encodeURIComponent(path)}`)
+  }
   const [data, setData] = useState<GameDetail | null>(null)
   const [error, setError] = useState<string | null>(null)
 
@@ -18,10 +31,10 @@ export default function GameDetailsPage() {
   const [shot, setShot] = useState(0)
 
   useEffect(() => {
-    getGameAPI(slug)
+    ;(isLoggedIn ? getGameAPI(slug) : getPublicGameAPI(slug))
       .then((r) => setData(r.data ?? null))
       .catch((e) => setError(apiError(e, 'Could not load this game')))
-  }, [slug])
+  }, [slug, isLoggedIn])
 
   if (error) return <p className="px-4 py-16 text-center text-[#5e5668]">{error}</p>
   if (!data) return <Spinner label="Loading..." />
@@ -36,8 +49,8 @@ export default function GameDetailsPage() {
       <div className="mb-4 flex items-center gap-3">
         <button
           type="button"
-          onClick={() => navigate('/home/games')}
-          aria-label="Back to games"
+          onClick={() => navigate(isLoggedIn ? '/home/games' : '/')}
+          aria-label={isLoggedIn ? 'Back to games' : 'Back to home'}
           className="grid h-10 w-10 place-items-center rounded-full border border-[#e9e9ec] bg-white hover:border-[#120a16]"
         >
           <ArrowLeft className="h-5 w-5" />
@@ -95,13 +108,17 @@ export default function GameDetailsPage() {
               <div className="min-w-0 flex-1">
                 <p className="text-[16px] font-bold">Play</p>
                 <p className="text-[13px] text-[#8e8496]">
-                  {data.my_best_practice > 0 ? `Your best: ${fmtScore(data.my_best_practice)}` : 'Practise as often as you like'}
+                  {!isLoggedIn
+                    ? 'Create a free account to play'
+                    : data.my_best_practice > 0
+                      ? `Your best: ${fmtScore(data.my_best_practice)}`
+                      : 'Practise as often as you like'}
                 </p>
               </div>
             </div>
             <button
               type="button"
-              onClick={() => navigate(`/play/${game.slug}`)}
+              onClick={() => goSignedIn(`/play/${game.slug}`)}
               className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-[#6e1fa3] py-3 text-[15px] font-semibold text-white hover:bg-[#5b1a8a]"
             >
               <Play className="h-4 w-4" /> Play now
@@ -115,14 +132,14 @@ export default function GameDetailsPage() {
               </span>
               <div className="min-w-0 flex-1">
                 <p className="text-[16px] font-bold">Tournaments</p>
-                <p className="text-[13px] text-[#8e8496]">Free to join · best score wins</p>
+                <p className="text-[13px] text-[#8e8496]">{isLoggedIn ? 'Free to join · best score wins' : 'Free to join with an account · best score wins'}</p>
               </div>
             </div>
             <div className="mt-3.5 flex flex-col gap-2.5">
               {active.length === 0 ? (
                 <p className="rounded-2xl bg-[#f5f5f7] px-3.5 py-3 text-[14px] text-[#5e5668]">No tournament right now. Check back soon.</p>
               ) : (
-                active.map((t) => <TournamentCard key={t.id} t={t} cover={game.cover_url} />)
+                active.map((t) => <TournamentCard key={t.id} t={t} cover={game.cover_url} onOpen={goSignedIn} />)
               )}
             </div>
           </div>
@@ -134,7 +151,7 @@ export default function GameDetailsPage() {
           <h2 className="mb-3 text-[13px] font-bold uppercase tracking-[0.06em] text-[#8e8496]">Past tournaments</h2>
           <div className="grid gap-2.5 md:grid-cols-2">
             {past.map((t) => (
-              <TournamentCard key={t.id} t={t} cover={game.cover_url} />
+              <TournamentCard key={t.id} t={t} cover={game.cover_url} onOpen={goSignedIn} />
             ))}
           </div>
         </section>

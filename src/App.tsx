@@ -10,6 +10,7 @@ import LandingPage from './features/home/pages/HomePage.tsx'
 // Layouts stay eager (tiny).
 import HomeLayout from './layouts/HomeLayout.tsx'
 import AdminLayout from './layouts/AdminLayout.tsx'
+import GamePageLayout from './layouts/GamePageLayout.tsx'
 import ProtectedLayout from './features/auth/components/ProtectedRoutesLayout.tsx'
 import GlobalPushListener from './Shared/GlobalPushListener.tsx'
 import { MetaPixelPageViews } from './Shared/metaPixel.ts'
@@ -121,6 +122,10 @@ const App: React.FC = () => {
           <Route path="community" element={<CommunityPage />} />
           <Route path="community/whatsapp" element={<CommunityGroupPage platform="whatsapp" />} />
           <Route path="community/facebook" element={<CommunityGroupPage platform="facebook" />} />
+          {/* Public game page (ads land here); playing and joining tournaments still need login */}
+          <Route element={<GamePageLayout />}>
+            <Route path="home/games/:slug" element={<GameDetailsPage />} />
+          </Route>
 
           <Route element={<ProtectedLayout />}>
             <Route element={<HomeLayout />}>
@@ -135,7 +140,6 @@ const App: React.FC = () => {
               <Route path="home/games" element={<GamesPage />} />
               <Route path="home/games/activity" element={<GameActivityPage />} />
               <Route path="home/games/tournament/:id" element={<TournamentPage />} />
-              <Route path="home/games/:slug" element={<GameDetailsPage />} />
               <Route path="home/membership" element={<MembershipPage />} />
               <Route
                 path="home/membership/badges"
