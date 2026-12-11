@@ -39,24 +39,34 @@ const SingleChatPage: React.FC = () => {
         setMessage(e.target.value)
     }
 
-    const getChats = async () => {
-        try {
-            const resp = await getChatsAPI2(id || "")
-            setMessages(resp.data.chat_pair.id, resp.data.chats)
-            setChatPair(resp.data.chat_pair)
-            upsertPair(resp.data.chat_pair)
-        } catch (err) {
-            if (axios.isAxiosError(err)) {
-                console.error("Error getting chats", err.response?.data?.message);
-            } else {
-                console.error("Error getting chats", err);
+    // Load the conversation whenever the person in the URL changes. On desktop the chat list
+    // stays on screen and clicking another chat only changes the URL, so this page is reused:
+    // drop the previous chat's state, and ignore a late reply for a chat we've already left.
+    useEffect(() => {
+        let current = true
+        setChatPair(null)
+        setReplyTarget(null)
+        setMessage("")
+        const load = async () => {
+            try {
+                const resp = await getChatsAPI2(id || "")
+                if (!current) return
+                setMessages(resp.data.chat_pair.id, resp.data.chats)
+                setChatPair(resp.data.chat_pair)
+                upsertPair(resp.data.chat_pair)
+            } catch (err) {
+                if (axios.isAxiosError(err)) {
+                    console.error("Error getting chats", err.response?.data?.message);
+                } else {
+                    console.error("Error getting chats", err);
+                }
             }
         }
-    }
-
-    useEffect(() => {
-        getChats()
-    }, [])
+        load()
+        return () => {
+            current = false
+        }
+    }, [id, setMessages, upsertPair])
 
     // Mark this conversation read when opened and as new messages arrive.
     // The server pushes fresh unread counts to every tab in return.
