@@ -12,6 +12,7 @@ import HomeLayout from './layouts/HomeLayout.tsx'
 import AdminLayout from './layouts/AdminLayout.tsx'
 import ProtectedLayout from './features/auth/components/ProtectedRoutesLayout.tsx'
 import GlobalPushListener from './Shared/GlobalPushListener.tsx'
+import { MetaPixelPageViews } from './Shared/metaPixel.ts'
 
 // Everything else is route-split so landing visitors don't download the app.
 const FeedHomePage = lazy(() => import('./features/Feed/pages/HomePage.tsx'))
@@ -106,6 +107,7 @@ const App: React.FC = () => {
       future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
     >
       <ScrollToTop />
+      <MetaPixelPageViews />
       <GlobalPushListener />
       <Suspense fallback={<RouteFallback />}>
         <Routes>

@@ -4,6 +4,7 @@ import { Link, NavLink } from 'react-router-dom'
 import Logo from '../../../Shared/components/Logo'
 import { useAuthStore } from '../../auth/useAuthStore'
 import type { CommunityGroup } from '../communityGroups'
+import { trackMeta } from '../../../Shared/metaPixel'
 
 declare global {
   interface Window {
@@ -18,6 +19,7 @@ const X_JOIN_GROUP_EVENT = 'tw-rmjk8-rmjs9'
 function trackJoinGroup() {
   try {
     window.twq?.('event', X_JOIN_GROUP_EVENT, {})
+    trackMeta('Lead', { content_name: 'Join community group' })
   } catch {
     /* tracking must never stop the group from opening */
   }

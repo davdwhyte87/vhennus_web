@@ -14,6 +14,7 @@ import {
   type TournamentDetail,
 } from '../api'
 import { fmtScore, ordinal } from '../components/gameUi'
+import { trackMetaCustom } from '../../../Shared/metaPixel'
 
 /**
  * Hosts a game build in a full-screen iframe and relays its runs to the server.
@@ -69,6 +70,7 @@ export default function PlayPage() {
   const startingRef = useRef<Promise<ActiveRun | null> | null>(null)
   /** Bumped whenever a run is dropped, so a late token for an old run is ignored. */
   const runGenRef = useRef(0)
+  const trackedStartRef = useRef(false)
 
   useEffect(() => {
     getGameAPI(slug)
@@ -110,6 +112,10 @@ export default function PlayPage() {
       if (!r.data) return null
       const run = { runId: r.data.run_id, token: r.data.run_token, startedAt: Date.now() }
       if (gen === runGenRef.current) runRef.current = run
+      if (!trackedStartRef.current) {
+        trackedStartRef.current = true
+        trackMetaCustom('StartGame', { game: slug, tournament: tournamentId ?? undefined })
+      }
       setAttemptsLeft((a) => (a === null ? a : Math.max(0, a - 1)))
       return run
     } catch (e) {

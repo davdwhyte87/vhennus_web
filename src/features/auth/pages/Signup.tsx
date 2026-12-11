@@ -9,6 +9,7 @@ import AppButton from '../../../Shared/components/Button'
 import AppInput from '../../../Shared/components/AppInput'
 import AuthLayout from '../components/AuthLayout'
 import { saveRedirect, safeNext, withNext } from '../redirect'
+import { trackMeta } from '../../../Shared/metaPixel'
 
 export default function SignupPage() {
   const authStore = useAuthStore()
@@ -48,6 +49,7 @@ export default function SignupPage() {
       }
       await signup(data)
       authStore.setState({ emailToBeVerified: authStore.email })
+      trackMeta('CompleteRegistration')
       toast.success('Account created. Check your email for a verification code.')
       // Keep the destination through email confirmation.
       saveRedirect(safeNext(new URLSearchParams(location.search).get('next')))

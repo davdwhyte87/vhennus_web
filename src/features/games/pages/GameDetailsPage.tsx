@@ -4,12 +4,17 @@ import { ArrowLeft, ChevronRight, Play, Trophy } from 'lucide-react'
 import { getGameAPI, apiError, type GameDetail } from '../api'
 import { Spinner, fmtScore } from '../components/gameUi'
 import TournamentCard from '../components/TournamentCard'
+import { trackMeta } from '../../../Shared/metaPixel'
 
 export default function GameDetailsPage() {
   const { slug = '' } = useParams()
   const navigate = useNavigate()
   const [data, setData] = useState<GameDetail | null>(null)
   const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (slug) trackMeta('ViewContent', { content_ids: [slug], content_type: 'game' })
+  }, [slug])
   const [shot, setShot] = useState(0)
 
   useEffect(() => {
