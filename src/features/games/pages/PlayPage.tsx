@@ -8,6 +8,7 @@ import {
   startRunAPI,
   submitRunAPI,
   checkpointRunAPI,
+  claimBearAPI,
   type Game,
   type SubmitRunResp,
   type TournamentDetail,
@@ -24,6 +25,13 @@ import { fmtScore, ordinal } from '../components/gameUi'
  *   { type: 'vhennus:run_ended', score: number, durationMs?: number }
  *   { type: 'vhennus:checkpoint', seq: number, distance: number, coins: number, state: string }
  *                                    (every ~15 s while playing; forwarded to the server for anti-cheat)
+ *   { type: 'vhennus:bear_caught', offerId: string }   (the player caught the blue teddy bear)
+ *
+ * Page → game messages (frame.contentWindow.postMessage):
+ *   { type: 'vhennus:bear', offerId: string, prize: number }  (the server answered a checkpoint with a
+ *                                    bear: show it on the track. Only the server decides this.)
+ *   { type: 'vhennus:bear_won', prize: number }   (the claim went through)
+ *   { type: 'vhennus:bear_lost' }                 (the claim failed: too late, or not this run)
  *
  * Each run gets a single-use token from the server when it starts (a tournament attempt is
  * used at that moment), and the score is sent with that token when it ends. A run that is
@@ -51,6 +59,10 @@ export default function PlayPage() {
   const [blocker, setBlocker] = useState<Blocker | null>(null)
   const [attemptsLeft, setAttemptsLeft] = useState<number | null>(null)
   const [inRun, setInRun] = useState(false)
+  /** Prize (naira) if the player caught a blue teddy bear in the run that just ended. */
+  const [bearWon, setBearWon] = useState<number | null>(null)
+  /** Bear offers from the server, by offer id, with the run they belong to. */
+  const bearOffersRef = useRef(new Map<string, ActiveRun>())
 
   const frameRef = useRef<HTMLIFrameElement>(null)
   const runRef = useRef<ActiveRun | null>(null)
@@ -143,6 +155,7 @@ export default function PlayPage() {
   useEffect(() => {
     if (!game) return
     const gameOrigin = new URL(game.build_url, window.location.href).origin
+    const toGame = (data: unknown) => frameRef.current?.contentWindow?.postMessage(data, gameOrigin)
     const onMessage = (ev: MessageEvent) => {
       if (ev.source !== frameRef.current?.contentWindow) return
       if (ev.origin !== gameOrigin) return
@@ -154,6 +167,7 @@ export default function PlayPage() {
         distance?: number
         coins?: number
         state?: string
+        offerId?: string
       }
       if (!msg || typeof msg.type !== 'string') return
       if (msg.type === 'vhennus:ready') setFrameReady(true)
@@ -164,6 +178,7 @@ export default function PlayPage() {
       }
       if (msg.type === 'vhennus:run_started') {
         setResult(null)
+        setBearWon(null)
         setInRun(true)
         // A run that started while another was still open (pause → Restart) is a new attempt.
         if (runRef.current || startingRef.current) dropRun()
@@ -179,8 +194,36 @@ export default function PlayPage() {
             distance: msg.distance,
             coins: typeof msg.coins === 'number' ? msg.coins : 0,
             state: typeof msg.state === 'string' ? msg.state : 'running',
-          }).catch(() => {})
+          })
+            .then((r) => {
+              const bear = r.data && typeof r.data === 'object' ? r.data.bear : null
+              // Only show it if the player is still in the same run.
+              if (bear && runRef.current === run) {
+                bearOffersRef.current.set(bear.offer_id, run)
+                toGame({ type: 'vhennus:bear', offerId: bear.offer_id, prize: bear.prize })
+              }
+            })
+            .catch(() => {})
         }
+      }
+      if (msg.type === 'vhennus:bear_caught' && typeof msg.offerId === 'string') {
+        const offerId = msg.offerId
+        const run = bearOffersRef.current.get(offerId)
+        bearOffersRef.current.delete(offerId)
+        if (!run) {
+          toGame({ type: 'vhennus:bear_lost' })
+          return
+        }
+        claimBearAPI(run.runId, { run_token: run.token, offer_id: offerId })
+          .then((r) => {
+            if (r.data?.won) {
+              setBearWon(r.data.prize)
+              toGame({ type: 'vhennus:bear_won', prize: r.data.prize })
+            } else {
+              toGame({ type: 'vhennus:bear_lost' })
+            }
+          })
+          .catch(() => toGame({ type: 'vhennus:bear_lost' }))
       }
       if (msg.type === 'vhennus:run_ended' && typeof msg.score === 'number') {
         setInRun(false)
@@ -272,6 +315,17 @@ export default function PlayPage() {
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fdecea] px-3 py-1 text-[12px] font-bold text-[#d0342a]">
                 <AlertCircle className="h-3.5 w-3.5" /> Not counted
               </span>
+            )}
+            {bearWon !== null && (
+              <div className="mt-3 flex items-center gap-3 rounded-2xl bg-[#e8f1ff] px-4 py-3 text-left">
+                <img src="/games/golden-rush/blue-teddy.png" alt="" className="h-11 w-11 shrink-0 object-contain" />
+                <div>
+                  <p className="text-[15px] font-bold text-[#1d4fd7]">You caught the blue teddy bear!</p>
+                  <p className="mt-0.5 text-[13px] text-[#3b4a6b]">
+                    ₦{bearWon.toLocaleString()} is yours. The Vhennus team will send it to you.
+                  </p>
+                </div>
+              </div>
             )}
             <p className="mt-3 text-[13px] font-medium text-[#8e8496]">Score</p>
             <p className="text-[44px] font-bold leading-none tracking-[-0.03em] tabular-nums">{fmtScore(result.score)}</p>

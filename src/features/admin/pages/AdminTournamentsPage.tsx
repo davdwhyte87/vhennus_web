@@ -15,6 +15,7 @@ import {
 import { StatusPill, fmtDate } from '../../games/components/gameUi.tsx'
 import TournamentReviewPanel from './TournamentReviewPanel.tsx'
 import TournamentReferralsPanel from './TournamentReferralsPanel.tsx'
+import TournamentBearsPanel from './TournamentBearsPanel.tsx'
 
 /** `<input type="datetime-local">` works in local time; the API wants UTC ISO. */
 const toLocalInput = (iso: string) => {
@@ -65,8 +66,8 @@ export default function AdminTournamentsPage() {
   const [form, setForm] = useState<Form | null>(null)
   const [saving, setSaving] = useState(false)
   // One panel open at a time under a tournament: its anti-cheat review or its referrals.
-  const [panel, setPanel] = useState<{ id: string; kind: 'review' | 'referrals' } | null>(null)
-  const togglePanel = (id: string, kind: 'review' | 'referrals') =>
+  const [panel, setPanel] = useState<{ id: string; kind: 'review' | 'referrals' | 'bears' } | null>(null)
+  const togglePanel = (id: string, kind: 'review' | 'referrals' | 'bears') =>
     setPanel((p) => (p && p.id === id && p.kind === kind ? null : { id, kind }))
 
   const load = async () => {
@@ -264,12 +265,22 @@ export default function AdminTournamentsPage() {
                 >
                   <UserPlus className="h-3.5 w-3.5" /> Referrals
                 </button>
+                <button
+                  type="button"
+                  onClick={() => togglePanel(t.id, 'bears')}
+                  className={`flex items-center gap-1 rounded-full border px-3 py-1.5 text-[13px] font-semibold ${
+                    panel?.id === t.id && panel.kind === 'bears' ? 'border-[#120a16] bg-[#120a16] text-white' : 'border-[#e9e9ec]'
+                  }`}
+                >
+                  <img src="/games/golden-rush/blue-teddy.png" alt="" className="h-4 w-4 object-contain" /> Bears
+                </button>
                 <button type="button" onClick={() => edit(t)} className="flex items-center gap-1 rounded-full border border-[#e9e9ec] px-3 py-1.5 text-[13px] font-semibold">
                   <Pencil className="h-3.5 w-3.5" /> Edit
                 </button>
               </div>
               {panel?.id === t.id && panel.kind === 'review' && <TournamentReviewPanel tournamentId={t.id} />}
               {panel?.id === t.id && panel.kind === 'referrals' && <TournamentReferralsPanel tournamentId={t.id} title={t.title} />}
+              {panel?.id === t.id && panel.kind === 'bears' && <TournamentBearsPanel tournamentId={t.id} />}
               </div>
             ))
           )}

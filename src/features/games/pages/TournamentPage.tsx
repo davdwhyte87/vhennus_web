@@ -273,6 +273,29 @@ export default function TournamentPage() {
             )}
           </section>
 
+          {open && data.bears && (data.bears.available || data.bears.my_wins > 0) && (
+            <section className="flex items-start gap-3 rounded-[22px] bg-[#e8f1ff] p-[18px]">
+              <div className="grid h-11 w-11 shrink-0 place-items-center rounded-[14px] bg-white">
+                <img src="/games/golden-rush/blue-teddy.png" alt="" className="h-9 w-9 object-contain" />
+              </div>
+              <div>
+                <p className="text-[16px] font-bold text-[#1d4fd7]">
+                  {data.bears.my_wins === 0
+                    ? 'Find the blue teddy bear'
+                    : data.bears.my_wins === 1
+                      ? 'You found a blue teddy bear!'
+                      : `You found ${data.bears.my_wins} blue teddy bears!`}
+                </p>
+                <p className="mt-1 text-[14px] leading-[1.45] text-[#3b4a6b]">
+                  {data.bears.my_wins === 0
+                    ? `It's pure luck: it might run onto your track while you play. Catch it to win ₦${data.bears.prize.toLocaleString()}.`
+                    : `₦${data.bears.my_prize.toLocaleString()} is yours. The Vhennus team will send it to you.${
+                        data.bears.available ? ' Keep running, you could find another.' : ''
+                      }`}
+                </p>
+              </div>
+            </section>
+          )}
           {open && joined && me && (
             <section className="flex flex-col gap-3.5 rounded-[22px] bg-[#f4eefb] p-[18px]">
               <div className="flex items-start gap-3">

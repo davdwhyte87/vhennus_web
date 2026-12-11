@@ -75,6 +75,8 @@ export interface TournamentDetail {
   my_rank: number | null
   attempts_left: number | null
   podium: LeaderboardRow[]
+  /** Blue teddy bears in this tournament (absent when it has none). */
+  bears?: BearInfo | null
 }
 
 export interface StartRunResp {
@@ -167,8 +169,55 @@ export const submitRunAPI = async (
 export const checkpointRunAPI = async (
   runId: string,
   body: { run_token: string; seq: number; distance: number; coins: number; state: string },
-): Promise<GenericResponse<boolean>> =>
+): Promise<GenericResponse<CheckpointResp>> =>
   (await api.post(`${BASE}/run/${encodeURIComponent(runId)}/checkpoint`, body)).data
+
+/** Blue teddy bear the server has decided to show in this run. */
+export type BearOffer = { offer_id: string; prize: number }
+export type CheckpointResp = { bear?: BearOffer | null } | boolean
+
+/** The player caught the bear. */
+export const claimBearAPI = async (
+  runId: string,
+  body: { run_token: string; offer_id: string },
+): Promise<GenericResponse<{ won: boolean; prize: number }>> =>
+  (await api.post(`${BASE}/run/${encodeURIComponent(runId)}/bear/claim`, body)).data
+
+/** Blue teddy bears in a tournament, as players see them (never how many: that's admin only). */
+export type BearInfo = { prize: number; available: boolean; my_wins: number; my_prize: number }
+
+export type BearWinner = {
+  id: string
+  user_name: string
+  name?: string | null
+  image?: string | null
+  prize: number
+  won_at?: string | null
+  paid_at?: string | null
+  paid_by?: string | null
+}
+export type AdminBears = {
+  bear_total: number
+  bear_prize: number
+  won: number
+  active: number
+  missed: number
+  left: number
+  chance_now: number
+  winners: BearWinner[]
+}
+
+export const adminGetBearsAPI = async (tournamentId: string): Promise<GenericResponse<AdminBears>> =>
+  (await api.get(`${BASE}/admin/tournaments/${encodeURIComponent(tournamentId)}/bears`)).data
+
+export const adminSetBearsAPI = async (
+  tournamentId: string,
+  body: { bear_total: number; bear_prize: number },
+): Promise<GenericResponse<boolean>> =>
+  (await api.patch(`${BASE}/admin/tournaments/${encodeURIComponent(tournamentId)}/bears`, body)).data
+
+export const adminMarkBearPaidAPI = async (bearId: string, paid: boolean): Promise<GenericResponse<boolean>> =>
+  (await api.post(`${BASE}/admin/bears/${encodeURIComponent(bearId)}/paid`, { paid })).data
 
 export const getActivityAPI = async (): Promise<GenericResponse<ActivityResp>> =>
   (await api.get(`${BASE}/activity`)).data
